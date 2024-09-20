@@ -123,3 +123,53 @@ img.socialIcon {
   height: 30px;
   width: 30px;
 }
+
+/* Center the intro div vertically and horizontally within the section */
+#home {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  text-align: center;
+}
+
+/* Ensure the intro div is centered horizontally on smaller screens */
+.intro {
+  max-width: 600px;
+  margin: 1rem;
+  padding: 1.5rem;
+  box-sizing: border-box;
+  border-radius: 10px;
+  background-color: rgba(166, 166, 166, 0.5); /* Semitransparent gray background */
+  color: white; /* White font color */
+}
+
+/* Responsive font sizes */
+.intro h1 {
+  font-size: 5rem;
+}
+
+.intro h2 {
+  font-size: 2.5rem;
+}
+
+@media (max-width: 768px) {
+  .intro h1 {
+    font-size: 3.5rem;
+  }
+
+  .intro h2 {
+    font-size: 2rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .intro h1 {
+    font-size: 2.5rem;
+  }
+
+  .intro h2 {
+    font-size: 1.75rem;
+  }
+}
