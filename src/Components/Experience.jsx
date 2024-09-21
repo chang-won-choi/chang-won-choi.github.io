@@ -10,73 +10,101 @@ import React from "react";
  * About background image
  *
  * Below is a sample image. Upload the image of your choice into the "images"
- * directory and import here for use. Then, set imageAltText to string that 
+ * directory and import here for use. Then, set imageAltText to string that
  * represents what you see in that image.
  *
  * Need an image? Check out https://unsplash.com to download a image you
  * freely use on your site.
  */
-import image from "../images/motion-background.jpg";
+import image from "../images/person-coding.jpg";
+import arrowSvg from "../images/down-arrow.svg";
 
 const imageAltText = "purple and blue abstract background";
 
-/**
- * Sort description that expands on your title on the Home component.
- */
-const description =
-  "I am a Master's CS student studying at University of Illinois at Chicago with over three years of experience, specializing in full-stack application development.";
-
-/**
- * List of some of skills or technologies you work on, are learning,
- * passionate about, or enjoy,
- */
-const skillsList = [
-  "Full-Stack Development",
-  "AWS, Azure",
-  "React, Vue, Node.js", 
-  "Cybersecurity",  
-];
-
-/**
- * Use this to give more information about what you are passionate about,
- * how you best work, or even a quote. This will help someone learn more
- * about you on a professional level.
- */
-const detailOrQuote =
-  "I am passionate about leveraging cybersecurity and AI to optimize and enhance software quality and user experience.";
-
 const Experience = () => {
+  const handleScrollToAbout = (event) => {
+    console.log("event", event);
+    event.preventDefault();
+    document.getElementById("portfolio").scrollIntoView({ behavior: "smooth" });
+  };
+
   return (
-    <section className="padding" id="about">
+    <section className="padding" id="experience">
       <img className="background" src={image} alt={imageAltText} />
-      <div
-        style={{
-          backgroundColor: "white",
-          width: "50%",
-          padding: "4rem",
-          margin: "3rem auto",
-          textAlign: "center",
-        }}
-      >
-        <h2>About Myself</h2>
-        <p className="large">{description}</p>
-        <hr />
-        <ul
-          style={{
-            textAlign: "left",
-            columns: 2,
-            fontSize: "1.25rem",
-            margin: "2rem 3rem",
-            gap: "3rem",
-          }}
-        >
-          {skillsList.map((skill) => (
-            <li key={skill}>{skill}</li>
-          ))}
+      <div className="experience-container">
+        <h2>Experiences</h2>
+        <h3>Education</h3>
+        <ul>
+          <li>Master&apos;s in Computer Science, University of Illinois at Chicago</li>
+          <li>Bachelor&apos;s in Computer Science, University of Illinois at Chicago</li>
         </ul>
-        <hr />
-        <p style={{ padding: "1rem 3rem 0" }}>{detailOrQuote}</p>
+        <h3>Work History</h3>
+        <div className="job">
+          <h3>Software Engineering Consultant, Kaar Technologies</h3>
+          <p>
+            <strong>Duration:</strong> June 2021 - June 2024, Chicago, IL
+          </p>
+          <ul>
+            <li>
+              Developed and deployed over 10 full stack applications using Java, Python, and Vue.js,
+              improving project delivery speed.
+            </li>
+            <li>
+              Successfully communicated technical choices to clients, enhancing client satisfaction
+              scores.
+            </li>
+            <li>
+              Implemented Agile methodologies using SpiraTeam and Jira, improving project tracking
+              and reducing delivery times.
+            </li>
+          </ul>
+        </div>
+
+        <div className="job">
+          <h3>Covid-19 Data Analysis Assistant, National Medical Center</h3>
+          <p>
+            <strong>Duration:</strong> March 2020 - June 2020, Seoul, South Korea
+          </p>
+          <ul>
+            <li>
+              Collaborated with multiple hospitals to streamline data sharing processes during the
+              Covid-19 pandemic.
+            </li>
+            <li>
+              Performed data cleansing and transformation on large datasets of Covid-19 patient
+              data, improving data accuracy for research use.
+            </li>
+            <li>
+              Created visual representations of Covid-19 patient data using Tableau, aiding
+              researchers in data analysis and decision-making.
+            </li>
+          </ul>
+        </div>
+
+        <div className="job">
+          <h3>Administrative Specialist, Republic of Korea Army</h3>
+          <p>
+            <strong>Duration:</strong> August 2018 - March 2020, South Korea
+          </p>
+          <ul>
+            <li>
+              Participated in daily training exercises with the 12th Signal Group, enhancing
+              operational readiness and communication efficiency.
+            </li>
+            <li>
+              Facilitated communication between officers and military contractors, ensuring smooth
+              coordination and project execution.
+            </li>
+            <li>
+              Led and managed a squad of 10 soldiers, overseeing daily operations and maintaining
+              high standards of discipline and performance.
+            </li>
+          </ul>
+        </div>
       </div>
+      <a className="arrow" href="#portfolio" onClick={handleScrollToAbout}>
+        <img src={arrowSvg} alt="arrow to next section" />
+      </a>
     </section>
   );
 };

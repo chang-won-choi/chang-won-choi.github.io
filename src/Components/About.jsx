@@ -5,6 +5,7 @@
  */
 
 import React from "react";
+import arrowSvg from "../images/down-arrow.svg";
 
 /**
  * About background image
@@ -16,7 +17,7 @@ import React from "react";
  * Need an image? Check out https://unsplash.com to download a image you
  * freely use on your site.
  */
-import image from "../images/motion-background.jpg";
+import image from "../images/dark-abstract.jpg";
 
 const imageAltText = "purple and blue abstract background";
 
@@ -30,12 +31,7 @@ const description =
  * List of some of skills or technologies you work on, are learning,
  * passionate about, or enjoy,
  */
-const skillsList = [
-  "Full-Stack Development",
-  "AWS, Azure",
-  "React, Vue, Node.js", 
-  "Cybersecurity",  
-];
+const skillsList = ["Full-Stack Development", "AWS, Azure", "React, Vue, Node.js", "Cybersecurity"];
 
 /**
  * Use this to give more information about what you are passionate about,
@@ -46,30 +42,19 @@ const detailOrQuote =
   "I am passionate about leveraging cybersecurity and AI to optimize and enhance software quality and user experience.";
 
 const About = () => {
+  const handleScrollToAbout = (event) => {
+    event.preventDefault();
+    document.getElementById("experience").scrollIntoView({ behavior: "smooth" });
+  };
+
   return (
-    <section className="padding" id="about">
+    <section className="min-height" id="about">
       <img className="background" src={image} alt={imageAltText} />
-      <div
-        style={{
-          backgroundColor: "white",
-          width: "50%",
-          padding: "4rem",
-          margin: "3rem auto",
-          textAlign: "center",
-        }}
-      >
+      <div className="about-container">
         <h2>About Myself</h2>
-        <p className="large">{description}</p>
+        <p>{description}</p>
         <hr />
-        <ul
-          style={{
-            textAlign: "left",
-            columns: 2,
-            fontSize: "1.25rem",
-            margin: "2rem 3rem",
-            gap: "3rem",
-          }}
-        >
+        <ul className="skills-list">
           {skillsList.map((skill) => (
             <li key={skill}>{skill}</li>
           ))}
@@ -77,6 +62,9 @@ const About = () => {
         <hr />
         <p style={{ padding: "1rem 3rem 0" }}>{detailOrQuote}</p>
       </div>
+      <a className="arrow" href="#experience" onClick={handleScrollToAbout}>
+        <img src={arrowSvg} alt="arrow to next section" />
+      </a>
     </section>
   );
 };

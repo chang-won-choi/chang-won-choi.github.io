@@ -14,7 +14,6 @@ import Portfolio from "./Components/Portfolio";
 import Experience from "./Components/Experience";
 
 import "./styles.css";
-import Experience from "./Components/Experience";
 
 /**
  * This object represents your information. The project is set so that you

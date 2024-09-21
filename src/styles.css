@@ -23,6 +23,12 @@ div#main {
 section {
   position: relative;
   width: 100vw;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  text-align: center;
 }
 
 section.min-height {
@@ -67,18 +73,21 @@ h3 {
 }
 
 p {
-  font-size: 18px;
+  font-size: 1.125rem;
   line-height: 1.5;
   margin-bottom: 0;
   font-weight: 300;
 }
-
-p.large {
-  font-size: 24px;
+@media (max-width: 768px) {
+  p {
+    font-size: 1rem;
+  }
 }
 
-p.small {
-  font-size: 15px;
+@media (max-width: 480px) {
+  p {
+    font-size: 0.875rem;
+  }
 }
 
 hr {
@@ -124,18 +133,20 @@ img.socialIcon {
   width: 30px;
 }
 
-/* Center the intro div vertically and horizontally within the section */
-#home {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  min-height: 100vh;
-  text-align: center;
+.arrow {
+  position: absolute;
+  bottom: 3rem;
+  left: 50%;
+  transform: translateX(-50%);
 }
 
-/* Ensure the intro div is centered horizontally on smaller screens */
-.intro {
+.arrow img {
+  height: 3rem;
+  width: 3rem;
+}
+
+/* Ensure the home div is centered horizontally on smaller screens */
+.home-container {
   max-width: 600px;
   margin: 1rem;
   padding: 1.5rem;
@@ -146,30 +157,104 @@ img.socialIcon {
 }
 
 /* Responsive font sizes */
-.intro h1 {
+.home-container h1 {
   font-size: 5rem;
 }
 
-.intro h2 {
+.home-container h2 {
   font-size: 2.5rem;
 }
 
 @media (max-width: 768px) {
-  .intro h1 {
+  .home-container h1 {
     font-size: 3.5rem;
   }
 
-  .intro h2 {
+  .home-container h2 {
     font-size: 2rem;
   }
 }
 
 @media (max-width: 480px) {
-  .intro h1 {
+  .home-container h1 {
     font-size: 2.5rem;
   }
 
-  .intro h2 {
+  .home-container h2 {
     font-size: 1.75rem;
+  }
+}
+
+/* Styles for the about section */
+.about-container {
+  background-color: white;
+  width: 50%;
+  padding: 4rem;
+  margin: 3rem auto;
+  box-sizing: border-box;
+  border-radius: 10px;
+}
+
+/* Responsive adjustments for about-container */
+@media (max-width: 768px) {
+  .about-container {
+    width: 70%;
+    padding: 3rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .about-container {
+    width: 90%;
+    padding: 2rem;
+  }
+}
+
+.skills-list {
+  text-align: left;
+  columns: 2;
+  font-size: 1.125rem;
+  margin: 2rem 3rem;
+  gap: 3rem;
+}
+
+/* Responsive adjustments for skills-list */
+@media (max-width: 1000px) {
+  .skills-list {
+    columns: 1;
+    font-size: 1rem;
+    margin: 1.5rem 2rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .skills-list {
+    font-size: .875rem;
+    margin: 1rem 1.5rem;
+  }
+}
+
+/* Styles for the experience section */
+.experience-container {
+  background-color: white;
+  width: 50%;
+  padding: 4rem;
+  margin: 3rem auto;
+  box-sizing: border-box;
+  border-radius: 10px;
+}
+
+/* Responsive adjustments for experience-container */
+@media (max-width: 768px) {
+  .experience-container {
+    width: 70%;
+    padding: 3rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .experience-container {
+    width: 90%;
+    padding: 2rem;
   }
 }

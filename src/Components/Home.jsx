@@ -27,18 +27,18 @@ const imageAltText = "note-taking";
 const Home = ({ name, title }) => {
   const handleScrollToAbout = (event) => {
     event.preventDefault();
-    document.getElementById('about').scrollIntoView({ behavior: 'smooth' });
+    document.getElementById("about").scrollIntoView({ behavior: "smooth" });
   };
   
   return (
-    <section id="home" className="min-height">
-      <img className="background" src={image} alt="" />
-      <div className="intro">
+    <section id="home" className="min-height" style={{ position: "relative" }}>
+      <img className="background" src={image} alt={imageAltText} />
+      <div className="home-container">
         <h1>{name}</h1>
         <h2>{title}</h2>
       </div>
-      <a href="#about" onClick={handleScrollToAbout} style={{ position: "absolute", bottom: "3rem", left: "50%" }}>
-        <img src={arrowSvg} style={{ height: "3rem", width: "3rem" }} alt={imageAltText} />
+      <a className="arrow" href="#about" onClick={handleScrollToAbout}>
+        <img src={arrowSvg} alt="arrow to next section" />
       </a>
     </section>
   );
