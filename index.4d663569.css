@@ -16,6 +16,12 @@ div#main {
 
 section {
   width: 100vw;
+  min-height: 100vh;
+  text-align: center;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  display: flex;
   position: relative;
 }
 
@@ -62,17 +68,21 @@ h3 {
 
 p {
   margin-bottom: 0;
-  font-size: 18px;
+  font-size: 1.125rem;
   font-weight: 300;
   line-height: 1.5;
 }
 
-p.large {
-  font-size: 24px;
+@media (max-width: 768px) {
+  p {
+    font-size: 1rem;
+  }
 }
 
-p.small {
-  font-size: 15px;
+@media (max-width: 480px) {
+  p {
+    font-size: .875rem;
+  }
 }
 
 hr {
@@ -118,16 +128,19 @@ img.socialIcon {
   width: 30px;
 }
 
-#home {
-  min-height: 100vh;
-  text-align: center;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  display: flex;
+.arrow {
+  position: absolute;
+  bottom: 3rem;
+  left: 50%;
+  transform: translateX(-50%);
 }
 
-.intro {
+.arrow img {
+  height: 3rem;
+  width: 3rem;
+}
+
+.home-container {
   max-width: 600px;
   box-sizing: border-box;
   color: #fff;
@@ -137,31 +150,100 @@ img.socialIcon {
   padding: 1.5rem;
 }
 
-.intro h1 {
+.home-container h1 {
   font-size: 5rem;
 }
 
-.intro h2 {
+.home-container h2 {
   font-size: 2.5rem;
 }
 
 @media (max-width: 768px) {
-  .intro h1 {
+  .home-container h1 {
     font-size: 3.5rem;
   }
 
-  .intro h2 {
+  .home-container h2 {
     font-size: 2rem;
   }
 }
 
 @media (max-width: 480px) {
-  .intro h1 {
+  .home-container h1 {
     font-size: 2.5rem;
   }
 
-  .intro h2 {
+  .home-container h2 {
     font-size: 1.75rem;
+  }
+}
+
+.about-container {
+  width: 50%;
+  box-sizing: border-box;
+  background-color: #fff;
+  border-radius: 10px;
+  margin: 3rem auto;
+  padding: 4rem;
+}
+
+@media (max-width: 768px) {
+  .about-container {
+    width: 70%;
+    padding: 3rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .about-container {
+    width: 90%;
+    padding: 2rem;
+  }
+}
+
+.skills-list {
+  text-align: left;
+  columns: 2;
+  gap: 3rem;
+  margin: 2rem 3rem;
+  font-size: 1.125rem;
+}
+
+@media (max-width: 1000px) {
+  .skills-list {
+    columns: 1;
+    margin: 1.5rem 2rem;
+    font-size: 1rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .skills-list {
+    margin: 1rem 1.5rem;
+    font-size: .875rem;
+  }
+}
+
+.experience-container {
+  width: 50%;
+  box-sizing: border-box;
+  background-color: #fff;
+  border-radius: 10px;
+  margin: 3rem auto;
+  padding: 4rem;
+}
+
+@media (max-width: 768px) {
+  .experience-container {
+    width: 70%;
+    padding: 3rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .experience-container {
+    width: 90%;
+    padding: 2rem;
   }
 }
 
