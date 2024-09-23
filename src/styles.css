@@ -242,6 +242,7 @@ img.socialIcon {
   margin: 3rem auto;
   box-sizing: border-box;
   border-radius: 10px;
+  text-align: left;
 }
 
 /* Responsive adjustments for experience-container */
