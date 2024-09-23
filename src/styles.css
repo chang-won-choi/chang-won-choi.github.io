@@ -188,7 +188,7 @@ img.socialIcon {
 /* Styles for the about section */
 .about-container {
   background-color: white;
-  width: 50%;
+  width: 70%;
   padding: 4rem;
   margin: 3rem auto;
   box-sizing: border-box;
@@ -198,7 +198,7 @@ img.socialIcon {
 /* Responsive adjustments for about-container */
 @media (max-width: 768px) {
   .about-container {
-    width: 70%;
+    width: 80%;
     padding: 3rem;
   }
 }
@@ -237,7 +237,7 @@ img.socialIcon {
 /* Styles for the experience section */
 .experience-container {
   background-color: white;
-  width: 50%;
+  width: 70%;
   padding: 4rem;
   margin: 3rem auto;
   box-sizing: border-box;
@@ -248,7 +248,7 @@ img.socialIcon {
 /* Responsive adjustments for experience-container */
 @media (max-width: 768px) {
   .experience-container {
-    width: 70%;
+    width: 80%;
     padding: 3rem;
   }
 }

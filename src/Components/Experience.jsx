@@ -34,10 +34,10 @@ const Experience = () => {
       <div className="experience-container">
         <h2>Experiences</h2>
         <div className="experiences">
-          <h3>Education</h3>
-          <ul>
-            <li>Master&apos;s in Computer Science, University of Illinois at Chicago</li>
-            <li>Bachelor&apos;s in Computer Science, University of Illinois at Chicago</li>
+          <h3 style={{ marginTop: "10px" }}>Education</h3>
+          <ul style={{ marginTop: "0", lineHeight: "1.2", marginBottom: "20px" }}>
+            <li style={{ marginBottom: "10px" }}>Master&apos;s in Computer Science, University of Illinois at Chicago</li>
+            <li style={{ marginBottom: "10px" }}>Bachelor&apos;s in Computer Science, University of Illinois at Chicago</li>
           </ul>
         </div>
         <div className="jobs">
