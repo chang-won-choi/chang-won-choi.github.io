@@ -227,6 +227,7 @@ img.socialIcon {
 .experience-container {
   width: 50%;
   box-sizing: border-box;
+  text-align: left;
   background-color: #fff;
   border-radius: 10px;
   margin: 3rem auto;

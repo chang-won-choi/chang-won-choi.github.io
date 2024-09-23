@@ -28580,7 +28580,7 @@ const Header = ()=>{
             }, undefined),
             /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("a", {
                 href: "#experience",
-                children: "Experience"
+                children: "Experiences"
             }, void 0, false, {
                 fileName: "src/Components/Header.jsx",
                 lineNumber: 26,
@@ -28977,223 +28977,241 @@ const Experience = ()=>{
                         lineNumber: 35,
                         columnNumber: 9
                     }, undefined),
-                    /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("h3", {
-                        children: "Education"
-                    }, void 0, false, {
+                    /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("div", {
+                        className: "experiences",
+                        children: [
+                            /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("h3", {
+                                children: "Education"
+                            }, void 0, false, {
+                                fileName: "src/Components/Experience.jsx",
+                                lineNumber: 37,
+                                columnNumber: 11
+                            }, undefined),
+                            /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("ul", {
+                                children: [
+                                    /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("li", {
+                                        children: "Master's in Computer Science, University of Illinois at Chicago"
+                                    }, void 0, false, {
+                                        fileName: "src/Components/Experience.jsx",
+                                        lineNumber: 39,
+                                        columnNumber: 13
+                                    }, undefined),
+                                    /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("li", {
+                                        children: "Bachelor's in Computer Science, University of Illinois at Chicago"
+                                    }, void 0, false, {
+                                        fileName: "src/Components/Experience.jsx",
+                                        lineNumber: 40,
+                                        columnNumber: 13
+                                    }, undefined)
+                                ]
+                            }, void 0, true, {
+                                fileName: "src/Components/Experience.jsx",
+                                lineNumber: 38,
+                                columnNumber: 11
+                            }, undefined)
+                        ]
+                    }, void 0, true, {
                         fileName: "src/Components/Experience.jsx",
                         lineNumber: 36,
                         columnNumber: 9
                     }, undefined),
-                    /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("ul", {
-                        children: [
-                            /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("li", {
-                                children: "Master's in Computer Science, University of Illinois at Chicago"
-                            }, void 0, false, {
-                                fileName: "src/Components/Experience.jsx",
-                                lineNumber: 38,
-                                columnNumber: 11
-                            }, undefined),
-                            /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("li", {
-                                children: "Bachelor's in Computer Science, University of Illinois at Chicago"
-                            }, void 0, false, {
-                                fileName: "src/Components/Experience.jsx",
-                                lineNumber: 39,
-                                columnNumber: 11
-                            }, undefined)
-                        ]
-                    }, void 0, true, {
-                        fileName: "src/Components/Experience.jsx",
-                        lineNumber: 37,
-                        columnNumber: 9
-                    }, undefined),
-                    /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("h3", {
-                        children: "Work History"
-                    }, void 0, false, {
-                        fileName: "src/Components/Experience.jsx",
-                        lineNumber: 41,
-                        columnNumber: 9
-                    }, undefined),
                     /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("div", {
-                        className: "job",
+                        className: "jobs",
                         children: [
                             /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("h3", {
-                                children: "Software Engineering Consultant, Kaar Technologies"
+                                children: "Work History"
                             }, void 0, false, {
-                                fileName: "src/Components/Experience.jsx",
-                                lineNumber: 43,
-                                columnNumber: 11
-                            }, undefined),
-                            /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("p", {
-                                children: [
-                                    /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("strong", {
-                                        children: "Duration:"
-                                    }, void 0, false, {
-                                        fileName: "src/Components/Experience.jsx",
-                                        lineNumber: 45,
-                                        columnNumber: 13
-                                    }, undefined),
-                                    " June 2021 - June 2024, Chicago, IL"
-                                ]
-                            }, void 0, true, {
                                 fileName: "src/Components/Experience.jsx",
                                 lineNumber: 44,
                                 columnNumber: 11
                             }, undefined),
-                            /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("ul", {
+                            /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("div", {
+                                className: "job",
                                 children: [
-                                    /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("li", {
-                                        children: "Developed and deployed over 10 full stack applications using Java, Python, and Vue.js, improving project delivery speed."
+                                    /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("h4", {
+                                        children: "Software Engineering Consultant, Kaar Technologies"
                                     }, void 0, false, {
                                         fileName: "src/Components/Experience.jsx",
-                                        lineNumber: 48,
+                                        lineNumber: 46,
                                         columnNumber: 13
                                     }, undefined),
-                                    /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("li", {
-                                        children: "Successfully communicated technical choices to clients, enhancing client satisfaction scores."
-                                    }, void 0, false, {
+                                    /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("p", {
+                                        children: [
+                                            /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("strong", {
+                                                children: "Duration:"
+                                            }, void 0, false, {
+                                                fileName: "src/Components/Experience.jsx",
+                                                lineNumber: 48,
+                                                columnNumber: 15
+                                            }, undefined),
+                                            " June 2021 - June 2024, Chicago, IL"
+                                        ]
+                                    }, void 0, true, {
                                         fileName: "src/Components/Experience.jsx",
-                                        lineNumber: 52,
+                                        lineNumber: 47,
                                         columnNumber: 13
                                     }, undefined),
-                                    /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("li", {
-                                        children: "Implemented Agile methodologies using SpiraTeam and Jira, improving project tracking and reducing delivery times."
-                                    }, void 0, false, {
+                                    /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("ul", {
+                                        children: [
+                                            /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("li", {
+                                                children: "Developed and deployed over 10 full stack applications using Java, Python, and Vue.js, improving project delivery speed."
+                                            }, void 0, false, {
+                                                fileName: "src/Components/Experience.jsx",
+                                                lineNumber: 51,
+                                                columnNumber: 15
+                                            }, undefined),
+                                            /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("li", {
+                                                children: "Successfully communicated technical choices to clients, enhancing client satisfaction scores."
+                                            }, void 0, false, {
+                                                fileName: "src/Components/Experience.jsx",
+                                                lineNumber: 55,
+                                                columnNumber: 15
+                                            }, undefined),
+                                            /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("li", {
+                                                children: "Implemented Agile methodologies using SpiraTeam and Jira, improving project tracking and reducing delivery times."
+                                            }, void 0, false, {
+                                                fileName: "src/Components/Experience.jsx",
+                                                lineNumber: 59,
+                                                columnNumber: 15
+                                            }, undefined)
+                                        ]
+                                    }, void 0, true, {
                                         fileName: "src/Components/Experience.jsx",
-                                        lineNumber: 56,
+                                        lineNumber: 50,
                                         columnNumber: 13
                                     }, undefined)
                                 ]
                             }, void 0, true, {
                                 fileName: "src/Components/Experience.jsx",
-                                lineNumber: 47,
-                                columnNumber: 11
-                            }, undefined)
-                        ]
-                    }, void 0, true, {
-                        fileName: "src/Components/Experience.jsx",
-                        lineNumber: 42,
-                        columnNumber: 9
-                    }, undefined),
-                    /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("div", {
-                        className: "job",
-                        children: [
-                            /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("h3", {
-                                children: "Covid-19 Data Analysis Assistant, National Medical Center"
-                            }, void 0, false, {
-                                fileName: "src/Components/Experience.jsx",
-                                lineNumber: 64,
+                                lineNumber: 45,
                                 columnNumber: 11
                             }, undefined),
-                            /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("p", {
+                            /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("div", {
+                                className: "job",
                                 children: [
-                                    /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("strong", {
-                                        children: "Duration:"
+                                    /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("h4", {
+                                        children: "Covid-19 Data Analysis Assistant, National Medical Center"
                                     }, void 0, false, {
                                         fileName: "src/Components/Experience.jsx",
-                                        lineNumber: 66,
+                                        lineNumber: 67,
                                         columnNumber: 13
                                     }, undefined),
-                                    " March 2020 - June 2020, Seoul, South Korea"
-                                ]
-                            }, void 0, true, {
-                                fileName: "src/Components/Experience.jsx",
-                                lineNumber: 65,
-                                columnNumber: 11
-                            }, undefined),
-                            /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("ul", {
-                                children: [
-                                    /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("li", {
-                                        children: "Collaborated with multiple hospitals to streamline data sharing processes during the Covid-19 pandemic."
-                                    }, void 0, false, {
+                                    /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("p", {
+                                        children: [
+                                            /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("strong", {
+                                                children: "Duration:"
+                                            }, void 0, false, {
+                                                fileName: "src/Components/Experience.jsx",
+                                                lineNumber: 69,
+                                                columnNumber: 15
+                                            }, undefined),
+                                            " March 2020 - June 2020, Seoul, South Korea"
+                                        ]
+                                    }, void 0, true, {
                                         fileName: "src/Components/Experience.jsx",
-                                        lineNumber: 69,
+                                        lineNumber: 68,
                                         columnNumber: 13
                                     }, undefined),
-                                    /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("li", {
-                                        children: "Performed data cleansing and transformation on large datasets of Covid-19 patient data, improving data accuracy for research use."
-                                    }, void 0, false, {
+                                    /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("ul", {
+                                        children: [
+                                            /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("li", {
+                                                children: "Collaborated with multiple hospitals to streamline data sharing processes during the Covid-19 pandemic."
+                                            }, void 0, false, {
+                                                fileName: "src/Components/Experience.jsx",
+                                                lineNumber: 72,
+                                                columnNumber: 15
+                                            }, undefined),
+                                            /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("li", {
+                                                children: "Performed data cleansing and transformation on large datasets of Covid-19 patient data, improving data accuracy for research use."
+                                            }, void 0, false, {
+                                                fileName: "src/Components/Experience.jsx",
+                                                lineNumber: 76,
+                                                columnNumber: 15
+                                            }, undefined),
+                                            /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("li", {
+                                                children: "Created visual representations of Covid-19 patient data using Tableau, aiding researchers in data analysis and decision-making."
+                                            }, void 0, false, {
+                                                fileName: "src/Components/Experience.jsx",
+                                                lineNumber: 80,
+                                                columnNumber: 15
+                                            }, undefined)
+                                        ]
+                                    }, void 0, true, {
                                         fileName: "src/Components/Experience.jsx",
-                                        lineNumber: 73,
-                                        columnNumber: 13
-                                    }, undefined),
-                                    /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("li", {
-                                        children: "Created visual representations of Covid-19 patient data using Tableau, aiding researchers in data analysis and decision-making."
-                                    }, void 0, false, {
-                                        fileName: "src/Components/Experience.jsx",
-                                        lineNumber: 77,
+                                        lineNumber: 71,
                                         columnNumber: 13
                                     }, undefined)
                                 ]
                             }, void 0, true, {
                                 fileName: "src/Components/Experience.jsx",
-                                lineNumber: 68,
-                                columnNumber: 11
-                            }, undefined)
-                        ]
-                    }, void 0, true, {
-                        fileName: "src/Components/Experience.jsx",
-                        lineNumber: 63,
-                        columnNumber: 9
-                    }, undefined),
-                    /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("div", {
-                        className: "job",
-                        children: [
-                            /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("h3", {
-                                children: "Administrative Specialist, Republic of Korea Army"
-                            }, void 0, false, {
-                                fileName: "src/Components/Experience.jsx",
-                                lineNumber: 85,
+                                lineNumber: 66,
                                 columnNumber: 11
                             }, undefined),
-                            /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("p", {
+                            /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("div", {
+                                className: "job",
                                 children: [
-                                    /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("strong", {
-                                        children: "Duration:"
+                                    /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("h4", {
+                                        children: "Administrative Specialist, Republic of Korea Army"
                                     }, void 0, false, {
                                         fileName: "src/Components/Experience.jsx",
-                                        lineNumber: 87,
+                                        lineNumber: 88,
                                         columnNumber: 13
                                     }, undefined),
-                                    " August 2018 - March 2020, South Korea"
-                                ]
-                            }, void 0, true, {
-                                fileName: "src/Components/Experience.jsx",
-                                lineNumber: 86,
-                                columnNumber: 11
-                            }, undefined),
-                            /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("ul", {
-                                children: [
-                                    /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("li", {
-                                        children: "Participated in daily training exercises with the 12th Signal Group, enhancing operational readiness and communication efficiency."
-                                    }, void 0, false, {
+                                    /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("p", {
+                                        children: [
+                                            /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("strong", {
+                                                children: "Duration:"
+                                            }, void 0, false, {
+                                                fileName: "src/Components/Experience.jsx",
+                                                lineNumber: 90,
+                                                columnNumber: 15
+                                            }, undefined),
+                                            " August 2018 - March 2020, South Korea"
+                                        ]
+                                    }, void 0, true, {
                                         fileName: "src/Components/Experience.jsx",
-                                        lineNumber: 90,
+                                        lineNumber: 89,
                                         columnNumber: 13
                                     }, undefined),
-                                    /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("li", {
-                                        children: "Facilitated communication between officers and military contractors, ensuring smooth coordination and project execution."
-                                    }, void 0, false, {
+                                    /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("ul", {
+                                        children: [
+                                            /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("li", {
+                                                children: "Participated in daily training exercises with the 12th Signal Group, enhancing operational readiness and communication efficiency."
+                                            }, void 0, false, {
+                                                fileName: "src/Components/Experience.jsx",
+                                                lineNumber: 93,
+                                                columnNumber: 15
+                                            }, undefined),
+                                            /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("li", {
+                                                children: "Facilitated communication between officers and military contractors, ensuring smooth coordination and project execution."
+                                            }, void 0, false, {
+                                                fileName: "src/Components/Experience.jsx",
+                                                lineNumber: 97,
+                                                columnNumber: 15
+                                            }, undefined),
+                                            /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("li", {
+                                                children: "Led and managed a squad of 10 soldiers, overseeing daily operations and maintaining high standards of discipline and performance."
+                                            }, void 0, false, {
+                                                fileName: "src/Components/Experience.jsx",
+                                                lineNumber: 101,
+                                                columnNumber: 15
+                                            }, undefined)
+                                        ]
+                                    }, void 0, true, {
                                         fileName: "src/Components/Experience.jsx",
-                                        lineNumber: 94,
-                                        columnNumber: 13
-                                    }, undefined),
-                                    /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("li", {
-                                        children: "Led and managed a squad of 10 soldiers, overseeing daily operations and maintaining high standards of discipline and performance."
-                                    }, void 0, false, {
-                                        fileName: "src/Components/Experience.jsx",
-                                        lineNumber: 98,
+                                        lineNumber: 92,
                                         columnNumber: 13
                                     }, undefined)
                                 ]
                             }, void 0, true, {
                                 fileName: "src/Components/Experience.jsx",
-                                lineNumber: 89,
+                                lineNumber: 87,
                                 columnNumber: 11
                             }, undefined)
                         ]
                     }, void 0, true, {
                         fileName: "src/Components/Experience.jsx",
-                        lineNumber: 84,
+                        lineNumber: 43,
                         columnNumber: 9
                     }, undefined)
                 ]
@@ -29211,12 +29229,12 @@ const Experience = ()=>{
                     alt: "arrow to next section"
                 }, void 0, false, {
                     fileName: "src/Components/Experience.jsx",
-                    lineNumber: 106,
+                    lineNumber: 110,
                     columnNumber: 9
                 }, undefined)
             }, void 0, false, {
                 fileName: "src/Components/Experience.jsx",
-                lineNumber: 105,
+                lineNumber: 109,
                 columnNumber: 7
             }, undefined)
         ]
