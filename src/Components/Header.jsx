@@ -7,25 +7,32 @@
 import React from "react";
 
 const Header = () => {
+  const handleScrollToLinks = (event) => {
+    event.preventDefault();
+    const targetId = event.target.getAttribute("href").substring(1);
+    const targetElement = document.getElementById(targetId);
+    if (targetElement) {
+      targetElement.scrollIntoView({ behavior: "smooth" });
+    }
+  };
+
   return (
-    <div
-      style={{
-        position: "fixed",
-        display: "flex",
-        justifyContent: "center",
-        gap: "2rem",
-        background: "rgba(255,255,255,0.75)",
-        padding: "1rem",
-        top: 0,
-        width: "100%",
-        zIndex: 10,
-      }}
-    >
-      <a href="#home">Home</a>
-      <a href="#about">About</a>
-      <a href="#experience">Experiences</a>
-      <a href="#portfolio">Portfolio</a>
-      <a href="#footer">Contact</a>
+    <div className="header">
+      <a href="#home" onClick={handleScrollToLinks}>
+        Home
+      </a>
+      <a href="#about" onClick={handleScrollToLinks}>
+        About
+      </a>
+      <a href="#experience" onClick={handleScrollToLinks}>
+        Experiences
+      </a>
+      <a href="#portfolio" onClick={handleScrollToLinks}>
+        Portfolio
+      </a>
+      <a href="#footer" onClick={handleScrollToLinks}>
+        Contact
+      </a>
     </div>
   );
 };

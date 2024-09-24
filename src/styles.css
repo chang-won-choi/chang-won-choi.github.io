@@ -14,6 +14,18 @@ body {
   width: 100%;
 }
 
+.header {
+  position: fixed;
+  display: flex;
+  justify-content: center;
+  gap: 2rem;
+  background: rgba(255, 255, 255, 0.75);
+  padding: 1rem;
+  top: 0;
+  width: 100%;
+  z-index: 10;
+}
+
 div#main {
   display: flex;
   flex-direction: column;
@@ -136,8 +148,6 @@ img.socialIcon {
 .arrow {
   position: absolute;
   bottom: 3rem;
-  left: 50%;
-  transform: translateX(-50%);
 }
 
 .arrow img {
@@ -242,7 +252,6 @@ img.socialIcon {
   margin: 3rem auto;
   box-sizing: border-box;
   border-radius: 10px;
-  text-align: left;
 }
 
 /* Responsive adjustments for experience-container */
@@ -258,4 +267,26 @@ img.socialIcon {
     width: 90%;
     padding: 2rem;
   }
+}
+
+.educations {
+  margin-top: 2rem;
+  text-align: left;
+}
+
+.education h4,p{
+  margin: 0;
+}
+
+.jobs {
+  margin-top: 2rem;
+  text-align: left;
+}
+
+.job h4,p{
+  margin: 0;
+}
+
+.job ul{
+  margin: 0;
 }

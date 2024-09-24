@@ -68,7 +68,7 @@ const Portfolio = () => {
             alt={imageAltText}
           />
         </div>
-       <div className="container" >
+        <div className="container">
           {projectList.map((project) => (
             <div className="box" key={project.title}>
               <a href={project.url} target="_blank" rel="noopener noreferrer">

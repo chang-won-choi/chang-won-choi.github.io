@@ -24,14 +24,34 @@ const imageAltText = "purple and blue abstract background";
 /**
  * Sort description that expands on your title on the Home component.
  */
-const description =
-  "I am a Master's CS student studying at University of Illinois at Chicago with over three years of experience, specializing in full-stack application development.";
+const description = `I am a Master's CS student studying at University of Illinois at Chicago with over three years of experience in full-stack application development.`;
 
 /**
  * List of some of skills or technologies you work on, are learning,
  * passionate about, or enjoy,
  */
-const skillsList = ["Full-Stack Development", "AWS, Azure", "React, Vue, Node.js", "Cybersecurity"];
+const skillsList = [
+  "Java",
+  "Python",
+  "C/C++",
+  "SQL",
+  "Javascript",
+  "JQuery",
+  "Node.js",
+  "Vue",
+  "React",
+  "AWS",
+  "Azure Functions",
+  "HTML",
+  "CSS",
+  "SAS",
+  "Git",
+  "Liferay",
+  "BigCommerce",
+  "Full-Stack Development",
+  "Object-Oriented Programming",
+  "Technical Support",
+];
 
 /**
  * Use this to give more information about what you are passionate about,
@@ -39,7 +59,7 @@ const skillsList = ["Full-Stack Development", "AWS, Azure", "React, Vue, Node.js
  * about you on a professional level.
  */
 const detailOrQuote =
-  "I am passionate about leveraging cybersecurity and AI to optimize and enhance software quality and user experience.";
+  "My current focus is in leveraging cybersecurity and AI to optimize and enhance software quality and user experience.";
 
 const About = () => {
   const handleScrollToAbout = (event) => {
@@ -48,7 +68,7 @@ const About = () => {
   };
 
   return (
-    <section className="min-height" id="about">
+    <section className="padding" id="about">
       <img className="background" src={image} alt={imageAltText} />
       <div className="about-container">
         <h2>About Myself</h2>

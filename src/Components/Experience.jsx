@@ -23,7 +23,6 @@ const imageAltText = "purple and blue abstract background";
 
 const Experience = () => {
   const handleScrollToAbout = (event) => {
-    console.log("event", event);
     event.preventDefault();
     document.getElementById("portfolio").scrollIntoView({ behavior: "smooth" });
   };
@@ -33,15 +32,23 @@ const Experience = () => {
       <img className="background" src={image} alt={imageAltText} />
       <div className="experience-container">
         <h2>Experiences</h2>
-        <div className="experiences">
-          <h3 style={{ marginTop: "10px" }}>Education</h3>
-          <ul style={{ marginTop: "0", lineHeight: "1.2", marginBottom: "20px" }}>
-            <li style={{ marginBottom: "10px" }}>Master&apos;s in Computer Science, University of Illinois at Chicago</li>
-            <li style={{ marginBottom: "10px" }}>Bachelor&apos;s in Computer Science, University of Illinois at Chicago</li>
-          </ul>
+        <div className="educations">
+          <h3>
+            <strong>Education</strong>
+          </h3>
+          <div className="education">
+            <h4>University of Illinois at Chicago</h4>
+            <p>Master&apos;s in Computer Science, Expected in 12/2025</p>
+          </div>
+          <div className="education">
+            <h4>University of Wisconsin - Madison</h4>
+            <p>Bachelor&apos;s in Computer Engineering, Graduated in 05/2021</p>
+          </div>
         </div>
         <div className="jobs">
-          <h3>Work History</h3>
+          <h3>
+            <strong>Work History</strong>
+          </h3>
           <div className="job">
             <h4>Software Engineering Consultant, Kaar Technologies</h4>
             <p>
@@ -49,12 +56,12 @@ const Experience = () => {
             </p>
             <ul>
               <li>
-                Developed and deployed over 10 full stack applications using Java, Python, and Vue.js,
-                improving project delivery speed.
+                Developed and deployed over 10 full stack applications using Java, Python, and
+                Vue.js, improving project delivery speed.
               </li>
               <li>
-                Successfully communicated technical choices to clients, enhancing client satisfaction
-                scores.
+                Successfully communicated technical choices to clients, enhancing client
+                satisfaction scores.
               </li>
               <li>
                 Implemented Agile methodologies using SpiraTeam and Jira, improving project tracking
