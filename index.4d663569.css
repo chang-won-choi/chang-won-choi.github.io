@@ -67,7 +67,7 @@ h1 {
 
 h2 {
   margin: 0;
-  padding-top: 1rem;
+  padding: 1rem 0;
   font-size: 2rem;
   font-weight: 400;
 }
@@ -75,7 +75,13 @@ h2 {
 h3 {
   margin: 0;
   font-size: 1.25rem;
-  font-weight: 400;
+  font-weight: 300;
+}
+
+h4 {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 200;
 }
 
 p {
@@ -194,7 +200,8 @@ img.socialIcon {
   background-color: #fff;
   border-radius: 10px;
   margin: 3rem auto;
-  padding: 4rem;
+  padding: 3rem;
+  box-shadow: 0 4px 6px #0000001a;
 }
 
 @media (max-width: 768px) {
@@ -212,26 +219,20 @@ img.socialIcon {
 }
 
 .skills-list {
-  text-align: left;
-  columns: 2;
-  gap: 3rem;
-  margin: 2rem 3rem;
-  font-size: 1.125rem;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1rem;
+  padding: 0;
+  list-style: none;
+  display: flex;
 }
 
-@media (max-width: 1000px) {
-  .skills-list {
-    columns: 1;
-    margin: 1.5rem 2rem;
-    font-size: 1rem;
-  }
-}
-
-@media (max-width: 480px) {
-  .skills-list {
-    margin: 1rem 1.5rem;
-    font-size: .875rem;
-  }
+.skills-list li {
+  color: #fff;
+  background-color: #7c7b8d;
+  border-radius: 20px;
+  padding: .5rem 1rem;
+  font-size: .9rem;
 }
 
 .experience-container {
@@ -257,22 +258,87 @@ img.socialIcon {
   }
 }
 
-.educations {
+.educations, .jobs {
   text-align: left;
   margin-top: 2rem;
 }
 
-.education h4, p {
+.education, .job {
+  margin: .5rem 0;
+}
+
+.education h4, .job h4 {
+  font-size: 1.125rem;
+  font-weight: 600;
+}
+
+.education p, .job p {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 400;
+}
+
+.job ul {
   margin: 0;
 }
 
-.jobs {
-  text-align: left;
+.portfolio-container {
+  width: 70%;
+  box-sizing: border-box;
+  background-color: #fff;
+  border-radius: 10px;
+  margin: 3rem auto;
+  padding: 4rem;
+}
+
+.portfolio-cards-container {
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 2rem;
   margin-top: 2rem;
+  display: flex;
 }
 
-.job h4, p, .job ul {
-  margin: 0;
+.portfolio-card {
+  color: #fff;
+  width: 300px;
+  background-color: #393965;
+  border-radius: 10px;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  display: flex;
+  overflow: hidden;
+  box-shadow: 0 4px 6px #0000001a;
+}
+
+.portfolio-card img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+}
+
+.portfolio-content {
+  padding: 1rem;
+}
+
+.portfolio-content h3 {
+  margin: 0 0 .5rem;
+}
+
+.portfolio-content p {
+  margin: 0 0 1rem;
+  font-size: .9rem;
+}
+
+.portfolio-content a {
+  color: #fff;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.portfolio-content a:hover {
+  color: var(--accent-color);
 }
 
 /*# sourceMappingURL=index.4d663569.css.map */
