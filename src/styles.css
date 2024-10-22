@@ -75,11 +75,17 @@ h2 {
   font-size: 2rem;
   font-weight: 400;
   margin: 0;
-  padding-top: 1rem;
+  padding: 1rem 0rem;
 }
 
 h3 {
-  font-weight: 400;
+  font-weight: 300;
+  font-size: 1.25rem;
+  margin: 0;
+}
+
+h4 {
+  font-weight: 200;
   font-size: 1.25rem;
   margin: 0;
 }
@@ -199,10 +205,11 @@ img.socialIcon {
 .about-container {
   background-color: white;
   width: 70%;
-  padding: 4rem;
+  padding: 3rem;
   margin: 3rem auto;
   box-sizing: border-box;
   border-radius: 10px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
 }
 
 /* Responsive adjustments for about-container */
@@ -221,27 +228,20 @@ img.socialIcon {
 }
 
 .skills-list {
-  text-align: left;
-  columns: 2;
-  font-size: 1.125rem;
-  margin: 2rem 3rem;
-  gap: 3rem;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1rem;
+  list-style: none;
+  padding: 0;
 }
 
-/* Responsive adjustments for skills-list */
-@media (max-width: 1000px) {
-  .skills-list {
-    columns: 1;
-    font-size: 1rem;
-    margin: 1.5rem 2rem;
-  }
-}
-
-@media (max-width: 480px) {
-  .skills-list {
-    font-size: .875rem;
-    margin: 1rem 1.5rem;
-  }
+.skills-list li {
+  background-color: rgb(124, 123, 141);
+  color: white;
+  padding: 0.5rem 1rem;
+  border-radius: 20px;
+  font-size: 0.9rem;
 }
 
 /* Styles for the experience section */
@@ -269,21 +269,23 @@ img.socialIcon {
   }
 }
 
-.educations {
+.educations, .jobs {
   margin-top: 2rem;
   text-align: left;
 }
 
-.education h4,p{
-  margin: 0;
+.education, .job {
+  margin: 0.5rem 0rem;
 }
 
-.jobs {
-  margin-top: 2rem;
-  text-align: left;
+.education h4, .job h4 {
+  font-weight:600;
+  font-size: 1.125rem;
 }
 
-.job h4,p{
+.education p, .job p{
+  font-weight:400;
+  font-size: 1rem;
   margin: 0;
 }
 

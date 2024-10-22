@@ -9,19 +9,22 @@
  */
 
 import React from "react";
+import "../styles/Portfolio.css";
 
 /**
- * Desk image
+ * Portfolio background image
  *
- * Below is a sample desk image. Feel free to update this to an image of your choice,
- * updating below imageAltText to string that represents what you see in that image.
+ * Below is a sample image. Upload the image of your choice into the "images"
+ * directory and import here for use. Then, set imageAltText to string that 
+ * represents what you see in that image.
+ *
  *
  * Need an image? Check out https://unsplash.com to download a photo you
  * freely use on your site.
  */
-import image from "../images/design-desk.jpeg";
+import image from "../images/coding-screen.jpg";
 
-const imageAltText = "desktop with books and laptop";
+const imageAltText = "coding-screen";
 
 /**
  * Project list
@@ -31,50 +34,48 @@ const imageAltText = "desktop with books and laptop";
  */
 const projectList = [
   {
-    title: "10 Things To Know About Azure Static Web Apps 🎉",
+    title: "My Plant Doctor",
     description:
-      "Collaboration to create a beginner friendly article to help explain Azure Static Web Apps and tooling to get started.",
-    url: "https://dev.to/azure/10-things-to-know-about-azure-static-web-apps-3n4i",
+      "A web app that helps users identify plant diseases and provides solutions to treat them utilizing Azure Functions and Plant.id API.",
+    url: "https://chang-won-choi.github.io/my-plant-doctor-web-app/",
   },
   {
-    title: "Web Development for Beginners",
+    title: "Log Analysis Tool",
     description:
-      "Contributed sketch note imagery to accompany each lesson. These help provide visual representation of what is being taught.",
-    url: "https://github.com/microsoft/web-dev-for-beginners",
+      "A web app that helps users analyze log files and provides insights on the data utilizing Azure Functions and OpenAI API.",
+    url: "https://chang-won-choi.github.io/log-analysis-web-app/",
   },
   {
-    title: "My Resume Site",
+    title: "Motion Shooter",
     description:
-      "Created from Microsoft's resume workshop and deployed to GitHub pages. Includes my experience and design abilities.",
-    url: "https://github.com/microsoft/workshop-library/tree/main/full/build-resume-website",
+      "A web-based game that allows users to control a spaceship and shoot down enemy spaceships through arm motions utilizing Google's Teachable Machine.",
+    url: "https://chang-won-choi.github.io/Motion-Shooter/",
   },
   {
-    title: "GitHub Codespaces and github.dev",
     description:
-      "Video interview to explain when to use GitHub.dev versus GitHub Codespaces, and how best to use each tool.",
-    url: "https://www.youtube.com/watch?v=c3hHhRME_XI",
+      "Stay tuned for more projects! I am constantly working on new projects and will update this section as they are completed.",
   },
 ];
 
 const Portfolio = () => {
   return (
     <section className="padding" id="portfolio">
-      <h2 style={{ textAlign: "center" }}>Portfolio</h2>
-      <div style={{ display: "flex", flexDirection: "row", paddingTop: "3rem" }}>
-        <div style={{ maxWidth: "40%", alignSelf: "center" }}>
-          <img
-            src={image}
-            style={{ height: "90%", width: "100%", objectFit: "cover" }}
-            alt={imageAltText}
-          />
-        </div>
-        <div className="container">
+      <img className="background" src={image} alt={imageAltText} />
+      <div className="portfolio-container">
+        <h2>Portfolio</h2>
+        <div className="portfolio-cards-container">
           {projectList.map((project) => (
-            <div className="box" key={project.title}>
-              <a href={project.url} target="_blank" rel="noopener noreferrer">
-                <h3 style={{ flexBasis: "40px" }}>{project.title}</h3>
-              </a>
-              <p className="small">{project.description}</p>
+            <div className="portfolio-card" key={project.title || project.description}>
+              {/* <img src={project.image} alt={project.title} /> */}
+              <div className="portfolio-content">
+                {project.title && <h3>{project.title}</h3>}
+                <p>{project.description}</p>
+                {project.url && (
+                  <a href={project.url} target="_blank" rel="noopener noreferrer">
+                    View Project
+                  </a>
+                )}
+              </div>
             </div>
           ))}
         </div>

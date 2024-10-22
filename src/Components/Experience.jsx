@@ -51,9 +51,7 @@ const Experience = () => {
           </h3>
           <div className="job">
             <h4>Software Engineering Consultant, Kaar Technologies</h4>
-            <p>
-              <strong>Duration:</strong> June 2021 - June 2024, Chicago, IL
-            </p>
+            <p>June 2021 - June 2024, Chicago, IL</p>
             <ul>
               <li>
                 Developed and deployed over 10 full stack applications using Java, Python, and
@@ -72,9 +70,7 @@ const Experience = () => {
 
           <div className="job">
             <h4>Covid-19 Data Analysis Assistant, National Medical Center</h4>
-            <p>
-              <strong>Duration:</strong> March 2020 - June 2020, Seoul, South Korea
-            </p>
+            <p>March 2020 - June 2020, Seoul, South Korea</p>
             <ul>
               <li>
                 Collaborated with multiple hospitals to streamline data sharing processes during the
@@ -93,9 +89,7 @@ const Experience = () => {
 
           <div className="job">
             <h4>Administrative Specialist, Republic of Korea Army</h4>
-            <p>
-              <strong>Duration:</strong> August 2018 - March 2020, South Korea
-            </p>
+            <p>August 2018 - March 2020, South Korea</p>
             <ul>
               <li>
                 Participated in daily training exercises with the 12th Signal Group, enhancing
