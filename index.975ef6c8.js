@@ -27169,33 +27169,15 @@ try {
 var parcelHelpers = require("@parcel/transformer-js/src/esmodule-helpers.js");
 parcelHelpers.defineInteropFlag(exports);
 var _jsxDevRuntime = require("react/jsx-dev-runtime");
-/**
- * About component
- *
- * Space for you to describe more about yourself.
- */ var _react = require("react");
+var _react = require("react");
 var _reactDefault = parcelHelpers.interopDefault(_react);
 var _downArrowSvg = require("../images/down-arrow.svg");
 var _downArrowSvgDefault = parcelHelpers.interopDefault(_downArrowSvg);
-/**
- * About background image
- *
- * Below is a sample image. Upload the image of your choice into the "images"
- * directory and import here for use. Then, set imageAltText to string that 
- * represents what you see in that image.
- *
- * Need an image? Check out https://unsplash.com to download a image you
- * freely use on your site.
- */ var _darkAbstractJpg = require("../images/dark-abstract.jpg");
+var _darkAbstractJpg = require("../images/dark-abstract.jpg");
 var _darkAbstractJpgDefault = parcelHelpers.interopDefault(_darkAbstractJpg);
 const imageAltText = "purple and blue abstract background";
-/**
- * Sort description that expands on your title on the Home component.
- */ const description = `I am a Master's CS student studying at University of Illinois at Chicago with over three years of experience in full-stack application development.`;
-/**
- * List of some of skills or technologies you work on, are learning,
- * passionate about, or enjoy,
- */ const skillsList = [
+const description = `I am a Master's CS student studying at University of Illinois at Chicago with over three years of experience in full-stack application development.`;
+const skillsList = [
     "Java",
     "Python",
     "C/C++",
@@ -27217,15 +27199,13 @@ const imageAltText = "purple and blue abstract background";
     "Object-Oriented Programming",
     "Technical Support", 
 ];
-/**
- * Use this to give more information about what you are passionate about,
- * how you best work, or even a quote. This will help someone learn more
- * about you on a professional level.
- */ const detailOrQuote = "My current focus is in leveraging cybersecurity and AI to optimize and enhance software quality and user experience.";
+const detailOrQuote = "My current focus is in leveraging cybersecurity and AI to optimize and enhance software quality and user experience.";
 const About = ()=>{
     const handleScrollToAbout = (event)=>{
         event.preventDefault();
-        document.getElementById("experience").scrollIntoView({
+        const targetId = event.target.getAttribute("href").substring(1);
+        const targetElement = document.getElementById(targetId);
+        if (targetElement) targetElement.scrollIntoView({
             behavior: "smooth"
         });
     };
@@ -27239,7 +27219,7 @@ const About = ()=>{
                 alt: imageAltText
             }, void 0, false, {
                 fileName: "src/Components/About.jsx",
-                lineNumber: 72,
+                lineNumber: 45,
                 columnNumber: 7
             }, undefined),
             /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("div", {
@@ -27249,19 +27229,19 @@ const About = ()=>{
                         children: "About Myself"
                     }, void 0, false, {
                         fileName: "src/Components/About.jsx",
-                        lineNumber: 74,
+                        lineNumber: 47,
                         columnNumber: 9
                     }, undefined),
                     /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("p", {
                         children: description
                     }, void 0, false, {
                         fileName: "src/Components/About.jsx",
-                        lineNumber: 75,
+                        lineNumber: 48,
                         columnNumber: 9
                     }, undefined),
                     /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("hr", {}, void 0, false, {
                         fileName: "src/Components/About.jsx",
-                        lineNumber: 76,
+                        lineNumber: 49,
                         columnNumber: 9
                     }, undefined),
                     /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("ul", {
@@ -27270,17 +27250,17 @@ const About = ()=>{
                                 children: skill
                             }, skill, false, {
                                 fileName: "src/Components/About.jsx",
-                                lineNumber: 79,
+                                lineNumber: 52,
                                 columnNumber: 13
                             }, undefined))
                     }, void 0, false, {
                         fileName: "src/Components/About.jsx",
-                        lineNumber: 77,
+                        lineNumber: 50,
                         columnNumber: 9
                     }, undefined),
                     /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("hr", {}, void 0, false, {
                         fileName: "src/Components/About.jsx",
-                        lineNumber: 82,
+                        lineNumber: 55,
                         columnNumber: 9
                     }, undefined),
                     /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("p", {
@@ -27290,13 +27270,13 @@ const About = ()=>{
                         children: detailOrQuote
                     }, void 0, false, {
                         fileName: "src/Components/About.jsx",
-                        lineNumber: 83,
+                        lineNumber: 56,
                         columnNumber: 9
                     }, undefined)
                 ]
             }, void 0, true, {
                 fileName: "src/Components/About.jsx",
-                lineNumber: 73,
+                lineNumber: 46,
                 columnNumber: 7
             }, undefined),
             /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("a", {
@@ -27308,18 +27288,18 @@ const About = ()=>{
                     alt: "arrow to next section"
                 }, void 0, false, {
                     fileName: "src/Components/About.jsx",
-                    lineNumber: 86,
+                    lineNumber: 59,
                     columnNumber: 9
                 }, undefined)
             }, void 0, false, {
                 fileName: "src/Components/About.jsx",
-                lineNumber: 85,
+                lineNumber: 58,
                 columnNumber: 7
             }, undefined)
         ]
     }, void 0, true, {
         fileName: "src/Components/About.jsx",
-        lineNumber: 71,
+        lineNumber: 44,
         columnNumber: 5
     }, undefined);
 };
@@ -28542,12 +28522,7 @@ try {
 var parcelHelpers = require("@parcel/transformer-js/src/esmodule-helpers.js");
 parcelHelpers.defineInteropFlag(exports);
 var _jsxDevRuntime = require("react/jsx-dev-runtime");
-/**
- * Header component
- *
- * Top navigation bar for your site. Set to remain visible as the
- * user scrolls so that they can constantly reach any part of your page.
- */ var _react = require("react");
+var _react = require("react");
 var _s = $RefreshSig$();
 const Header = ()=>{
     _s();
@@ -28559,7 +28534,7 @@ const Header = ()=>{
         if (targetElement) targetElement.scrollIntoView({
             behavior: "smooth"
         });
-        setIsNavVisible(false); // Close the nav menu after clicking a link
+        setIsNavVisible(false);
     };
     const toggleNavVisibility = ()=>{
         setIsNavVisible(!isNavVisible);
@@ -28573,7 +28548,7 @@ const Header = ()=>{
                 children: "☰"
             }, void 0, false, {
                 fileName: "src/Components/Header.jsx",
-                lineNumber: 28,
+                lineNumber: 22,
                 columnNumber: 7
             }, undefined),
             /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("div", {
@@ -28585,7 +28560,7 @@ const Header = ()=>{
                         children: "Home"
                     }, void 0, false, {
                         fileName: "src/Components/Header.jsx",
-                        lineNumber: 32,
+                        lineNumber: 26,
                         columnNumber: 9
                     }, undefined),
                     /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("a", {
@@ -28594,7 +28569,7 @@ const Header = ()=>{
                         children: "About"
                     }, void 0, false, {
                         fileName: "src/Components/Header.jsx",
-                        lineNumber: 35,
+                        lineNumber: 29,
                         columnNumber: 9
                     }, undefined),
                     /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("a", {
@@ -28603,7 +28578,7 @@ const Header = ()=>{
                         children: "Experiences"
                     }, void 0, false, {
                         fileName: "src/Components/Header.jsx",
-                        lineNumber: 38,
+                        lineNumber: 32,
                         columnNumber: 9
                     }, undefined),
                     /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("a", {
@@ -28612,7 +28587,7 @@ const Header = ()=>{
                         children: "Portfolio"
                     }, void 0, false, {
                         fileName: "src/Components/Header.jsx",
-                        lineNumber: 41,
+                        lineNumber: 35,
                         columnNumber: 9
                     }, undefined),
                     /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("a", {
@@ -28621,19 +28596,19 @@ const Header = ()=>{
                         children: "Contact"
                     }, void 0, false, {
                         fileName: "src/Components/Header.jsx",
-                        lineNumber: 44,
+                        lineNumber: 38,
                         columnNumber: 9
                     }, undefined)
                 ]
             }, void 0, true, {
                 fileName: "src/Components/Header.jsx",
-                lineNumber: 31,
+                lineNumber: 25,
                 columnNumber: 7
             }, undefined)
         ]
     }, void 0, true, {
         fileName: "src/Components/Header.jsx",
-        lineNumber: 27,
+        lineNumber: 21,
         columnNumber: 5
     }, undefined);
 };
@@ -28939,22 +28914,9 @@ try {
 var parcelHelpers = require("@parcel/transformer-js/src/esmodule-helpers.js");
 parcelHelpers.defineInteropFlag(exports);
 var _jsxDevRuntime = require("react/jsx-dev-runtime");
-/**
- * About component
- *
- * Space for you to describe more about yourself.
- */ var _react = require("react");
+var _react = require("react");
 var _reactDefault = parcelHelpers.interopDefault(_react);
-/**
- * About background image
- *
- * Below is a sample image. Upload the image of your choice into the "images"
- * directory and import here for use. Then, set imageAltText to string that
- * represents what you see in that image.
- *
- * Need an image? Check out https://unsplash.com to download a image you
- * freely use on your site.
- */ var _personCodingJpg = require("../images/person-coding.jpg");
+var _personCodingJpg = require("../images/person-coding.jpg");
 var _personCodingJpgDefault = parcelHelpers.interopDefault(_personCodingJpg);
 var _downArrowSvg = require("../images/down-arrow.svg");
 var _downArrowSvgDefault = parcelHelpers.interopDefault(_downArrowSvg);
@@ -28962,7 +28924,9 @@ const imageAltText = "purple and blue abstract background";
 const Experience = ()=>{
     const handleScrollToAbout = (event)=>{
         event.preventDefault();
-        document.getElementById("portfolio").scrollIntoView({
+        const targetId = event.target.getAttribute("href").substring(1);
+        const targetElement = document.getElementById(targetId);
+        if (targetElement) targetElement.scrollIntoView({
             behavior: "smooth"
         });
     };
@@ -28976,7 +28940,7 @@ const Experience = ()=>{
                 alt: imageAltText
             }, void 0, false, {
                 fileName: "src/Components/Experience.jsx",
-                lineNumber: 32,
+                lineNumber: 19,
                 columnNumber: 7
             }, undefined),
             /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("div", {
@@ -28986,7 +28950,7 @@ const Experience = ()=>{
                         children: "Experiences"
                     }, void 0, false, {
                         fileName: "src/Components/Experience.jsx",
-                        lineNumber: 34,
+                        lineNumber: 21,
                         columnNumber: 9
                     }, undefined),
                     /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("div", {
@@ -28995,6 +28959,74 @@ const Experience = ()=>{
                             /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("h3", {
                                 children: /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("strong", {
                                     children: "Education"
+                                }, void 0, false, {
+                                    fileName: "src/Components/Experience.jsx",
+                                    lineNumber: 24,
+                                    columnNumber: 13
+                                }, undefined)
+                            }, void 0, false, {
+                                fileName: "src/Components/Experience.jsx",
+                                lineNumber: 23,
+                                columnNumber: 11
+                            }, undefined),
+                            /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("div", {
+                                className: "education",
+                                children: [
+                                    /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("h4", {
+                                        children: "University of Illinois at Chicago"
+                                    }, void 0, false, {
+                                        fileName: "src/Components/Experience.jsx",
+                                        lineNumber: 27,
+                                        columnNumber: 13
+                                    }, undefined),
+                                    /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("p", {
+                                        children: "Master's in Computer Science, Expected in 12/2025"
+                                    }, void 0, false, {
+                                        fileName: "src/Components/Experience.jsx",
+                                        lineNumber: 28,
+                                        columnNumber: 13
+                                    }, undefined)
+                                ]
+                            }, void 0, true, {
+                                fileName: "src/Components/Experience.jsx",
+                                lineNumber: 26,
+                                columnNumber: 11
+                            }, undefined),
+                            /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("div", {
+                                className: "education",
+                                children: [
+                                    /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("h4", {
+                                        children: "University of Wisconsin - Madison"
+                                    }, void 0, false, {
+                                        fileName: "src/Components/Experience.jsx",
+                                        lineNumber: 31,
+                                        columnNumber: 13
+                                    }, undefined),
+                                    /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("p", {
+                                        children: "Bachelor's in Computer Engineering, Graduated in 05/2021"
+                                    }, void 0, false, {
+                                        fileName: "src/Components/Experience.jsx",
+                                        lineNumber: 32,
+                                        columnNumber: 13
+                                    }, undefined)
+                                ]
+                            }, void 0, true, {
+                                fileName: "src/Components/Experience.jsx",
+                                lineNumber: 30,
+                                columnNumber: 11
+                            }, undefined)
+                        ]
+                    }, void 0, true, {
+                        fileName: "src/Components/Experience.jsx",
+                        lineNumber: 22,
+                        columnNumber: 9
+                    }, undefined),
+                    /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("div", {
+                        className: "jobs",
+                        children: [
+                            /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("h3", {
+                                children: /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("strong", {
+                                    children: "Work History"
                                 }, void 0, false, {
                                     fileName: "src/Components/Experience.jsx",
                                     lineNumber: 37,
@@ -29006,20 +29038,49 @@ const Experience = ()=>{
                                 columnNumber: 11
                             }, undefined),
                             /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("div", {
-                                className: "education",
+                                className: "job",
                                 children: [
                                     /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("h4", {
-                                        children: "University of Illinois at Chicago"
+                                        children: "Software Engineering Consultant, Kaar Technologies"
                                     }, void 0, false, {
                                         fileName: "src/Components/Experience.jsx",
                                         lineNumber: 40,
                                         columnNumber: 13
                                     }, undefined),
                                     /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("p", {
-                                        children: "Master's in Computer Science, Expected in 12/2025"
+                                        children: "June 2021 - June 2024, Chicago, IL"
                                     }, void 0, false, {
                                         fileName: "src/Components/Experience.jsx",
                                         lineNumber: 41,
+                                        columnNumber: 13
+                                    }, undefined),
+                                    /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("ul", {
+                                        children: [
+                                            /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("li", {
+                                                children: "Developed and deployed over 10 full stack applications using Java, Python, and Vue.js, improving project delivery speed."
+                                            }, void 0, false, {
+                                                fileName: "src/Components/Experience.jsx",
+                                                lineNumber: 43,
+                                                columnNumber: 15
+                                            }, undefined),
+                                            /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("li", {
+                                                children: "Successfully communicated technical choices to clients, enhancing client satisfaction scores."
+                                            }, void 0, false, {
+                                                fileName: "src/Components/Experience.jsx",
+                                                lineNumber: 47,
+                                                columnNumber: 15
+                                            }, undefined),
+                                            /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("li", {
+                                                children: "Implemented Agile methodologies using SpiraTeam and Jira, improving project tracking and reducing delivery times."
+                                            }, void 0, false, {
+                                                fileName: "src/Components/Experience.jsx",
+                                                lineNumber: 51,
+                                                columnNumber: 15
+                                            }, undefined)
+                                        ]
+                                    }, void 0, true, {
+                                        fileName: "src/Components/Experience.jsx",
+                                        lineNumber: 42,
                                         columnNumber: 13
                                     }, undefined)
                                 ]
@@ -29029,117 +29090,20 @@ const Experience = ()=>{
                                 columnNumber: 11
                             }, undefined),
                             /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("div", {
-                                className: "education",
-                                children: [
-                                    /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("h4", {
-                                        children: "University of Wisconsin - Madison"
-                                    }, void 0, false, {
-                                        fileName: "src/Components/Experience.jsx",
-                                        lineNumber: 44,
-                                        columnNumber: 13
-                                    }, undefined),
-                                    /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("p", {
-                                        children: "Bachelor's in Computer Engineering, Graduated in 05/2021"
-                                    }, void 0, false, {
-                                        fileName: "src/Components/Experience.jsx",
-                                        lineNumber: 45,
-                                        columnNumber: 13
-                                    }, undefined)
-                                ]
-                            }, void 0, true, {
-                                fileName: "src/Components/Experience.jsx",
-                                lineNumber: 43,
-                                columnNumber: 11
-                            }, undefined)
-                        ]
-                    }, void 0, true, {
-                        fileName: "src/Components/Experience.jsx",
-                        lineNumber: 35,
-                        columnNumber: 9
-                    }, undefined),
-                    /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("div", {
-                        className: "jobs",
-                        children: [
-                            /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("h3", {
-                                children: /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("strong", {
-                                    children: "Work History"
-                                }, void 0, false, {
-                                    fileName: "src/Components/Experience.jsx",
-                                    lineNumber: 50,
-                                    columnNumber: 13
-                                }, undefined)
-                            }, void 0, false, {
-                                fileName: "src/Components/Experience.jsx",
-                                lineNumber: 49,
-                                columnNumber: 11
-                            }, undefined),
-                            /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("div", {
-                                className: "job",
-                                children: [
-                                    /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("h4", {
-                                        children: "Software Engineering Consultant, Kaar Technologies"
-                                    }, void 0, false, {
-                                        fileName: "src/Components/Experience.jsx",
-                                        lineNumber: 53,
-                                        columnNumber: 13
-                                    }, undefined),
-                                    /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("p", {
-                                        children: "June 2021 - June 2024, Chicago, IL"
-                                    }, void 0, false, {
-                                        fileName: "src/Components/Experience.jsx",
-                                        lineNumber: 54,
-                                        columnNumber: 13
-                                    }, undefined),
-                                    /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("ul", {
-                                        children: [
-                                            /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("li", {
-                                                children: "Developed and deployed over 10 full stack applications using Java, Python, and Vue.js, improving project delivery speed."
-                                            }, void 0, false, {
-                                                fileName: "src/Components/Experience.jsx",
-                                                lineNumber: 56,
-                                                columnNumber: 15
-                                            }, undefined),
-                                            /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("li", {
-                                                children: "Successfully communicated technical choices to clients, enhancing client satisfaction scores."
-                                            }, void 0, false, {
-                                                fileName: "src/Components/Experience.jsx",
-                                                lineNumber: 60,
-                                                columnNumber: 15
-                                            }, undefined),
-                                            /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("li", {
-                                                children: "Implemented Agile methodologies using SpiraTeam and Jira, improving project tracking and reducing delivery times."
-                                            }, void 0, false, {
-                                                fileName: "src/Components/Experience.jsx",
-                                                lineNumber: 64,
-                                                columnNumber: 15
-                                            }, undefined)
-                                        ]
-                                    }, void 0, true, {
-                                        fileName: "src/Components/Experience.jsx",
-                                        lineNumber: 55,
-                                        columnNumber: 13
-                                    }, undefined)
-                                ]
-                            }, void 0, true, {
-                                fileName: "src/Components/Experience.jsx",
-                                lineNumber: 52,
-                                columnNumber: 11
-                            }, undefined),
-                            /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("div", {
                                 className: "job",
                                 children: [
                                     /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("h4", {
                                         children: "Covid-19 Data Analysis Assistant, National Medical Center"
                                     }, void 0, false, {
                                         fileName: "src/Components/Experience.jsx",
-                                        lineNumber: 72,
+                                        lineNumber: 59,
                                         columnNumber: 13
                                     }, undefined),
                                     /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("p", {
                                         children: "March 2020 - June 2020, Seoul, South Korea"
                                     }, void 0, false, {
                                         fileName: "src/Components/Experience.jsx",
-                                        lineNumber: 73,
+                                        lineNumber: 60,
                                         columnNumber: 13
                                     }, undefined),
                                     /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("ul", {
@@ -29148,33 +29112,33 @@ const Experience = ()=>{
                                                 children: "Collaborated with multiple hospitals to streamline data sharing processes during the Covid-19 pandemic."
                                             }, void 0, false, {
                                                 fileName: "src/Components/Experience.jsx",
-                                                lineNumber: 75,
+                                                lineNumber: 62,
                                                 columnNumber: 15
                                             }, undefined),
                                             /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("li", {
                                                 children: "Performed data cleansing and transformation on large datasets of Covid-19 patient data, improving data accuracy for research use."
                                             }, void 0, false, {
                                                 fileName: "src/Components/Experience.jsx",
-                                                lineNumber: 79,
+                                                lineNumber: 66,
                                                 columnNumber: 15
                                             }, undefined),
                                             /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("li", {
                                                 children: "Created visual representations of Covid-19 patient data using Tableau, aiding researchers in data analysis and decision-making."
                                             }, void 0, false, {
                                                 fileName: "src/Components/Experience.jsx",
-                                                lineNumber: 83,
+                                                lineNumber: 70,
                                                 columnNumber: 15
                                             }, undefined)
                                         ]
                                     }, void 0, true, {
                                         fileName: "src/Components/Experience.jsx",
-                                        lineNumber: 74,
+                                        lineNumber: 61,
                                         columnNumber: 13
                                     }, undefined)
                                 ]
                             }, void 0, true, {
                                 fileName: "src/Components/Experience.jsx",
-                                lineNumber: 71,
+                                lineNumber: 58,
                                 columnNumber: 11
                             }, undefined),
                             /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("div", {
@@ -29184,14 +29148,14 @@ const Experience = ()=>{
                                         children: "Administrative Specialist, Republic of Korea Army"
                                     }, void 0, false, {
                                         fileName: "src/Components/Experience.jsx",
-                                        lineNumber: 91,
+                                        lineNumber: 78,
                                         columnNumber: 13
                                     }, undefined),
                                     /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("p", {
                                         children: "August 2018 - March 2020, South Korea"
                                     }, void 0, false, {
                                         fileName: "src/Components/Experience.jsx",
-                                        lineNumber: 92,
+                                        lineNumber: 79,
                                         columnNumber: 13
                                     }, undefined),
                                     /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("ul", {
@@ -29200,45 +29164,45 @@ const Experience = ()=>{
                                                 children: "Participated in daily training exercises with the 12th Signal Group, enhancing operational readiness and communication efficiency."
                                             }, void 0, false, {
                                                 fileName: "src/Components/Experience.jsx",
-                                                lineNumber: 94,
+                                                lineNumber: 81,
                                                 columnNumber: 15
                                             }, undefined),
                                             /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("li", {
                                                 children: "Facilitated communication between officers and military contractors, ensuring smooth coordination and project execution."
                                             }, void 0, false, {
                                                 fileName: "src/Components/Experience.jsx",
-                                                lineNumber: 98,
+                                                lineNumber: 85,
                                                 columnNumber: 15
                                             }, undefined),
                                             /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("li", {
                                                 children: "Led and managed a squad of 10 soldiers, overseeing daily operations and maintaining high standards of discipline and performance."
                                             }, void 0, false, {
                                                 fileName: "src/Components/Experience.jsx",
-                                                lineNumber: 102,
+                                                lineNumber: 89,
                                                 columnNumber: 15
                                             }, undefined)
                                         ]
                                     }, void 0, true, {
                                         fileName: "src/Components/Experience.jsx",
-                                        lineNumber: 93,
+                                        lineNumber: 80,
                                         columnNumber: 13
                                     }, undefined)
                                 ]
                             }, void 0, true, {
                                 fileName: "src/Components/Experience.jsx",
-                                lineNumber: 90,
+                                lineNumber: 77,
                                 columnNumber: 11
                             }, undefined)
                         ]
                     }, void 0, true, {
                         fileName: "src/Components/Experience.jsx",
-                        lineNumber: 48,
+                        lineNumber: 35,
                         columnNumber: 9
                     }, undefined)
                 ]
             }, void 0, true, {
                 fileName: "src/Components/Experience.jsx",
-                lineNumber: 33,
+                lineNumber: 20,
                 columnNumber: 7
             }, undefined),
             /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("a", {
@@ -29250,18 +29214,18 @@ const Experience = ()=>{
                     alt: "arrow to next section"
                 }, void 0, false, {
                     fileName: "src/Components/Experience.jsx",
-                    lineNumber: 111,
+                    lineNumber: 98,
                     columnNumber: 9
                 }, undefined)
             }, void 0, false, {
                 fileName: "src/Components/Experience.jsx",
-                lineNumber: 110,
+                lineNumber: 97,
                 columnNumber: 7
             }, undefined)
         ]
     }, void 0, true, {
         fileName: "src/Components/Experience.jsx",
-        lineNumber: 31,
+        lineNumber: 18,
         columnNumber: 5
     }, undefined);
 };
