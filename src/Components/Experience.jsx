@@ -5,10 +5,9 @@ import arrowSvg from "../images/down-arrow.svg";
 const imageAltText = "purple and blue abstract background";
 
 const Experience = () => {
-  const handleScrollToPortfolio = (event) => {
+  const handleScrollToAbout = (event) => {
     event.preventDefault();
-    const targetElement = document.getElementById("portfolio");
-    window.scrollTo({ top: targetElement.offsetTop, behavior: "smooth" });
+    document.getElementById("portfolio").scrollIntoView({ behavior: "smooth" });
   };
 
   return (
@@ -91,7 +90,7 @@ const Experience = () => {
           </div>
         </div>
       </div>
-      <a className="arrow" href="#portfolio" onClick={handleScrollToPortfolio}>
+      <a className="arrow" href="#portfolio" onClick={handleScrollToAbout}>
         <img src={arrowSvg} alt="arrow to next section" />
       </a>
     </section>

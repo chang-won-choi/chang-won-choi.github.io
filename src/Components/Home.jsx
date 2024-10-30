@@ -8,8 +8,7 @@ const imageAltText = "note-taking";
 const Home = ({ name, title }) => {
   const handleScrollToAbout = (event) => {
     event.preventDefault();
-    const targetElement = document.getElementById("about");
-    window.scrollTo({ top: targetElement.offsetTop, behavior: "smooth" });
+    document.getElementById("about").scrollIntoView({ behavior: "smooth" });
   };
 
   return (
