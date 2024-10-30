@@ -6,13 +6,9 @@ import image from "../images/note-taking.jpg";
 const imageAltText = "note-taking";
 
 const Home = ({ name, title }) => {
-  const handleScrollToLink = (event) => {
+  const handleScrollToAbout = (event) => {
     event.preventDefault();
-    const targetId = event.target.getAttribute("href").substring(1);
-    const targetElement = document.getElementById(targetId);
-    if (targetElement) {
-      targetElement.scrollIntoView({ behavior: "smooth" });
-    }
+    document.getElementById("about").scrollIntoView({ behavior: "smooth" });
   };
 
   return (
@@ -22,7 +18,7 @@ const Home = ({ name, title }) => {
         <h1>{name}</h1>
         <h2>{title}</h2>
       </div>
-      <a className="arrow" href="#about" onClick={handleScrollToLink}>
+      <a className="arrow" href="#about" onClick={handleScrollToAbout}>
         <img src={arrowSvg} alt="arrow to next section" />
       </a>
     </section>
