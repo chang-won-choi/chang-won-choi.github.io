@@ -1,37 +1,8 @@
-/**
- * Portfolio component
- *
- * Highlights some of  your creations. These can be designs, websites,
- * open source contributions, articles you've written and more.
- *
- * This is a great area for you to to continually add to and refine
- * as you continue to learn and create.
- */
-
 import React from "react";
 import "../styles/Portfolio.css";
-
-/**
- * Portfolio background image
- *
- * Below is a sample image. Upload the image of your choice into the "images"
- * directory and import here for use. Then, set imageAltText to string that 
- * represents what you see in that image.
- *
- *
- * Need an image? Check out https://unsplash.com to download a photo you
- * freely use on your site.
- */
 import image from "../images/coding-screen.jpg";
 
 const imageAltText = "coding-screen";
-
-/**
- * Project list
- *
- * An array of objects that will be used to display for your project
- * links section. Below is a sample, update to reflect links you'd like to highlight.
- */
 const projectList = [
   {
     title: "My Plant Doctor",
@@ -66,7 +37,6 @@ const Portfolio = () => {
         <div className="portfolio-cards-container">
           {projectList.map((project) => (
             <div className="portfolio-card" key={project.title || project.description}>
-              {/* <img src={project.image} alt={project.title} /> */}
               <div className="portfolio-content">
                 {project.title && <h3>{project.title}</h3>}
                 <p>{project.description}</p>
