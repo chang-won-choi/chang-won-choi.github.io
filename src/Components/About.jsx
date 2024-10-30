@@ -31,7 +31,7 @@ const detailOrQuote =
   "My current focus is in leveraging cybersecurity and AI to optimize and enhance software quality and user experience.";
 
 const About = () => {
-  const handleScrollToAbout = (event) => {
+  const handleScrollToLink = (event) => {
     event.preventDefault();
     const targetId = event.target.getAttribute("href").substring(1);
     const targetElement = document.getElementById(targetId);
@@ -55,7 +55,7 @@ const About = () => {
         <hr />
         <p style={{ padding: "1rem 3rem 0" }}>{detailOrQuote}</p>
       </div>
-      <a className="arrow" href="#experience" onClick={handleScrollToAbout}>
+      <a className="arrow" href="#experience" onClick={handleScrollToLink}>
         <img src={arrowSvg} alt="arrow to next section" />
       </a>
     </section>

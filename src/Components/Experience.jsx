@@ -5,7 +5,7 @@ import arrowSvg from "../images/down-arrow.svg";
 const imageAltText = "purple and blue abstract background";
 
 const Experience = () => {
-  const handleScrollToAbout = (event) => {
+  const handleScrollToLink = (event) => {
     event.preventDefault();
     const targetId = event.target.getAttribute("href").substring(1);
     const targetElement = document.getElementById(targetId);
@@ -94,7 +94,7 @@ const Experience = () => {
           </div>
         </div>
       </div>
-      <a className="arrow" href="#portfolio" onClick={handleScrollToAbout}>
+      <a className="arrow" href="#portfolio" onClick={handleScrollToLink}>
         <img src={arrowSvg} alt="arrow to next section" />
       </a>
     </section>
