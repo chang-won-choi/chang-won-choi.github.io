@@ -1,9 +1,3 @@
-/**
- * Header component
- *
- * Top navigation bar for your site. Set to remain visible as the
- * user scrolls so that they can constantly reach any part of your page.
- */
 import { React, useState } from "react";
 
 const Header = () => {
@@ -16,7 +10,7 @@ const Header = () => {
     if (targetElement) {
       targetElement.scrollIntoView({ behavior: "smooth" });
     }
-    setIsNavVisible(false); // Close the nav menu after clicking a link
+    setIsNavVisible(false);
   };
 
   const toggleNavVisibility = () => {

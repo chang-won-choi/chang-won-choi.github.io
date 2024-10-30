@@ -1,21 +1,4 @@
-/**
- * About component
- *
- * Space for you to describe more about yourself.
- */
-
 import React from "react";
-
-/**
- * About background image
- *
- * Below is a sample image. Upload the image of your choice into the "images"
- * directory and import here for use. Then, set imageAltText to string that
- * represents what you see in that image.
- *
- * Need an image? Check out https://unsplash.com to download a image you
- * freely use on your site.
- */
 import image from "../images/person-coding.jpg";
 import arrowSvg from "../images/down-arrow.svg";
 
@@ -24,7 +7,11 @@ const imageAltText = "purple and blue abstract background";
 const Experience = () => {
   const handleScrollToAbout = (event) => {
     event.preventDefault();
-    document.getElementById("portfolio").scrollIntoView({ behavior: "smooth" });
+    const targetId = event.target.getAttribute("href").substring(1);
+    const targetElement = document.getElementById(targetId);
+    if (targetElement) {
+      targetElement.scrollIntoView({ behavior: "smooth" });
+    }
   };
 
   return (
