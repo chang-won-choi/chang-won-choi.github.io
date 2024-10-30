@@ -7,7 +7,8 @@ const imageAltText = "purple and blue abstract background";
 const Experience = () => {
   const handleScrollToPortfolio = (event) => {
     event.preventDefault();
-    document.getElementById("portfolio").scrollIntoView({ behavior: "smooth" });
+    const targetElement = document.getElementById("portfolio");
+    window.scrollTo({ top: targetElement.offsetTop, behavior: "smooth" });
   };
 
   return (

@@ -33,7 +33,8 @@ const detailOrQuote =
 const About = () => {
   const handleScrollToExperience = (event) => {
     event.preventDefault();
-    document.getElementById("experience").scrollIntoView({ behavior: "smooth" });
+    const targetElement = document.getElementById("experience");
+    window.scrollTo({ top: targetElement.offsetTop, behavior: "smooth" });
   };
 
   return (

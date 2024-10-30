@@ -8,7 +8,7 @@ const Header = () => {
     const targetId = event.target.getAttribute("href").substring(1);
     const targetElement = document.getElementById(targetId);
     if (targetElement) {
-      targetElement.scrollIntoView({ behavior: "smooth" });
+      window.scrollTo({ top: targetElement.offsetTop, behavior: "smooth" });
     }
     setIsNavVisible(false);
   };
