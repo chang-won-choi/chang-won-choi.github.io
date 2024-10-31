@@ -28584,7 +28584,7 @@ const Header = ()=>{
                     /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("a", {
                         href: "#portfolio",
                         onClick: handleScrollToLinks,
-                        children: "Portfolio"
+                        children: "Projects"
                     }, void 0, false, {
                         fileName: "src/Components/Header.jsx",
                         lineNumber: 35,
@@ -28787,7 +28787,7 @@ const Portfolio = ()=>{
                 className: "portfolio-container",
                 children: [
                     /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("h2", {
-                        children: "Portfolio"
+                        children: "Projects"
                     }, void 0, false, {
                         fileName: "src/Components/Portfolio.jsx",
                         lineNumber: 36,
