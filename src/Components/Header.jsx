@@ -33,7 +33,7 @@ const Header = () => {
           Experiences
         </a>
         <a href="#portfolio" onClick={handleScrollToLinks}>
-          Portfolio
+          Projects
         </a>
         <a href="#footer" onClick={handleScrollToLinks}>
           Contact

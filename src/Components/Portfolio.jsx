@@ -7,7 +7,7 @@ const projectList = [
   {
     title: "My Plant Doctor",
     description:
-      "A web app that helps users identify plant diseases and provides solutions to treat them utilizing Azure Functions and Plant.id API.",
+      "A web app that helps users identify plant diseases and provides solutions to treat them utilizing Azure Functions, AWS Lambda, API Gateway, S3, and Plant.id API.",
     url: "https://chang-won-choi.github.io/my-plant-doctor-web-app/",
   },
   {
@@ -33,7 +33,7 @@ const Portfolio = () => {
     <section className="padding" id="portfolio">
       <img className="background" src={image} alt={imageAltText} />
       <div className="portfolio-container">
-        <h2>Portfolio</h2>
+        <h2>Projects</h2>
         <div className="portfolio-cards-container">
           {projectList.map((project) => (
             <div className="portfolio-card" key={project.title || project.description}>
