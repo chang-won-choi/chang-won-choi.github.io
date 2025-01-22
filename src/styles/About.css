@@ -1,0 +1,63 @@
+/* Styles for the about section */
+.about-container {
+  background-color: white;
+  width: 70%;
+  padding: 3rem;
+  margin: 3rem auto;
+  box-sizing: border-box;
+  border-radius: 10px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+/* Responsive adjustments for about-container */
+@media (max-width: 768px) {
+  .about-container {
+    width: 80%;
+    padding: 3rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .about-container {
+    width: 90%;
+    padding: 2rem;
+  }
+}
+
+.skills-list {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: left;
+  gap: 0.5rem;
+  list-style: none;
+  padding: 0;
+}
+
+.skills-list li {
+  background-color: #7c7b8d;
+  color: white;
+  padding: 0.5rem 1rem;
+  border-radius: 20px;
+  font-size: 0.9rem;
+}
+
+.resume-button {
+  margin-top: 2rem;
+  padding: 0.5rem 1rem;
+  background-color: #7c7b8d;
+  color: #fff;
+  border: none;
+  border-radius: 5px;
+  text-decoration: none;
+  display: inline-block;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.resume-button:hover {
+  background-color: #fff;
+  color: #7c7b8d;
+  border-color: #7c7b8d;
+  border-radius: 5px;
+  border-style: solid;
+}

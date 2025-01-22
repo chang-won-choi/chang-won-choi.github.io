@@ -245,49 +245,6 @@ img.socialIcon {
   }
 }
 
-/* Styles for the about section */
-.about-container {
-  background-color: white;
-  width: 70%;
-  padding: 3rem;
-  margin: 3rem auto;
-  box-sizing: border-box;
-  border-radius: 10px;
-  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-}
-
-/* Responsive adjustments for about-container */
-@media (max-width: 768px) {
-  .about-container {
-    width: 80%;
-    padding: 3rem;
-  }
-}
-
-@media (max-width: 480px) {
-  .about-container {
-    width: 90%;
-    padding: 2rem;
-  }
-}
-
-.skills-list {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 1rem;
-  list-style: none;
-  padding: 0;
-}
-
-.skills-list li {
-  background-color: rgb(124, 123, 141);
-  color: white;
-  padding: 0.5rem 1rem;
-  border-radius: 20px;
-  font-size: 0.9rem;
-}
-
 /* Styles for the experience section */
 .experience-container {
   background-color: white;

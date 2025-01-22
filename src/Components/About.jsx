@@ -1,6 +1,8 @@
 import React from "react";
 import arrowSvg from "../images/down-arrow.svg";
 import image from "../images/dark-abstract.jpg";
+import resumePdf from "../resources/resume.pdf";
+import "../styles/About.css";
 
 const imageAltText = "purple and blue abstract background";
 const description = `I am a Master's CS student studying at University of Illinois at Chicago with over three years of experience in full-stack application development.`;
@@ -49,7 +51,10 @@ const About = () => {
           ))}
         </ul>
         <hr />
-        <p style={{ padding: "1rem 3rem 0" }}>{detailOrQuote}</p>
+        <p>{detailOrQuote}</p>
+        <a href={resumePdf} target="_blank" className="resume-button" rel="noreferrer">
+          View Resume
+        </a>
       </div>
       <a className="arrow" href="#experience" onClick={handleScrollToExperience}>
         <img src={arrowSvg} alt="arrow to next section" />
