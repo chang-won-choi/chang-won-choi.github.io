@@ -28141,6 +28141,11 @@ var _codingScreenJpgDefault = parcelHelpers.interopDefault(_codingScreenJpg);
 const imageAltText = "coding-screen";
 const projectList = [
     {
+        title: "AI Recipe Generator",
+        description: "A web app that generates AI-created recipes based on user's inputs utilizing Astro, AWS Lambda, API Gateway, S3 and OpenAI API.",
+        url: "https://ai-recipe-generator.pages.dev/"
+    },
+    {
         title: "My Plant Doctor",
         description: "A web app that helps users identify plant diseases and provides solutions to treat them utilizing Azure Functions, AWS Lambda, API Gateway, S3, and Plant.id API.",
         url: "https://chang-won-choi.github.io/my-plant-doctor-web-app/"
@@ -28170,7 +28175,7 @@ const Portfolio = ()=>{
                 alt: imageAltText
             }, void 0, false, {
                 fileName: "src/Components/Portfolio.jsx",
-                lineNumber: 34,
+                lineNumber: 39,
                 columnNumber: 7
             }, undefined),
             /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("div", {
@@ -28180,7 +28185,7 @@ const Portfolio = ()=>{
                         children: "Projects"
                     }, void 0, false, {
                         fileName: "src/Components/Portfolio.jsx",
-                        lineNumber: 36,
+                        lineNumber: 41,
                         columnNumber: 9
                     }, undefined),
                     /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("div", {
@@ -28194,14 +28199,14 @@ const Portfolio = ()=>{
                                             children: project.title
                                         }, void 0, false, {
                                             fileName: "src/Components/Portfolio.jsx",
-                                            lineNumber: 41,
+                                            lineNumber: 46,
                                             columnNumber: 35
                                         }, undefined),
                                         /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("p", {
                                             children: project.description
                                         }, void 0, false, {
                                             fileName: "src/Components/Portfolio.jsx",
-                                            lineNumber: 42,
+                                            lineNumber: 47,
                                             columnNumber: 17
                                         }, undefined),
                                         project.url && /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("a", {
@@ -28211,35 +28216,35 @@ const Portfolio = ()=>{
                                             children: "View Project"
                                         }, void 0, false, {
                                             fileName: "src/Components/Portfolio.jsx",
-                                            lineNumber: 44,
+                                            lineNumber: 49,
                                             columnNumber: 19
                                         }, undefined)
                                     ]
                                 }, void 0, true, {
                                     fileName: "src/Components/Portfolio.jsx",
-                                    lineNumber: 40,
+                                    lineNumber: 45,
                                     columnNumber: 15
                                 }, undefined)
                             }, project.title || project.description, false, {
                                 fileName: "src/Components/Portfolio.jsx",
-                                lineNumber: 39,
+                                lineNumber: 44,
                                 columnNumber: 13
                             }, undefined))
                     }, void 0, false, {
                         fileName: "src/Components/Portfolio.jsx",
-                        lineNumber: 37,
+                        lineNumber: 42,
                         columnNumber: 9
                     }, undefined)
                 ]
             }, void 0, true, {
                 fileName: "src/Components/Portfolio.jsx",
-                lineNumber: 35,
+                lineNumber: 40,
                 columnNumber: 7
             }, undefined)
         ]
     }, void 0, true, {
         fileName: "src/Components/Portfolio.jsx",
-        lineNumber: 33,
+        lineNumber: 38,
         columnNumber: 5
     }, undefined);
 };
