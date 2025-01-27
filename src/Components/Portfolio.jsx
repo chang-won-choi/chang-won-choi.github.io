@@ -5,6 +5,11 @@ import image from "../images/coding-screen.jpg";
 const imageAltText = "coding-screen";
 const projectList = [
   {
+    title: "AI Recipe Generator",
+    description: "A web app that generates AI-created recipes based on user's inputs utilizing Astro, AWS Lambda, API Gateway, S3 and OpenAI API.",
+    url: "https://ai-recipe-generator.pages.dev/",
+  },
+  {
     title: "My Plant Doctor",
     description:
       "A web app that helps users identify plant diseases and provides solutions to treat them utilizing Azure Functions, AWS Lambda, API Gateway, S3, and Plant.id API.",
