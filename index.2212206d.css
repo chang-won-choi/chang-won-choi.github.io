@@ -8,6 +8,10 @@
   box-shadow: 0 4px 6px #0000001a;
 }
 
+.about-container p {
+  text-align: left;
+}
+
 @media (width <= 768px) {
   .about-container {
     width: 80%;
@@ -22,10 +26,16 @@
   }
 }
 
+.skills-category h3 {
+  color: #333;
+  font-size: 1.15rem;
+  font-weight: bold;
+}
+
 .skills-list {
   flex-wrap: wrap;
-  justify-content: left;
   gap: .5rem;
+  margin-top: .5rem;
   padding: 0;
   list-style: none;
   display: flex;
@@ -45,8 +55,9 @@
   background-color: #7c7b8d;
   border: none;
   border-radius: 5px;
-  margin-top: 2rem;
-  padding: .5rem 1rem;
+  padding: 1rem 2rem;
+  font-size: 1.25rem;
+  font-weight: 600;
   text-decoration: none;
   transition: background-color .3s;
   display: inline-block;
@@ -55,8 +66,7 @@
 .resume-button:hover {
   color: #7c7b8d;
   background-color: #fff;
-  border-style: solid;
-  border-color: #7c7b8d;
+  border: .2rem solid #7c7b8d;
   border-radius: 5px;
 }
 

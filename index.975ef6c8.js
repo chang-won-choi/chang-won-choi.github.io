@@ -27534,28 +27534,6 @@ var _resumePdfDefault = parcelHelpers.interopDefault(_resumePdf);
 var _aboutCss = require("../styles/About.css");
 const imageAltText = "purple and blue abstract background";
 const description = `I am a Master's CS student studying at University of Illinois at Chicago with over three years of experience in full-stack application development.`;
-const skillsList = [
-    "Java",
-    "Python",
-    "C/C++",
-    "SQL",
-    "Javascript",
-    "JQuery",
-    "Node.js",
-    "Vue",
-    "React",
-    "AWS",
-    "Azure Functions",
-    "HTML",
-    "CSS",
-    "SAS",
-    "Git",
-    "Liferay",
-    "BigCommerce",
-    "Full-Stack Development",
-    "Object-Oriented Programming",
-    "Technical Support"
-];
 const detailOrQuote = "My current focus is in leveraging cybersecurity and AI to optimize and enhance software quality and user experience.";
 const About = ()=>{
     const handleScrollToExperience = (event)=>{
@@ -27563,6 +27541,45 @@ const About = ()=>{
         document.getElementById("experience").scrollIntoView({
             behavior: "smooth"
         });
+    };
+    const categorizedSkills = {
+        "Programming & Scripting": [
+            "Java",
+            "Python",
+            "JavaScript",
+            "TypeScript",
+            "SQL",
+            "C/C++"
+        ],
+        "Web & Frameworks": [
+            "React",
+            "Vue",
+            "Node.js",
+            "RESTful API"
+        ],
+        "Cloud & DevOps": [
+            "AWS",
+            "Azure",
+            "Docker",
+            "Linux",
+            "Git",
+            "CI/CD",
+            "Jenkins"
+        ],
+        Cybersecurity: [
+            "Wireshark",
+            "Nmap",
+            "Tcpdump"
+        ],
+        "E-Commerce & CMS": [
+            "BigCommerce",
+            "Liferay"
+        ],
+        "Project Management & Collaboration": [
+            "Scrum",
+            "Agile",
+            "Jira"
+        ]
     };
     return /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("section", {
         className: "padding",
@@ -27574,7 +27591,7 @@ const About = ()=>{
                 alt: imageAltText
             }, void 0, false, {
                 fileName: "src/Components/About.jsx",
-                lineNumber: 43,
+                lineNumber: 30,
                 columnNumber: 7
             }, undefined),
             /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("div", {
@@ -27584,45 +27601,57 @@ const About = ()=>{
                         children: "About Myself"
                     }, void 0, false, {
                         fileName: "src/Components/About.jsx",
-                        lineNumber: 45,
+                        lineNumber: 32,
                         columnNumber: 9
                     }, undefined),
                     /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("p", {
-                        children: description
-                    }, void 0, false, {
+                        children: [
+                            description,
+                            " " + detailOrQuote
+                        ]
+                    }, void 0, true, {
                         fileName: "src/Components/About.jsx",
-                        lineNumber: 46,
+                        lineNumber: 33,
                         columnNumber: 9
                     }, undefined),
                     /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("hr", {}, void 0, false, {
                         fileName: "src/Components/About.jsx",
-                        lineNumber: 47,
+                        lineNumber: 37,
                         columnNumber: 9
                     }, undefined),
-                    /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("ul", {
-                        className: "skills-list",
-                        children: skillsList.map((skill)=>/*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("li", {
-                                children: skill
-                            }, skill, false, {
-                                fileName: "src/Components/About.jsx",
-                                lineNumber: 50,
-                                columnNumber: 13
-                            }, undefined))
-                    }, void 0, false, {
+                    Object.entries(categorizedSkills).map(([category, skills])=>/*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("div", {
+                            className: "skills-category",
+                            children: [
+                                /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("h3", {
+                                    children: category
+                                }, void 0, false, {
+                                    fileName: "src/Components/About.jsx",
+                                    lineNumber: 40,
+                                    columnNumber: 13
+                                }, undefined),
+                                /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("ul", {
+                                    className: "skills-list",
+                                    children: skills.map((skill)=>/*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("li", {
+                                            children: skill
+                                        }, skill, false, {
+                                            fileName: "src/Components/About.jsx",
+                                            lineNumber: 43,
+                                            columnNumber: 17
+                                        }, undefined))
+                                }, void 0, false, {
+                                    fileName: "src/Components/About.jsx",
+                                    lineNumber: 41,
+                                    columnNumber: 13
+                                }, undefined)
+                            ]
+                        }, category, true, {
+                            fileName: "src/Components/About.jsx",
+                            lineNumber: 39,
+                            columnNumber: 11
+                        }, undefined)),
+                    /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("hr", {}, void 0, false, {
                         fileName: "src/Components/About.jsx",
                         lineNumber: 48,
-                        columnNumber: 9
-                    }, undefined),
-                    /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("hr", {}, void 0, false, {
-                        fileName: "src/Components/About.jsx",
-                        lineNumber: 53,
-                        columnNumber: 9
-                    }, undefined),
-                    /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("p", {
-                        children: detailOrQuote
-                    }, void 0, false, {
-                        fileName: "src/Components/About.jsx",
-                        lineNumber: 54,
                         columnNumber: 9
                     }, undefined),
                     /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("a", {
@@ -27633,13 +27662,13 @@ const About = ()=>{
                         children: "View Resume"
                     }, void 0, false, {
                         fileName: "src/Components/About.jsx",
-                        lineNumber: 55,
+                        lineNumber: 49,
                         columnNumber: 9
                     }, undefined)
                 ]
             }, void 0, true, {
                 fileName: "src/Components/About.jsx",
-                lineNumber: 44,
+                lineNumber: 31,
                 columnNumber: 7
             }, undefined),
             /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("a", {
@@ -27651,18 +27680,18 @@ const About = ()=>{
                     alt: "arrow to next section"
                 }, void 0, false, {
                     fileName: "src/Components/About.jsx",
-                    lineNumber: 60,
+                    lineNumber: 54,
                     columnNumber: 9
                 }, undefined)
             }, void 0, false, {
                 fileName: "src/Components/About.jsx",
-                lineNumber: 59,
+                lineNumber: 53,
                 columnNumber: 7
             }, undefined)
         ]
     }, void 0, true, {
         fileName: "src/Components/About.jsx",
-        lineNumber: 42,
+        lineNumber: 29,
         columnNumber: 5
     }, undefined);
 };
