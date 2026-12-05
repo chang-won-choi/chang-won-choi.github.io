@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Chang Won Choi · Software engineer</title>
+  <meta name="description" content="Software engineer. I build small apps that leave you something to keep.">
+  <meta name="theme-color" content="#24304d">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Chang Won Choi · Software engineer">
+  <meta property="og:description" content="I build small apps that leave you something to keep.">
+  <meta property="og:url" content="https://chang-won-choi.github.io/">
+  <meta property="og:image" content="https://chang-won-choi.github.io/assets/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="styles.css">
+  <script src="main.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#made"><span lang="en">Skip to projects</span><span lang="ko">프로젝트로 건너뛰기</span></a>
+
+  <header class="bar">
+    <button class="lang-toggle" type="button" data-lang-toggle>
+      <span lang="en">한국어로 보기</span><span lang="ko">View in English</span>
+    </button>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="name">
+      <div class="ticket-wrap">
+      <div class="ticket">
+        <div class="ticket-body">
+          <p class="serial" aria-hidden="true">No. 0001</p>
+          <p class="admit"><span lang="en">Admit one</span><span lang="ko">입장권 한 장</span></p>
+          <h1 id="name">Chang Won Choi</h1>
+          <p class="tagline">
+            <span lang="en">Software engineer. I build small apps that leave you something to keep.</span>
+            <span lang="ko">소프트웨어 엔지니어예요. 쓰고 나면 손에 뭔가 남는 작은 앱을 만들어요.</span>
+          </p>
+        </div>
+        <nav class="ticket-stub" aria-label="Contact">
+          <p class="stub-note"><span lang="en">Keep this part</span><span lang="ko">이 부분은 가져가세요</span></p>
+          <ul>
+            <li><a href="mailto:cchang0705@gmail.com"><span lang="en">Email</span><span lang="ko">메일</span></a></li>
+            <li><a href="https://github.com/chang-won-choi">GitHub</a></li>
+            <li><a href="https://www.linkedin.com/in/changwon-choi">LinkedIn</a></li>
+          </ul>
+        </nav>
+      </div>
+      </div>
+    </section>
+
+    <section class="intro" aria-label="About">
+      <p lang="en">I've been building full-stack software since 2021: web apps, APIs, and the monitoring that tells you when they break. In my own time I make small apps for phones and the web. Each one does a single job, works without an account, and keeps your data on your device unless it truly has to leave.</p>
+      <p lang="ko">2021년부터 풀스택 소프트웨어를 만들어 왔어요. 웹 앱과 API, 그리고 고장 나면 알려 주는 모니터링까지요. 개인 시간에는 휴대폰과 웹에서 쓰는 작은 앱을 만들어요. 앱마다 한 가지 일만 하고, 계정 없이 쓸 수 있고, 꼭 필요할 때가 아니면 데이터가 기기 밖으로 나가지 않아요.</p>
+      <p lang="en">Most days that means TypeScript, React and React Native, Node, Cloudflare Workers, and a lot of tests in Vitest and Playwright. Before that it was mostly Java, Python and AWS.</p>
+      <p lang="ko">요즘은 주로 TypeScript, React와 React Native, Node, Cloudflare Workers를 쓰고, Vitest와 Playwright로 테스트를 많이 써요. 그 전에는 Java, Python, AWS를 주로 썼어요.</p>
+    </section>
+
+    <section class="made" id="made" aria-labelledby="made-title">
+      <h2 id="made-title"><span lang="en">What I've made on my own time</span><span lang="ko">개인 시간에 만든 것들</span></h2>
+      <p class="made-note">
+        <span lang="en">All four are in private testing, so there are no public links yet. If you'd like a demo, write to me.</span>
+        <span lang="ko">네 개 모두 아직 비공개로 테스트하고 있어서 공개 링크는 없어요. 직접 보고 싶으시면 메일 주세요.</span>
+      </p>
+
+      <article class="project" aria-labelledby="p-wanderling">
+        <div class="artifact passport" role="img" aria-label="A passport page with a red Wanderling stamp">
+          <div class="stamp" aria-hidden="true">
+            <span class="stamp-name">Wanderling</span>
+            <span class="stamp-city">Lisbon</span>
+            <span class="stamp-date">04 DEC</span>
+          </div>
+          <div class="stamp stamp-old" aria-hidden="true">
+            <span class="stamp-name">Wanderling</span>
+            <span class="stamp-city">Seoul</span>
+            <span class="stamp-date">12 OCT</span>
+          </div>
+        </div>
+        <div class="project-text">
+          <h3 id="p-wanderling">Wanderling</h3>
+          <p lang="en">Give anything a passport. Stick a QR tag on a book or a toy, leave it somewhere, and everyone who finds it stamps its passport from their browser. No app, no sign-up.</p>
+          <p lang="ko">물건에 여권을 달아 주세요. 책이나 인형에 QR 태그를 붙여 어딘가에 두면, 그걸 찾은 사람마다 브라우저에서 여권에 도장을 찍어요. 앱도 가입도 필요 없어요.</p>
+          <dl>
+            <dt><span lang="en">Built with</span><span lang="ko">기술</span></dt>
+            <dd>Vite, Preact, Cloudflare Workers, Durable Objects</dd>
+            <dt><span lang="en">Tested by</span><span lang="ko">테스트</span></dt>
+            <dd><span lang="en">Unit tests and API integration tests</span><span lang="ko">단위 테스트와 API 통합 테스트</span></dd>
+            <dt><span lang="en">Privacy</span><span lang="ko">개인정보</span></dt>
+            <dd><span lang="en">Saves the city, never the exact location</span><span lang="ko">도시 이름만 저장하고, 정확한 위치는 저장하지 않아요</span></dd>
+          </dl>
+        </div>
+      </article>
+
+      <article class="project" aria-labelledby="p-hushpile">
+        <div class="artifact receipt receipt-hushpile" role="img" aria-label="A receipt for a dinner where four phones stayed face down for 1 hour 42 minutes">
+          <p class="r-head">Hushpile</p>
+          <p class="r-sub">Table for 4</p>
+          <p class="r-row"><span>Phones down</span><span>1:42:10</span></p>
+          <p class="r-row"><span>Pickups</span><span>0</span></p>
+          <p class="r-row"><span>Second thoughts</span><span>2</span></p>
+          <p class="r-total"><span>Time together</span><span>1:42:10</span></p>
+          <p class="r-foot">Thanks for staying.</p>
+        </div>
+        <div class="project-text">
+          <h3 id="p-hushpile">Hushpile</h3>
+          <p lang="en">A game for phones face down. Everyone at the table joins with a QR code and turns their phone over. Pick yours up and the table knows, though you get six seconds to change your mind. At the end, the table gets a receipt for the time it stayed together.</p>
+          <p lang="ko">휴대폰을 엎어 두는 게임이에요. 모두 QR 코드로 들어와서 휴대폰을 뒤집어 놓아요. 누가 휴대폰을 들면 모두가 알게 되지만, 마음을 바꿀 6초가 있어요. 끝나면 함께 있었던 시간이 영수증으로 나와요.</p>
+          <dl>
+            <dt><span lang="en">Built with</span><span lang="ko">기술</span></dt>
+            <dd>Vite, Cloudflare Workers, <span lang="en">device motion sensors</span><span lang="ko">기기 동작 센서</span></dd>
+            <dt><span lang="en">Tested by</span><span lang="ko">테스트</span></dt>
+            <dd><span lang="en">232 tests, 97.5% statement coverage, Playwright end-to-end runs</span><span lang="ko">테스트 232개, 구문 커버리지 97.5%, Playwright 종단 테스트</span></dd>
+            <dt><span lang="en">Privacy</span><span lang="ko">개인정보</span></dt>
+            <dd><span lang="en">No install, no sign-up</span><span lang="ko">설치도 가입도 필요 없어요</span></dd>
+          </dl>
+        </div>
+      </article>
+
+      <article class="project" aria-labelledby="p-ticktape">
+        <div class="artifact receipt receipt-ticktape" role="img" aria-label="A thermal receipt for a 50 minute focus session">
+          <p class="r-head">Ticktape</p>
+          <p class="r-sub">Thu 4 Dec, desk</p>
+          <p class="r-row"><span>Focus</span><span>50:00</span></p>
+          <p class="r-row"><span>Break</span><span>10:00</span></p>
+          <p class="r-row"><span>Sessions today</span><span>3</span></p>
+          <p class="r-total"><span>Total</span><span>2:30:00</span></p>
+          <div class="r-bars" aria-hidden="true"></div>
+        </div>
+        <div class="project-text">
+          <h3 id="p-ticktape">Ticktape</h3>
+          <p lang="en">A focus timer that prints a receipt. Each session ends with a thermal-paper receipt laid over a photo of your desk, so a week of studying turns into a strip of proof.</p>
+          <p lang="ko">영수증을 출력하는 집중 타이머예요. 세션이 끝날 때마다 책상 사진 위에 감열지 영수증이 한 장씩 나와서, 일주일 공부가 증거 한 줄로 남아요.</p>
+          <dl>
+            <dt><span lang="en">Built with</span><span lang="ko">기술</span></dt>
+            <dd>Expo, React Native</dd>
+            <dt><span lang="en">Tested by</span><span lang="ko">테스트</span></dt>
+            <dd><span lang="en">269 tests, checked on iOS and Android</span><span lang="ko">테스트 269개, iOS와 Android에서 확인</span></dd>
+            <dt><span lang="en">Privacy</span><span lang="ko">개인정보</span></dt>
+            <dd><span lang="en">Sessions stay on your phone</span><span lang="ko">기록은 휴대폰에만 남아요</span></dd>
+          </dl>
+        </div>
+      </article>
+
+      <article class="project" aria-labelledby="p-cherry">
+        <svg class="artifact bracket" viewBox="0 0 260 208" role="img" aria-label="A four-photo tournament bracket with one winner">
+          <defs>
+            <linearGradient id="ph-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9fb8d8"/><stop offset=".62" stop-color="#d9e2ea"/><stop offset=".62" stop-color="#6d8a6a"/><stop offset="1" stop-color="#55704f"/></linearGradient>
+            <linearGradient id="ph-sand" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f1c98a"/><stop offset=".55" stop-color="#f6e3bf"/><stop offset=".55" stop-color="#d9b47c"/><stop offset="1" stop-color="#c49a5e"/></linearGradient>
+            <linearGradient id="ph-night" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3b4a6b"/><stop offset="1" stop-color="#8a6f9e"/></linearGradient>
+            <linearGradient id="ph-berry" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f3b7a6"/><stop offset=".5" stop-color="#e0606b"/><stop offset="1" stop-color="#a83246"/></linearGradient>
+          </defs>
+          <g fill="none" stroke="#f7f2e7" stroke-opacity=".45" stroke-width="2">
+            <path d="M46 30H72V78H46M72 54H100"/>
+            <path d="M46 130H72V178H46M72 154H100"/>
+            <path d="M146 54H172V154H146M172 104H200"/>
+          </g>
+          <rect x="2" y="8" width="44" height="44" rx="6" fill="url(#ph-sky)"/>
+          <rect x="2" y="56" width="44" height="44" rx="6" fill="url(#ph-sand)"/>
+          <rect x="2" y="108" width="44" height="44" rx="6" fill="url(#ph-night)"/>
+          <rect x="2" y="156" width="44" height="44" rx="6" fill="url(#ph-berry)"/>
+          <rect x="102" y="32" width="44" height="44" rx="6" fill="url(#ph-sky)"/>
+          <rect x="102" y="132" width="44" height="44" rx="6" fill="url(#ph-berry)"/>
+          <rect x="202" y="74" width="56" height="60" rx="7" fill="url(#ph-berry)" stroke="#ff8577" stroke-width="3"/>
+          <circle cx="250" cy="76" r="9" fill="#b0293c" stroke="#f7f2e7" stroke-width="2"/>
+          <path d="M246.5 76.2l2.4 2.4 4.6-5" fill="none" stroke="#f7f2e7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <div class="project-text">
+          <h3 id="p-cherry">Cherry</h3>
+          <p lang="en">Pick your best photos by tournament. Cherry pairs your shots head to head until one wins, then marks the winners as favorites. It never deletes a photo.</p>
+          <p lang="ko">토너먼트로 가장 좋은 사진을 골라요. 사진을 두 장씩 맞붙여 한 장이 이길 때까지 겨루고, 이긴 사진은 즐겨찾기로 표시해요. 사진은 절대 지우지 않아요.</p>
+          <dl>
+            <dt><span lang="en">Built with</span><span lang="ko">기술</span></dt>
+            <dd>Expo, React Native</dd>
+            <dt><span lang="en">Tested by</span><span lang="ko">테스트</span></dt>
+            <dd><span lang="en">168 tests, about 97% coverage</span><span lang="ko">테스트 168개, 커버리지 약 97%</span></dd>
+            <dt><span lang="en">Privacy</span><span lang="ko">개인정보</span></dt>
+            <dd><span lang="en">Runs on your phone; nothing is uploaded</span><span lang="ko">휴대폰 안에서만 동작하고, 아무것도 올리지 않아요</span></dd>
+          </dl>
+        </div>
+      </article>
+    </section>
+
+    <section class="history" aria-labelledby="history-title">
+      <h2 id="history-title"><span lang="en">Work and study</span><span lang="ko">경력과 학력</span></h2>
+      <ol class="timeline">
+        <li>
+          <p class="when">2025</p>
+          <div>
+            <h3><span lang="en">Research assistant, Rehabilitation Robotics Laboratory, University of Illinois Chicago</span><span lang="ko">연구 조교, 일리노이대학교 시카고 재활로봇연구실</span></h3>
+            <p lang="en">Collected smart-ring and cognitive-test data and helped build machine learning models that predict the resilience of home care workers.</p>
+            <p lang="ko">스마트 링과 인지 검사 데이터를 모으고, 재택 돌봄 종사자의 회복탄력성을 예측하는 머신러닝 모델 개발을 도왔어요.</p>
+          </div>
+        </li>
+        <li>
+          <p class="when">2025</p>
+          <div>
+            <h3><span lang="en">M.S. in Computer Science, University of Illinois Chicago</span><span lang="ko">일리노이대학교 시카고 컴퓨터과학 석사</span></h3>
+          </div>
+        </li>
+        <li>
+          <p class="when">2021–2024</p>
+          <div>
+            <h3><span lang="en">Software engineering consultant, Kaar Technologies, Chicago</span><span lang="ko">소프트웨어 엔지니어링 컨설턴트, Kaar Technologies, 시카고</span></h3>
+            <p lang="en">Built and released more than ten full-stack applications in Java, Node.js and AWS, and set up the product analytics and error monitoring around them.</p>
+            <p lang="ko">Java, Node.js, AWS로 풀스택 애플리케이션을 열 개 넘게 만들어 배포하고, 제품 분석과 오류 모니터링을 붙였어요.</p>
+          </div>
+        </li>
+        <li>
+          <p class="when">2021</p>
+          <div>
+            <h3><span lang="en">B.S. in Computer Engineering, University of Wisconsin–Madison</span><span lang="ko">위스콘신대학교 매디슨 컴퓨터공학 학사</span></h3>
+            <p lang="en">Along the way: a shooting game you play by moving your arms, and a web app that names a plant's disease from a photo.</p>
+            <p lang="ko">그 사이에 팔을 움직여서 하는 슈팅 게임과, 사진으로 식물 병을 알려 주는 웹 앱도 만들었어요.</p>
+          </div>
+        </li>
+        <li>
+          <p class="when">2020</p>
+          <div>
+            <h3><span lang="en">COVID-19 data analysis assistant, National Medical Center, Seoul</span><span lang="ko">코로나19 데이터 분석 보조, 국립중앙의료원, 서울</span></h3>
+            <p lang="en">Cleaned and joined patient data from several hospitals in SAS and Python so researchers could trust it.</p>
+            <p lang="ko">여러 병원의 환자 데이터를 SAS와 Python으로 정리하고 합쳐서, 연구자들이 믿고 쓸 수 있게 했어요.</p>
+          </div>
+        </li>
+        <li>
+          <p class="when">2018–2020</p>
+          <div>
+            <h3><span lang="en">Administrative specialist, Republic of Korea Army</span><span lang="ko">행정병, 대한민국 육군</span></h3>
+            <p lang="en">Led a squad of ten and kept officers and contractors talking to each other.</p>
+            <p lang="ko">분대원 열 명을 이끌고, 간부와 협력업체 사이의 소통을 맡았어요.</p>
+          </div>
+        </li>
+      </ol>
+    </section>
+  </main>
+
+  <footer class="foot" id="contact">
+    <h2><span lang="en">Write to me</span><span lang="ko">메일 주세요</span></h2>
+    <p class="foot-mail"><a href="mailto:cchang0705@gmail.com">cchang0705@gmail.com</a></p>
+    <ul class="foot-links">
+      <li><a href="https://github.com/chang-won-choi">GitHub</a></li>
+      <li><a href="https://www.linkedin.com/in/changwon-choi">LinkedIn</a></li>
+    </ul>
+    <p class="foot-small">
+      <span lang="en">This page has no trackers and loads nothing from other servers.</span>
+      <span lang="ko">이 페이지에는 추적 도구가 없고, 다른 서버에서 아무것도 불러오지 않아요.</span>
+    </p>
+  </footer>
+</body>
+</html>
