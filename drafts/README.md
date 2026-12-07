@@ -12,6 +12,7 @@ The drafts live on the local branch `drafts/devlog`. That branch isn't pushed: t
 | `2026-12-data-that-cant-be-lost.md` | localStorage apps that move bad data aside, merge backups, and survive full storage | about 1,020 |
 | `2026-12-accessibility-as-a-test.md` | axe-core on every screen in two languages, focus rings, the Ticktape contrast fix | about 1,040 |
 | `2026-12-designing-around-a-physical-object.md` | library card, ticket stub, matchbook, receipt: how the object drives data, UI and copy | about 1,190 |
+| `2026-12-sharing-code-without-a-registry.md` | four apps share code by vendored copies with a drift check, a framework-free `followHash`, and a mutation check on the emoji fix | about 1,000 |
 
 ## Before publishing any of them
 
