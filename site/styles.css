@@ -536,6 +536,189 @@ main,
   color: var(--mist);
 }
 
+/* ---------- Writing (home list) ---------- */
+
+.writing {
+  padding-top: clamp(3.5rem, 9vw, 6rem);
+}
+
+.writing h2 {
+  font-size: clamp(1.875rem, 4vw, 2.625rem);
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+}
+
+.writing-note {
+  margin-top: 0.75rem;
+  max-width: var(--measure);
+  color: var(--mist);
+}
+
+.writing-list {
+  list-style: none;
+  margin: 2rem 0 0;
+  padding: 0;
+}
+
+.writing-list li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.25rem 1.5rem;
+  padding: 0.75rem 0;
+  border-top: 1px solid var(--hair);
+}
+
+.writing-list a {
+  display: inline-block;
+  min-height: 44px;
+  padding: 0.5rem 0;
+  max-width: var(--measure);
+  font: 400 1.1875rem/1.4 var(--serif);
+}
+
+.writing-list time {
+  color: var(--mist);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* ---------- A post: a sheet of paper on the carbon page ---------- */
+
+.post-bar {
+  justify-content: flex-start;
+  padding-bottom: 1.25rem;
+}
+
+/* The page's light focus ring is too faint on paper; inside a post it uses the deeper stamp red. */
+.post :focus-visible {
+  outline-color: var(--stamp);
+}
+
+.home-link {
+  display: inline-block;
+  min-height: 44px;
+  line-height: 44px;
+  font: 700 1.0625rem/44px var(--serif);
+}
+
+.post {
+  max-width: calc(var(--measure) + 6rem);
+  margin: 0 auto clamp(3rem, 8vw, 5rem);
+  padding: clamp(1.75rem, 6vw, 3.5rem) clamp(1.25rem, 6vw, 3rem);
+  background: var(--paper);
+  color: var(--ink);
+  border-radius: 4px;
+  font: 400 1.0625rem/1.7 var(--serif);
+}
+
+.post > * {
+  max-width: var(--measure);
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.post-head {
+  padding-bottom: 1.5rem;
+  margin-bottom: 2rem;
+  border-bottom: 1px dashed var(--line);
+}
+
+.post-date {
+  font: 400 0.875rem/1.4 var(--mono);
+  color: var(--stamp);
+}
+
+.post h1 {
+  margin-top: 0.5rem;
+  font-size: clamp(1.75rem, 4.5vw, 2.5rem);
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+}
+
+.post h2,
+.post h3,
+.post h4 {
+  margin-top: 2.25rem;
+  line-height: 1.25;
+  color: var(--ink);
+}
+
+.post h2 {
+  font-size: 1.5rem;
+}
+
+.post h3 {
+  font-size: 1.25rem;
+}
+
+.post p,
+.post ul,
+.post ol,
+.post pre,
+.post table,
+.post blockquote {
+  margin-top: 1rem;
+}
+
+.post li + li {
+  margin-top: 0.375rem;
+}
+
+.post a {
+  color: var(--stamp);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.15em;
+}
+
+.post code {
+  font: 400 0.875em/1.5 var(--mono);
+  background: var(--thermal);
+  padding: 0.1em 0.3em;
+  border-radius: 3px;
+}
+
+.post pre {
+  overflow-x: auto;
+  padding: 1rem 1.125rem;
+  background: var(--thermal);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+}
+
+.post pre code {
+  background: none;
+  padding: 0;
+  font-size: 0.875rem;
+}
+
+.post blockquote {
+  padding-left: 1rem;
+  border-left: 3px solid var(--stamp);
+  color: var(--ink-muted);
+}
+
+.post table {
+  display: block;
+  overflow-x: auto;
+  border-collapse: collapse;
+  font: 400 0.9375rem/1.5 var(--sans);
+}
+
+.post th,
+.post td {
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+}
+
+.post th {
+  background: var(--thermal);
+}
+
 /* ---------- Small screens ---------- */
 
 @media (max-width: 720px) {

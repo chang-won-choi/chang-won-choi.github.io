@@ -1,13 +1,9 @@
 ---
 title: "Accessibility as a test, not a checklist"
 date: 2026-12-05
-draft: true
-unlisted: true
+draft: false
 tags: [accessibility, testing, playwright, react-native]
-notes_for_the_owner: >
-  Not published. Lives in drafts/, outside site/, so `npm run deploy` never copies it. Before
-  publishing: Showkeep and Strikebook are working names, so swap in the final names or describe
-  them generically. Ticktape is already named on the site. No links to unreleased apps (G6).
+summary: "axe-core on every screen of three web apps, in two languages, and the contrast fix it forced in a React Native app."
 ---
 
 # Accessibility as a test, not a checklist

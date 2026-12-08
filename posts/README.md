@@ -1,36 +1,40 @@
-# Drafts (not published)
+# Posts
 
-Devlog drafts for the site. Nothing in this folder is published:
-- **GitHub Pages serves only the `gh-pages` branch.**
-- **`npm run deploy` copies only `site/` there** (`gh-pages -d site`). This folder sits outside `site/`, and nothing in `site/` links to it.
-- **Every draft also says `draft: true` and `unlisted: true`** in its front matter, for whatever post system comes later.
+The Markdown source of the site's Writing section. Each file with `draft: false` in its front matter becomes a
+plain HTML page at `site/writing/<slug>/`. The slug is the file name without the `YYYY-MM-` prefix. The page
+is listed on the home page between the `writing:start` and `writing:end` markers. The site still ships no
+framework and no script on post pages.
 
-The drafts live on the local branch `drafts/devlog`. That branch isn't pushed: this repo is public, so pushing it would make the text readable on GitHub even though the site wouldn't show it.
+| File | Topic |
+|---|---|
+| `2026-12-data-that-cant-be-lost.md` | localStorage apps that move bad data aside, merge backups, and survive full storage |
+| `2026-12-accessibility-as-a-test.md` | axe-core on every screen in two languages, focus rings, the Ticktape contrast fix |
+| `2026-12-designing-around-a-physical-object.md` | library card, ticket stub, matchbook, receipt: how the object drives data, UI and copy |
+| `2026-12-sharing-code-without-a-registry.md` | four apps share code by vendored copies with a drift check |
+| `2026-12-receipt-to-video.md` | Ticktape's printing animation as an MP4 on iOS and Android without FFmpeg |
+| `2026-12-screen-readers-on-native.md` | name, role and state for every button in the React Native app |
 
-| File | Topic | Words (prose, excluding code) |
-|---|---|---|
-| `2026-12-data-that-cant-be-lost.md` | localStorage apps that move bad data aside, merge backups, and survive full storage | about 1,020 |
-| `2026-12-accessibility-as-a-test.md` | axe-core on every screen in two languages, focus rings, the Ticktape contrast fix | about 1,040 |
-| `2026-12-designing-around-a-physical-object.md` | library card, ticket stub, matchbook, receipt: how the object drives data, UI and copy | about 1,190 |
-| `2026-12-sharing-code-without-a-registry.md` | four apps share code by vendored copies with a drift check, a framework-free `followHash`, and a mutation check on the emoji fix | about 1,000 |
-| `2026-12-receipt-to-video.md` | Ticktape's printing animation as an MP4 on iOS and Android with a small native module instead of FFmpeg; the two bugs only the simulator showed | about 1,100 |
-| `2026-12-screen-readers-on-native.md` | name, role and state for every button in the React Native app; the tests, the deadlocked busy test, and a small shared lint rule | about 920 |
+## Adding a post
 
-## Before publishing any of them
+1. Write `posts/YYYY-MM-<slug>.md` with this front matter:
 
-- [ ] Showkeep and Strikebook are working names. Swap in the final names, or describe them generically ("a stub book app").
-- [ ] No links to apps that aren't public yet (G6). The drafts have none. Keep it that way.
-- [ ] Re-check the numbers against the repos on the day: test counts, contrast ratios, quoted copy.
-- [ ] Read them aloud once. They're written in your voice, but they're drafts.
+   ```yaml
+   ---
+   title: "The title"
+   date: 2026-12-08
+   draft: true
+   tags: [web, testing]
+   summary: "One line for the page description."
+   ---
+   ```
 
-## Smallest way to add posts (proposal, not built)
+2. Start the body with `# The title` (the builder drops it, because the page header shows the title) and
+   use `##` for sections.
+3. When it's ready, set `draft: false` and run `npm run post`, then `npm test`.
+   - The tests hold posts to the home page's rules: no prices or paid tiers, nothing from the employer's
+     field, nothing loaded from other servers, links only to the owner's own profiles and mail, and AA
+     contrast on the paper.
+   - They also check that a published source has no notes to the author and no working app names.
+4. Commit the Markdown and the generated HTML, push, and run `npm run deploy`.
 
-The site promises "no framework, no build step". The smallest change that keeps that promise:
-1. **One static page per post** at `site/writing/<slug>/index.html`, written by hand, or converted once from the Markdown here and committed. It reuses `styles.css`, plus a few rules for `pre`/`code` and tables. There's no syntax highlighter, so nothing loads from elsewhere.
-2. **A "Writing" list on the home page**, one line per post (title, date), between the projects and the timeline, in both languages. Posts can stay English-only at first, with a Korean note that says so.
-3. **Extend the tests:**
-   - `tests/content.test.mjs` scans `site/writing/**/*.html` with the same rules as the home page: no prices, stay out of the employer's field, no outside resources, links only to allowed places.
-   - `tests/page.test.mjs` runs the contrast check on one post.
-4. **Publishing stays manual:** move a draft into `site/writing/`, run `npm test`, then the owner runs `npm run deploy` (G3).
-
-If converting Markdown by hand gets tedious, the next step up is a ~30-line `scripts/post.mjs`. It would convert only files with `draft: false`, using a dev-only Markdown package, and write the HTML into `site/writing/`. The site itself still ships plain HTML.
+Don't link to apps that aren't public yet.

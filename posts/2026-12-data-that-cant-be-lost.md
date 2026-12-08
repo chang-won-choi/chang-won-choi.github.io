@@ -1,22 +1,17 @@
 ---
 title: "Data that can't be lost: localStorage apps that move bad data aside instead of deleting it"
 date: 2026-12-05
-draft: true
-unlisted: true
+draft: false
 tags: [web, localStorage, testing, typescript]
-notes_for_the_owner: >
-  Not published. Lives in drafts/, outside site/, so `npm run deploy` (gh-pages -d site) never
-  copies it. Before publishing: Showkeep and Strikebook are working names (Showkeep is taken, and
-  Strikebook still needs a name check). Swap in the final names, or describe them as "a stub book
-  app" and "a matchbook app". No links to the apps until they're public (G6).
+summary: "How small localStorage apps set unreadable data aside, merge backups, and keep working when storage is full."
 ---
 
 # Data that can't be lost
 
 I've been building three small web apps that keep something personal:
 - **Stampslip** is a library checkout card for every book you read.
-- **Showkeep** is a stub book for the shows you go to.
-- **Strikebook** is a box of matchbooks for the cafés and restaurants you go back to.
+- **Torn Half** is a stub book for the shows you go to.
+- **Matchtin** is a box of matchbooks for the cafés and restaurants you go back to.
 
 None of them has an account or a server. Everything lives in the browser's `localStorage`.
 

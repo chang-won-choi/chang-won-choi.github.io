@@ -1,14 +1,9 @@
 ---
 title: "Designing apps around a physical object"
 date: 2026-12-05
-draft: true
-unlisted: true
+draft: false
 tags: [product design, data modeling, typescript, copywriting]
-notes_for_the_owner: >
-  Not published. Lives in drafts/, outside site/, so `npm run deploy` never copies it. Before
-  publishing: Showkeep and Strikebook are working names, so swap in the final names or describe
-  them generically. Hushpile and Ticktape are already named on the site. No links to unreleased
-  apps (G6).
+summary: "A library card, a ticket stub, a matchbook and a receipt: how one real object shaped each app's data, screens and words."
 ---
 
 # Designing apps around a physical object
@@ -60,7 +55,7 @@ A long book becomes "Card 1", "Card 2", "Card 3". That reads as a small accompli
 
 ## The ticket stub: a number that's never reused
 
-Showkeep keeps a stub for every show you go to. The defining feature of a ticket stub is the serial number printed on it, so every stub gets one:
+Torn Half keeps a stub for every show you go to. The defining feature of a ticket stub is the serial number printed on it, so every stub gets one:
 
 ```ts
 export interface Stub {
@@ -84,7 +79,7 @@ The object shaped the screen too. Stubs are printed on a different paper colour 
 
 ## The matchbook: one place, one matchbook
 
-Strikebook is for the cafés, bakeries and restaurants you go back to. Each spot gets a matchbook. The cover has its name, its neighbourhood and a stamp: **Go again**, **Maybe** or **Skip**. Every visit is written inside the cover: the date, what you had, and who came.
+Matchtin is for the cafés, bakeries and restaurants you go back to. Each spot gets a matchbook. The cover has its name, its neighbourhood and a stamp: **Go again**, **Maybe** or **Skip**. Every visit is written inside the cover: the date, what you had, and who came.
 
 The rule the object gave me is that you don't have two matchbooks from the same place. So adding a spot you already have doesn't create a second one. The app points you to the matchbook you already own:
 
@@ -117,7 +112,7 @@ The object also kept me honest about what to count. A receipt has room for a few
 
 Once the object is fixed, the words get easier, because the object already has a vocabulary:
 
-| Generic app | Stampslip | Showkeep | Strikebook |
+| Generic app | Stampslip | Torn Half | Matchtin |
 |---|---|---|---|
 | Add item | Check out a book | Print the stub | Strike a matchbook |
 | Mark done | Return it, I finished | n/a | n/a |

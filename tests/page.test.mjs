@@ -95,6 +95,39 @@ function ratio(a, b) {
   return (x + 0.05) / (y + 0.05);
 }
 
+test('posts: one h1, nothing from elsewhere, no errors, and AA contrast on the paper', async () => {
+  const { context, page, outside, errors } = await open();
+  const seen = new Set();
+  for (const slug of ['data-that-cant-be-lost', 'accessibility-as-a-test']) {
+    await page.goto(`${url}writing/${slug}/`);
+    assert.equal(await page.locator('h1').count(), 1, slug);
+    const pairs = await page.evaluate(() => {
+      const rgb = (s) => s.match(/\d+(\.\d+)?/g).slice(0, 3).map(Number);
+      const bgOf = (el) => {
+        for (let n = el; n; n = n.parentElement) {
+          const c = getComputedStyle(n).backgroundColor;
+          if (c && !c.endsWith(', 0)') && c !== 'transparent') return rgb(c);
+        }
+        return rgb(getComputedStyle(document.body).backgroundColor);
+      };
+      const pick = ['.post p', '.post-date', '.post h1', '.post h2', '.post pre code', '.post p code', '.post blockquote p', '.post td', '.post th', '.home-link', '.foot-small'];
+      return pick
+        .map((sel) => [sel, document.querySelector(sel)])
+        .filter(([, el]) => el)
+        .map(([sel, el]) => ({ sel, fg: rgb(getComputedStyle(el).color), bg: bgOf(el) }));
+    });
+    for (const { sel, fg, bg } of pairs) {
+      seen.add(sel);
+      const r = ratio(fg, bg);
+      assert.ok(r >= 4.5, `${slug} ${sel} contrast ${r.toFixed(2)}`);
+    }
+  }
+  assert.equal(seen.size, 11, `every post element was checked somewhere: ${[...seen].join(', ')}`);
+  assert.deepEqual(outside, []);
+  assert.deepEqual(errors, []);
+  await context.close();
+});
+
 test('text meets WCAG AA contrast', async () => {
   const { context, page } = await open();
   const pairs = await page.evaluate(() => {
@@ -106,7 +139,7 @@ test('text meets WCAG AA contrast', async () => {
       }
       return rgb(getComputedStyle(document.body).backgroundColor);
     };
-    const pick = ['.intro p', '.intro p + p', '.made-note span', '.project dt span', '.when', '.foot-mail a', '.ticket h1', '.tagline span', '.admit span', '.serial', '.ticket-stub a', '.r-sub', '.r-row span'];
+    const pick = ['.intro p', '.intro p + p', '.made-note span', '.project dt span', '.when', '.foot-mail a', '.ticket h1', '.tagline span', '.admit span', '.serial', '.ticket-stub a', '.r-sub', '.r-row span', '.writing-note span', '.writing-list a', '.writing-list time'];
     return pick.map((sel) => {
       const el = document.querySelector(sel);
       return { sel, fg: rgb(getComputedStyle(el).color), bg: bgOf(el) };

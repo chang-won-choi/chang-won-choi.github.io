@@ -1,15 +1,9 @@
 ---
 title: "Every button says three things: screen readers in a React Native app"
 date: 2026-12-08
-draft: true
-unlisted: true
+draft: false
 tags: [react-native, expo, accessibility, testing, eslint]
-notes_for_the_owner: >
-  Not published. Lives in drafts/, outside site/, so `npm run deploy` never copies it. Companion to
-  "Accessibility as a test, not a checklist" (the web apps); this one is the native app. Everything
-  here was checked in tests and on simulators only: listen with VoiceOver and TalkBack on a real phone
-  before publishing, and soften any claim that doesn't survive that. No links to the apps until they
-  are public (G6).
+summary: "Name, role and state for every button in a React Native app, the tests that check them, and a small lint rule."
 ---
 
 # Every button says three things

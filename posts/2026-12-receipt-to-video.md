@@ -1,14 +1,9 @@
 ---
 title: "From a receipt animation to an MP4, on two phones, without FFmpeg"
 date: 2026-12-07
-draft: true
-unlisted: true
+draft: false
 tags: [react-native, expo, ios, android, video, testing]
-notes_for_the_owner: >
-  Not published. Lives in drafts/, outside site/, so `npm run deploy` never copies it. Numbers are
-  from the iPhone 17 Pro Max simulator and a Pixel 8 API 35 emulator on 12/07; re-check them on a real
-  phone before publishing, and don't quote render times as phone numbers until then. No links to the
-  app until it's public (G6).
+summary: "Turning a printing animation into an MP4 on iOS and Android with a small native module instead of FFmpeg."
 ---
 
 # From a receipt animation to an MP4

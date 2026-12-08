@@ -1,13 +1,9 @@
 ---
 title: "Four apps, one fix: sharing code without a package registry"
 date: 2026-12-07
-draft: true
-unlisted: true
+draft: false
 tags: [web, architecture, testing, typescript]
-notes_for_the_owner: >
-  Not published. Lives in drafts/, outside site/, so `npm run deploy` never copies it. The four app
-  names are the current ones (Stampslip, Torn Half, Matchtin, Cardtin); re-check them and the
-  numbers on the day. No links to the apps until they're public (G6).
+summary: "Four web apps share code as vendored copies with a drift check instead of a package registry."
 ---
 
 # Four apps, one fix
