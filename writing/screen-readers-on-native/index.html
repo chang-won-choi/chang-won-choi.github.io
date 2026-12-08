@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Every button says three things: screen readers in a React Native app · Chang Won Choi</title>
+  <meta name="description" content="Name, role and state for every button in a React Native app, the tests that check them, and a small lint rule.">
+  <meta name="theme-color" content="#24304d">
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Every button says three things: screen readers in a React Native app">
+  <meta property="og:description" content="Name, role and state for every button in a React Native app, the tests that check them, and a small lint rule.">
+  <meta property="og:url" content="https://chang-won-choi.github.io/writing/screen-readers-on-native/">
+  <meta property="og:image" content="https://chang-won-choi.github.io/assets/og.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="../../styles.css">
+</head>
+<body class="post-page">
+  <a class="skip" href="#post">Skip to the post</a>
+
+  <header class="bar post-bar">
+    <a class="home-link" href="../../">Chang Won Choi</a>
+  </header>
+
+  <main id="post">
+    <article class="post">
+      <header class="post-head">
+        <p class="post-date"><time datetime="2026-12-08">8 December 2026</time></p>
+        <h1>Every button says three things: screen readers in a React Native app</h1>
+      </header>
+<p>The web apps had axe-core. Every screen, both languages, zero violations, or the build fails. The
+receipt app is React Native, and there is no axe for a native view tree. So when I added a video
+button to the print screen, nothing told me that VoiceOver would read it as &quot;Clip&quot; and stop there.
+Not &quot;Clip, button&quot;. Just a word floating in the middle of the screen.</p>
+<p>That one button led to a sweep of the whole app, and the sweep led to a lint rule.</p>
+<h2>Name, role, state</h2>
+<p>A screen reader needs three things from anything you can tap:</p>
+<ul>
+<li><strong>A name.</strong> What it is called, read aloud.</li>
+<li><strong>A role.</strong> What kind of thing it is. &quot;Button&quot; is what tells someone it does something.</li>
+<li><strong>A state.</strong> Whether it is selected, busy, off.</li>
+</ul>
+<p>In React Native the name usually comes free: the text inside a <code>Pressable</code> becomes its label. The
+role never does. A <code>Pressable</code> is a view with a touch handler; unless you pass
+<code>accessibilityRole=&quot;button&quot;</code>, it is announced as plain text. The state never comes free either.</p>
+<p>Searching for pressables without a role turned up two dozen across seven files: the print
+screen&#39;s actions, the home screen&#39;s header icons and label chips, the manual log screen&#39;s steppers and
+presets, the receipt list, settings, the back button. Most were fixed by adding one prop. The
+interesting ones were the names and the states.</p>
+<h2>Names that read badly</h2>
+<p>Visible labels are written for eyes. Three of mine didn&#39;t survive being read out:</p>
+<ul>
+<li>The photo action showed &quot;Proof shot +&quot; before a photo was added and &quot;Proof shot ✓&quot; after. Read
+aloud, that&#39;s &quot;Proof shot plus&quot; and &quot;Proof shot check mark&quot;. It now has a spoken name without the
+symbol, and the check mark became a state: <code>selected</code>.</li>
+<li>The log screen&#39;s steppers were labelled &quot;+5&quot; and &quot;−5&quot;. Five what? They now say &quot;+5 MIN&quot;.</li>
+<li>The receipt list has a Z-report link at the top and a small &quot;Z&quot; beside each day. Once the small ones
+had a role, a screen reader user would hear several &quot;Z-REPORT, button&quot; in a row with no way to tell
+them apart. Each day&#39;s now says its day: &quot;Z-REPORT, Yesterday&quot;.</li>
+</ul>
+<h2>States that only existed as colour</h2>
+<p>Chips that pick a label or a session length showed the picked one in a darker fill. Settings segments
+did the same. To a screen reader they were all identical. Each now passes
+<code>accessibilityState={{ selected }}</code>.</p>
+<p>The video button was the subtler case. Making the clip takes a few seconds, and the button shows a
+percentage while it works. Pressing it again does nothing. Without <code>busy: true</code>, a screen reader user
+taps, hears nothing new, and taps again.</p>
+<h2>Testing it</h2>
+<p>The tests query the way a screen reader looks:</p>
+<pre><code class="language-tsx">expect(screen.getByRole(&#39;button&#39;, { name: &#39;Proof shot&#39;, selected: false })).toBeOnTheScreen();
+</code></pre>
+<p>If the role, the name or the state is wrong, the query finds nothing. A new test file walks every
+main screen this way, and the print screen got three more.</p>
+<p>One test hung. I wanted to check that the clip button reports <code>busy</code> while the clip is being made, so
+I held the encoder open and awaited the press. But the testing library&#39;s async <code>press</code> waits for the
+handler&#39;s promise, which was waiting for the encoder, which was waiting for the test. The fix is to
+start the press, check the state while it is in flight, then let the encoder finish:</p>
+<pre><code class="language-tsx">const pressing = fireEvent.press(screen.getByRole(&#39;button&#39;, { name: &#39;Clip&#39; }));
+await waitFor(() =&gt; expect(encodeAsync).toHaveBeenCalled());
+expect(screen.getByRole(&#39;button&#39;, { name: /^Clip/, busy: true })).toBeOnTheScreen();
+finish();
+await pressing;
+</code></pre>
+<h2>Keeping it fixed</h2>
+<p>A sweep fixes today. The next screen I write will have the same gap unless something catches it.</p>
+<p>There is an ESLint plugin for React Native accessibility, but its peer range stops at ESLint 8, and
+the apps run 9. The check I needed is small: if an element is a <code>Pressable</code> or one of the <code>Touchable</code>
+components, it must have <code>accessibilityRole</code> or <code>role</code>. It is allowed to opt out with
+<code>accessible={false}</code> (a backdrop that closes a sheet is not a button). A spread of props might carry
+the role, so it gets the benefit of the doubt. That is about seventy lines of rule and twenty test
+cases, in the studio&#39;s shared packages, copied into each app the same way as the other shared code.</p>
+<p>Two practical snags:</p>
+<ul>
+<li>The rule was meant to live in each app&#39;s lint config, but a guard in my own setup refuses edits to
+lint config files, to stop anyone weakening them. It refused this one too. Rather than work around
+my own guard, the rule runs from a test instead. Same check, different place.</li>
+<li>ESLint wouldn&#39;t run inside the Expo test environment, which installs some globals lazily. Running
+it in a child process from the test fixed that.</li>
+</ul>
+<p>The rule found two more pressables on a developer-only screen. In the photo app it found nothing; that
+app had been written with roles from the start. Now both apps fail their tests if a button without a
+role ever comes back.</p>
+<h2>What the rule can&#39;t see</h2>
+<p>The rule knows whether a role is there. It can&#39;t know whether a chip should report <code>selected</code>, or
+whether a three-second action should report <code>busy</code>. Those stay in the screen tests.</p>
+<p>And none of it replaces listening. Tests check that the tree says the right things. Only a phone with
+VoiceOver on tells you whether the order makes sense, whether the names are too long, whether the
+busy state is announced at a useful moment. That pass is still ahead of me.</p>
+
+    </article>
+  </main>
+
+  <footer class="foot">
+    <p class="foot-mail"><a href="mailto:cchang0705@gmail.com">cchang0705@gmail.com</a></p>
+    <ul class="foot-links">
+      <li><a href="https://github.com/chang-won-choi">GitHub</a></li>
+      <li><a href="https://www.linkedin.com/in/changwon-choi">LinkedIn</a></li>
+    </ul>
+    <p class="foot-small">This page has no trackers and loads nothing from other servers.</p>
+  </footer>
+</body>
+</html>

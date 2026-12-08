@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Four apps, one fix: sharing code without a package registry · Chang Won Choi</title>
+  <meta name="description" content="Four web apps share code as vendored copies with a drift check instead of a package registry.">
+  <meta name="theme-color" content="#24304d">
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Four apps, one fix: sharing code without a package registry">
+  <meta property="og:description" content="Four web apps share code as vendored copies with a drift check instead of a package registry.">
+  <meta property="og:url" content="https://chang-won-choi.github.io/writing/sharing-code-without-a-registry/">
+  <meta property="og:image" content="https://chang-won-choi.github.io/assets/og.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="../../styles.css">
+</head>
+<body class="post-page">
+  <a class="skip" href="#post">Skip to the post</a>
+
+  <header class="bar post-bar">
+    <a class="home-link" href="../../">Chang Won Choi</a>
+  </header>
+
+  <main id="post">
+    <article class="post">
+      <header class="post-head">
+        <p class="post-date"><time datetime="2026-12-07">7 December 2026</time></p>
+        <h1>Four apps, one fix: sharing code without a package registry</h1>
+      </header>
+<p>I have four small web apps that keep something personal:</p>
+<ul>
+<li><strong>Stampslip:</strong> a library checkout card for each book you read.</li>
+<li><strong>Torn Half:</strong> a ticket stub for each show you go to.</li>
+<li><strong>Matchtin:</strong> a matchbook for each café you go back to.</li>
+<li><strong>Cardtin:</strong> a recipe card for each dish you cook.</li>
+</ul>
+<p>They look different, but underneath they do the same chores. They route by the URL hash, save to <code>localStorage</code>, read a backup file, and fit a title onto a picture of a card. So the same bug tends to show up four times.</p>
+<p>This post covers how they share that code without an npm package. It also covers where I chose not to share.</p>
+<h2>Copy the files, but make the copies honest</h2>
+<p>The obvious answer is a private npm package. I didn&#39;t want one. A package needs a registry, an account, and a release step. It also hides the code each app actually runs behind a version number.</p>
+<p>What I do instead is plainer: a script copies the shared files into each app. A studio folder holds the source (<code>packages/pwa-kit/src</code>). <code>sync-into.mjs</code> writes it into the app&#39;s <code>src/vendor/studio/</code>, and each copied file starts with:</p>
+<pre><code class="language-ts">/* Vendored from studio/packages/pwa-kit/src/hashRoute.ts by studio/scripts/sync-into.mjs. Do not edit here: edit the studio and re-run. */
+</code></pre>
+<p>Copying has a reputation for drift, so two rules keep it in check:</p>
+<ul>
+<li><strong>The header says where to edit.</strong> Anyone, including another coding agent, who opens the copy is told not to change it there.</li>
+<li><strong>Drift is a failing check.</strong> <code>sync-into.mjs &lt;app&gt; --check</code> exits 1 if any copy differs from the source, and a small script runs it across every app. A copy can be stale for an afternoon, but not by accident.</li>
+</ul>
+<p>The payoff is that each app builds alone, with no install step for shared code. Every change to shared code also shows up as a diff in each app&#39;s history. When a fix lands, I can see exactly which lines changed in Cardtin.</p>
+<h2>Keep the shared layer framework-free</h2>
+<p>All four apps use Preact, but the shared folder doesn&#39;t import it. That sounds like purity for its own sake, so here&#39;s a concrete case.</p>
+<p>Each app had the same <code>useRoute</code> hook: about twenty lines that follow <code>location.hash</code>. Two real bugs had been fixed inside it, four times each:</p>
+<ol>
+<li><strong>A skip link sent people home.</strong> Keyboard users press &quot;Skip to content&quot;, which sets the hash to <code>#main</code>. The router read that as an unknown route and showed the home screen. The fix: if the hash names an element on the page, it&#39;s an anchor, not a route.</li>
+<li><strong>A background tab missed navigation.</strong> A tab opened in the background runs its effects late. If the hash changed between the first render and the moment the listener was attached, the app never noticed. The fix: read the hash once more right after subscribing.</li>
+</ol>
+<p>I wanted those fixes to live in one place. A shared React-style hook would have dragged Preact into the shared folder. So the shared part is a plain function that subscribes and returns a stop function, like <code>addEventListener</code> does:</p>
+<pre><code class="language-ts">export function followHash&lt;R&gt;(
+  parse: (hash: string) =&gt; R,
+  onRoute: (route: R) =&gt; void,
+  page: HashPage = browserPage(),
+): () =&gt; void {
+  const follow = (): boolean =&gt; {
+    const hash = page.hash()
+    if (isInPageAnchor(hash, page.has)) return false
+    onRoute(parse(hash))
+    return true
+  }
+  const onChange = (): void =&gt; {
+    if (follow()) page.scrollToTop()
+  }
+  page.events.addEventListener(&#39;hashchange&#39;, onChange)
+  follow() // catch up: the hash may have moved before we subscribed
+  return () =&gt; page.events.removeEventListener(&#39;hashchange&#39;, onChange)
+}
+</code></pre>
+<p>The hook left in each app is three lines. It keeps what really belongs to the app: its own state, and its own idea of when two routes are equal.</p>
+<pre><code class="language-ts">useEffect(
+  () =&gt; followHash(parseRoute, (next) =&gt; setRoute((current) =&gt; (JSON.stringify(current) === JSON.stringify(next) ? current : next))),
+  [],
+)
+</code></pre>
+<h2>The page is a parameter, so the tests don&#39;t need a browser</h2>
+<p>Look at <code>page: HashPage</code> in that signature. <code>HashPage</code> is four things: where events fire, how to read the hash, whether an id exists, and how to scroll. The default is the real browser, and tests pass a fake:</p>
+<pre><code class="language-ts">page = { events, hash: () =&gt; hash, has: (id) =&gt; id === &#39;main&#39;, scrollToTop: () =&gt; (scrolls += 1) }
+</code></pre>
+<p>Both bugs can now be tested in a few milliseconds with no DOM:</p>
+<ul>
+<li>A test sets the hash before subscribing and checks that the route still arrives.</li>
+<li>Another sets <code>#main</code> and checks that nothing happens: no route, no scroll.</li>
+</ul>
+<p>I still ran each app&#39;s browser tests, on a desktop and a phone profile, twice each. That came to 600 runs across the four apps, all passing. The unit tests prove the logic. The browser runs prove I wired it the same way four times.</p>
+<h2>Fix it once, but prove the test would have caught it</h2>
+<p>Another shared piece cuts text to fit on a card picture. Each app had its own copy, and the copies didn&#39;t even agree. Matchtin&#39;s already cut by whole characters. Stampslip&#39;s and Torn Half&#39;s cut with <code>string.slice</code>, which counts UTF-16 units, so a title ending in an emoji could be cut in half and draw a broken glyph. Same feature, different bugs, depending on which app I&#39;d written last.</p>
+<p>The shared version cuts by whole code points (<code>Array.from(text)</code>). When I moved it, I also tried deliberately breaking it to see if the tests noticed. They didn&#39;t at first. With evenly sized test characters, every cut happened to land between emoji anyway. One more test with a mixed string (<code>&#39;a😀😀&#39;</code> in a box two emoji wide) caught it. It&#39;s the kind of test you only write after watching a test pass when it shouldn&#39;t.</p>
+<h2>What I didn&#39;t share</h2>
+<p>Sharing has a cost: every app now depends on the shared folder&#39;s choices. So I keep a short list of things I left where they were:</p>
+<ul>
+<li><strong>The hook itself.</strong> The shared folder stays free of any framework, so the four Preact lines stay in the apps.</li>
+<li><strong>Each app&#39;s data parser.</strong> The same code that validates a backup also reads what&#39;s already saved on someone&#39;s phone. Making it stricter in one place could lock people out of their own data. Each app keeps its own parser.</li>
+<li><strong>Anything with one caller.</strong> A helper moves into the shared folder when the second app needs it, not before.</li>
+</ul>
+<h2>Takeaways</h2>
+<ul>
+<li><strong>Copying is fine</strong> if each copy says where its source is and drift fails a check.</li>
+<li><strong>Keep the shared layer free of any framework,</strong> and pass the environment in as a parameter. Small and testable usually go together.</li>
+<li><strong>When you fix a bug in shared code, try breaking the fix</strong> to make sure a test notices.</li>
+</ul>
+
+    </article>
+  </main>
+
+  <footer class="foot">
+    <p class="foot-mail"><a href="mailto:cchang0705@gmail.com">cchang0705@gmail.com</a></p>
+    <ul class="foot-links">
+      <li><a href="https://github.com/chang-won-choi">GitHub</a></li>
+      <li><a href="https://www.linkedin.com/in/changwon-choi">LinkedIn</a></li>
+    </ul>
+    <p class="foot-small">This page has no trackers and loads nothing from other servers.</p>
+  </footer>
+</body>
+</html>
