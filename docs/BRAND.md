@@ -45,7 +45,8 @@ credits IBM Plex. Sentence case only. Korean body uses `word-break: keep-all`.
 2. The receipt colophon footer: monospace page facts (trackers 0, accounts none, languages EN / 한국어, last
    updated) closed by a small stamp-blue seal.
 3. Focus rings as part of the look: 2px solid stamp blue, 2px offset.
-4. One EN | 한국어 segmented toggle styled like a stamp switch.
+4. The language switch at the top right of the page, outside the slip: two plain words, English | 한국어, the one
+   in use inked and underlined in stamp blue.
 
 Budget: two seams at most, one stamp. The middle sections stay plain.
 

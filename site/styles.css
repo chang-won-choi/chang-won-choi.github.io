@@ -130,7 +130,7 @@ a:hover {
 .page {
   max-width: calc(var(--column) + 3rem);
   margin: 0 auto;
-  padding: clamp(1.5rem, 6vw, 4.5rem) 1.5rem 3rem;
+  padding: clamp(0.5rem, 2vw, 1.25rem) 1.5rem 3rem;
 }
 
 /* ---------- The slip: who, what, how to reach me ---------- */
@@ -167,46 +167,44 @@ a:hover {
   color: var(--muted);
 }
 
-/* EN | 한국어: one switch with two positions, the pressed one inked in stamp blue. */
+/* Top bar: the language switch sits at the top right of the page, outside the slip, on every screen.
+   Plain words, not a box: the language in use is inked and underlined in stamp blue. */
+.topbar {
+  display: flex;
+  justify-content: flex-end;
+  margin: 0 -0.5rem clamp(1rem, 4vw, 2.75rem) 0; /* The last word's padding lines up with the column edge. */
+}
+
 .lang-toggle {
-  display: inline-flex;
-  flex: none;
-  flex-wrap: wrap; /* At very large text the second position drops under the first, words kept whole. */
-  max-width: 100%;
-  border: 1px solid var(--muted);
-  border-radius: 3px;
-  overflow: hidden;
+  display: flex;
+  align-items: center;
 }
 
 .lang-toggle button {
-  min-height: 2rem; /* 32px: above the 24px minimum target, small enough to sit quietly beside the name. */
-  padding: 0 0.625rem;
+  min-height: 2.25rem; /* 36px tall, with the padding a comfortable target without looking like a button. */
+  padding: 0 0.5rem;
   border: 0;
   background: transparent;
   color: var(--muted);
-  font: 400 0.75rem/1 var(--mono);
+  font: 400 0.8125rem/1 var(--mono);
   white-space: nowrap;
-  overflow-wrap: normal;
   cursor: pointer;
 }
 
+/* A short rule between the two words, not a full-height border. */
 .lang-toggle button + button {
-  box-shadow: -1px -1px 0 var(--muted);
+  background: linear-gradient(var(--line), var(--line)) left center / 1px 0.875rem no-repeat;
 }
 
 .lang-toggle button[aria-pressed='true'] {
-  background: var(--accent);
-  color: var(--paper);
+  color: var(--ink);
+  text-decoration: underline 2px var(--accent);
+  text-underline-offset: 0.35em;
   cursor: default;
 }
 
 .lang-toggle button[aria-pressed='false']:hover {
   color: var(--ink);
-}
-
-.lang-toggle button:focus-visible {
-  outline-offset: -4px;
-  outline-color: currentColor;
 }
 
 .positioning {

@@ -38,6 +38,18 @@ test('loads with no outside requests and no errors', async () => {
   await context.close();
 });
 
+test('the language switch sits at the top right, above the slip', async () => {
+  for (const viewport of [{ width: 1280, height: 900 }, { width: 375, height: 760 }]) {
+    const { context, page } = await open({ viewport });
+    const toggle = await page.locator('header.topbar .lang-toggle').boundingBox();
+    const slip = await page.locator('.slip').boundingBox();
+    assert.ok(toggle.y + toggle.height <= slip.y, `${viewport.width}px: switch overlaps the slip`);
+    assert.ok(toggle.y < 40, `${viewport.width}px: switch is ${Math.round(toggle.y)}px from the top`);
+    assert.ok(Math.abs(toggle.x + toggle.width - (slip.x + slip.width)) <= 10, `${viewport.width}px: switch is not on the right edge`);
+    await context.close();
+  }
+});
+
 test('the name, positioning and about text sit in the main landmark', async () => {
   const { context, page } = await open();
   for (const sel of ['h1', '.positioning', '.intro']) {
@@ -147,8 +159,7 @@ test('no sideways scrolling at 320px with text enlarged to 200%', async () => {
     const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
     assert.ok(overflow <= 0, `${lang} overflows by ${overflow}px`);
     const toggle = await page.locator('.lang-toggle').boundingBox();
-    const slip = await page.locator('.slip').boundingBox();
-    assert.ok(toggle.x + toggle.width <= slip.x + slip.width + 0.5, `${lang} language switch sticks out of the slip`);
+    assert.ok(toggle.x + toggle.width <= 320.5, `${lang} language switch sticks out of the page`);
     await context.close();
   }
 });
