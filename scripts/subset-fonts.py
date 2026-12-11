@@ -1,16 +1,16 @@
-"""Subset IBM Plex Sans KR and IBM Plex Mono to the characters the site uses, as Slip Sans KR and Slip Mono.
+"""Subset IBM Plex Sans and IBM Plex Mono to the characters the site uses, as Slip Sans and Slip Mono.
 
 The site loads nothing from other servers, so the fonts live in site/assets/fonts/.
-A full Korean font is about 1 MB per weight; cut to the page's own characters it is a few dozen KB.
-Rerun this whenever Korean text changes:
+Cut to Latin and the pages' own punctuation, each file is a few dozen KB.
+Rerun this whenever the pages gain a character outside Latin-1:
 
     python3 -m venv .venv && .venv/bin/pip install fonttools brotli
-    .venv/bin/python scripts/subset-fonts.py <dir with IBMPlexSansKR-*.woff2 and IBMPlexMono-*.woff2>
+    .venv/bin/python scripts/subset-fonts.py <dir with IBMPlexSans-*.woff2 and IBMPlexMono-*.woff2>
 
-Sources: the npm packages @ibm/plex-sans-kr and @ibm/plex-mono (SIL Open Font License 1.1).
+Sources: the npm packages @ibm/plex-sans and @ibm/plex-mono (SIL Open Font License 1.1).
 "Plex" is a Reserved Font Name, and a subset cut to one page's characters is a Modified Version under the OFL,
-so the subsets are renamed (OFL condition 3). Copyright and license records are kept; the credit to IBM Plex
-stays in the colophon and in site/assets/fonts/OFL.txt.
+so the subsets are renamed (OFL condition 3). Copyright and license records are kept, and the license and
+credit to IBM Plex ship in site/assets/fonts/OFL.txt.
 """
 
 import pathlib
@@ -22,19 +22,18 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 OUT = ROOT / "site" / "assets" / "fonts"
 TEXT_SOURCES = [*(ROOT / "site").rglob("*.html"), ROOT / "scripts" / "post.mjs"]
 
-# Latin is kept whole so English posts never fall back; Korean is cut to what the pages contain.
+# Latin is kept whole so posts never fall back; anything else is cut to what the pages contain.
 LATIN = "U+0020-007E,U+00A0-00FF,U+2010-2027,U+2030-203A,U+20AC,U+2122,U+2190-2193,U+2212"
 
 FONTS = {
-    "IBMPlexSansKR-Regular.woff2": "slip-sans-kr-400.woff2",
-    "IBMPlexSansKR-SemiBold.woff2": "slip-sans-kr-600.woff2",
+    "IBMPlexSans-Regular.woff2": "slip-sans-400.woff2",
+    "IBMPlexSans-SemiBold.woff2": "slip-sans-600.woff2",
     "IBMPlexMono-Regular.woff2": "slip-mono-400.woff2",
 }
 
-# Longest first, so "IBM Plex Sans KR" is replaced before a shorter match could split it.
 RENAMES = [
-    ("IBM Plex Sans KR", "Slip Sans KR"),
-    ("IBMPlexSansKR", "SlipSansKR"),
+    ("IBM Plex Sans", "Slip Sans"),
+    ("IBMPlexSans", "SlipSans"),
     ("IBM Plex Mono", "Slip Mono"),
     ("IBMPlexMono", "SlipMono"),
 ]

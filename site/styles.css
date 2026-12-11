@@ -1,17 +1,17 @@
 /* Chang Won Choi: personal site. Brand: Slip & Proof (docs/BRAND.md).
    The page is a paper slip crossed with a test log: cool paper, graphite ink, one stamp-blue accent.
-   Two perforation seams and one seal; everything in between stays plain. */
+   Two perforation seams; everything in between stays plain. */
 
 @font-face {
-  font-family: 'Slip Sans KR';
-  src: url('assets/fonts/slip-sans-kr-400.woff2') format('woff2');
+  font-family: 'Slip Sans';
+  src: url('assets/fonts/slip-sans-400.woff2') format('woff2');
   font-weight: 400;
   font-display: swap;
 }
 
 @font-face {
-  font-family: 'Slip Sans KR';
-  src: url('assets/fonts/slip-sans-kr-600.woff2') format('woff2');
+  font-family: 'Slip Sans';
+  src: url('assets/fonts/slip-sans-600.woff2') format('woff2');
   font-weight: 600;
   font-display: swap;
 }
@@ -31,10 +31,10 @@
   --tray: #eef0f2;       /* ledger tint */
   --line: #d6dbe0;       /* perforation rule */
   --underline: #9aa6b4;
-  --accent: #2b4c7e;     /* stamp blue: links, focus, the pressed language, the seal */
+  --accent: #2b4c7e;     /* stamp blue: links and focus */
 
-  --sans: 'Slip Sans KR', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
-  --mono: 'Slip Mono', 'Slip Sans KR', ui-monospace, Menlo, Consolas, monospace;
+  --sans: 'Slip Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+  --mono: 'Slip Mono', 'Slip Sans', ui-monospace, Menlo, Consolas, monospace;
 
   --column: 42rem;
   --gap: 4.5rem;
@@ -42,13 +42,6 @@
   --seam: #aeb7c1;       /* the tear line: decorative, darker than the rules */
 
   color-scheme: light;
-}
-
-/* Only the active language is shown. Without JavaScript the page stays in English.
-   The two language buttons are the exception: both stay visible. */
-html[lang='en'] [lang='ko']:not([data-keep]),
-html[lang='ko'] [lang='en']:not([data-keep]) {
-  display: none;
 }
 
 *,
@@ -85,12 +78,6 @@ p {
 /* A word longer than the line (an email address, a receipt line at large text) breaks instead of pushing the page sideways. */
 body {
   overflow-wrap: anywhere;
-}
-
-/* Korean breaks between words, not inside them, and gets a little more line height. */
-html[lang='ko'] body {
-  line-height: 1.8;
-  word-break: keep-all;
 }
 
 a {
@@ -167,45 +154,6 @@ a:hover {
   color: var(--muted);
 }
 
-/* Top bar: the language switch sits at the top right of the page, outside the slip, on every screen.
-   Plain words, not a box: the language in use is inked and underlined in stamp blue. */
-.topbar {
-  display: flex;
-  justify-content: flex-end;
-  margin: 0 -0.5rem clamp(1rem, 4vw, 2.75rem) 0; /* The last word's padding lines up with the column edge. */
-}
-
-.lang-toggle {
-  display: flex;
-  align-items: center;
-}
-
-.lang-toggle button {
-  min-height: 2.25rem; /* 36px tall, with the padding a comfortable target without looking like a button. */
-  padding: 0 0.5rem;
-  border: 0;
-  background: transparent;
-  color: var(--muted);
-  font: 400 0.8125rem/1 var(--mono);
-  white-space: nowrap;
-  cursor: pointer;
-}
-
-/* A short rule between the two words, not a full-height border. */
-.lang-toggle button + button {
-  background: linear-gradient(var(--line), var(--line)) left center / 1px 0.875rem no-repeat;
-}
-
-.lang-toggle button[aria-pressed='true'] {
-  color: var(--ink);
-  text-decoration: underline 2px var(--accent);
-  text-underline-offset: 0.35em;
-  cursor: default;
-}
-
-.lang-toggle button[aria-pressed='false']:hover {
-  color: var(--ink);
-}
 
 .positioning {
   max-width: 34em;
@@ -274,36 +222,6 @@ a:hover {
   line-height: 44px;
 }
 
-/* The one seal. It lands again, in the other language, when the language changes. */
-.seal {
-  flex: none;
-  width: 6.5rem;
-  height: auto;
-  color: var(--accent);
-  rotate: -2deg;
-}
-
-.seal text {
-  fill: currentColor;
-  font: 400 13px var(--mono);
-  letter-spacing: 0.02em;
-}
-
-.seal .seal-date {
-  font-size: 11px;
-}
-
-.seal.restamp {
-  animation: restamp 260ms cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-@keyframes restamp {
-  from {
-    opacity: 0.4;
-    scale: 1.06;
-    rotate: -4deg;
-  }
-}
 
 /* ---------- Sections ---------- */
 
@@ -342,8 +260,8 @@ a:hover {
 
 .project summary {
   display: grid;
-  grid-template-columns: 8.5rem 1fr auto;
-  grid-template-areas: 'object name mark' 'object line mark';
+  grid-template-columns: 1fr auto;
+  grid-template-areas: 'name mark' 'line mark';
   align-items: baseline;
   gap: 0 1rem;
   padding: 0.875rem 0;
@@ -371,12 +289,6 @@ a:hover {
   background: linear-gradient(var(--ink) 0 0) center / 100% 1.5px no-repeat;
 }
 
-.p-object {
-  grid-area: object;
-  color: var(--muted);
-  font: 400 0.8125rem/1.7 var(--mono);
-}
-
 .p-name {
   grid-area: name;
   color: var(--ink);
@@ -389,7 +301,7 @@ a:hover {
 }
 
 .p-body {
-  padding: 0.5rem 0 1.75rem calc(8.5rem + 1rem);
+  padding: 0.5rem 0 1.75rem;
 }
 
 .p-body p + p {
@@ -651,29 +563,12 @@ a:hover {
   margin-top: 0.25rem;
 }
 
-.colophon dl {
-  margin: 1.5rem 0 0;
-  padding-top: 1rem;
-  border-top: 1px dashed var(--line);
+.colophon-updated {
+  margin-top: 1.5rem;
+  color: var(--muted);
   font: 400 0.8125rem/1.6 var(--mono);
 }
 
-.colophon dl > div {
-  display: flex;
-  justify-content: space-between;
-  gap: 1rem;
-  padding: 0.125rem 0;
-}
-
-.colophon dt {
-  color: var(--muted);
-}
-
-.colophon dd {
-  margin: 0;
-  color: var(--ink);
-  text-align: right;
-}
 
 /* Posts reuse the same small footer. */
 .foot-mail {
@@ -823,14 +718,6 @@ a:hover {
 }
 
 
-/* The mono has no Hangul and a wide space: Korean in mono places is set in the sans instead. */
-.p-object [lang='ko'],
-.when [lang='ko'],
-.seal [lang='ko'],
-.colophon dt [lang='ko'],
-.colophon dd [lang='ko'] {
-  font-family: var(--sans);
-}
 
 /* ---------- Small screens ---------- */
 
@@ -845,7 +732,7 @@ a:hover {
 
   .project summary {
     grid-template-columns: 1fr auto;
-    grid-template-areas: 'object mark' 'name mark' 'line mark';
+    grid-template-areas: 'name mark' 'line mark';
   }
 
   .p-body {
@@ -872,24 +759,10 @@ a:hover {
     align-items: flex-end;
   }
 
-  .seal {
-    width: 5.25rem;
-  }
-
-  .colophon dl > div {
-    flex-direction: column;
-    gap: 0;
-    padding: 0.25rem 0;
-  }
-
-  .colophon dd {
-    text-align: left;
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .project[open] .artifact,
-  .seal.restamp {
+  .project[open] .artifact {
     animation: none;
   }
 

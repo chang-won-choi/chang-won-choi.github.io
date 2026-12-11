@@ -9,7 +9,7 @@ import { join } from 'node:path';
 
 const SITE = new URL('../site/', import.meta.url).pathname;
 const FONTS = join(SITE, 'assets/fonts');
-const SUBSETS = ['slip-sans-kr-400', 'slip-sans-kr-600', 'slip-mono-400'];
+const SUBSETS = ['slip-sans-400', 'slip-sans-600', 'slip-mono-400'];
 const KNOWN_TAGS = ['cmap', 'head', 'hhea', 'hmtx', 'maxp', 'name', 'OS/2', 'post', 'cvt ', 'fpgm', 'glyf', 'loca'];
 const ARBITRARY_TAG = 63;
 const WOFF2_HEADER_SIZE = 48;
@@ -91,21 +91,23 @@ function htmlFiles(dir) {
   });
 }
 
-function pageHangul() {
-  const text = htmlFiles(SITE).map((f) => readFileSync(f, 'utf8')).join('');
-  return new Set([...text].filter((ch) => /\p{Script=Hangul}/u.test(ch)));
+// Latin letters and punctuation beyond ASCII in the pages' text (curly quotes, dashes, accented letters).
+// Other scripts and emoji inside code samples fall back to system fonts on purpose.
+const LATIN_EXTRA = /[\u00a0-\u024f\u2010-\u2027\u2030-\u205e]/u;
+function pageExtras() {
+  const text = htmlFiles(SITE).map((f) => readFileSync(f, 'utf8').replace(/<[^>]*>/g, ' ')).join('');
+  return new Set([...text].filter((ch) => LATIN_EXTRA.test(ch) && !/\s/u.test(ch)));
 }
 
 function covered(name) {
   return codePoints(woff2Table(join(FONTS, `${name}.woff2`), 'cmap'));
 }
 
-test('the sans subsets cover every Korean character on the pages', () => {
-  const hangul = pageHangul();
-  assert.ok(hangul.size > 100, `expected Korean copy on the pages, found ${hangul.size} characters`);
-  for (const name of ['slip-sans-kr-400', 'slip-sans-kr-600']) {
+test('the sans subsets cover every Latin letter and punctuation mark on the pages', () => {
+  const extras = pageExtras();
+  for (const name of ['slip-sans-400', 'slip-sans-600']) {
     const map = covered(name);
-    const missing = [...hangul].filter((ch) => !map.has(ch.codePointAt(0)));
+    const missing = [...extras].filter((ch) => !map.has(ch.codePointAt(0)));
     assert.deepEqual(missing, [], `${name} lacks ${missing.join('')}: rerun scripts/subset-fonts.py`);
   }
 });

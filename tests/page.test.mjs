@@ -38,18 +38,6 @@ test('loads with no outside requests and no errors', async () => {
   await context.close();
 });
 
-test('the language switch sits at the top right, above the slip', async () => {
-  for (const viewport of [{ width: 1280, height: 900 }, { width: 375, height: 760 }]) {
-    const { context, page } = await open({ viewport });
-    const toggle = await page.locator('header.topbar .lang-toggle').boundingBox();
-    const slip = await page.locator('.slip').boundingBox();
-    assert.ok(toggle.y + toggle.height <= slip.y, `${viewport.width}px: switch overlaps the slip`);
-    assert.ok(toggle.y < 40, `${viewport.width}px: switch is ${Math.round(toggle.y)}px from the top`);
-    assert.ok(Math.abs(toggle.x + toggle.width - (slip.x + slip.width)) <= 10, `${viewport.width}px: switch is not on the right edge`);
-    await context.close();
-  }
-});
-
 test('the name, positioning and about text sit in the main landmark', async () => {
   const { context, page } = await open();
   for (const sel of ['h1', '.positioning', '.intro']) {
@@ -58,7 +46,17 @@ test('the name, positioning and about text sit in the main landmark', async () =
   await context.close();
 });
 
-test('English by default, one h1, every image has a name', async () => {
+test('the page is in English only, with no language switch', async () => {
+  const { context, page } = await open({ locale: 'ko-KR' });
+  assert.equal(await page.getAttribute('html', 'lang'), 'en');
+  assert.equal(await page.locator('[lang]:not(html)').count(), 0);
+  assert.equal(await page.locator('[data-lang], .lang-toggle').count(), 0);
+  const hangul = await page.evaluate(() => /\p{Script=Hangul}/u.test(document.documentElement.outerHTML));
+  assert.equal(hangul, false);
+  await context.close();
+});
+
+test('one h1, every image has a name', async () => {
   const { context, page } = await open();
   assert.equal(await page.getAttribute('html', 'lang'), 'en');
   assert.equal(await page.locator('h1').count(), 1);
@@ -68,105 +66,32 @@ test('English by default, one h1, every image has a name', async () => {
   await context.close();
 });
 
-test('every English line has a Korean twin', async () => {
-  const { context, page } = await open();
-  const orphans = await page.$$eval('body [lang="en"]', (els) =>
-    els.filter((e) => e.nextElementSibling?.getAttribute('lang') !== 'ko').map((e) => e.textContent.trim().slice(0, 40)),
-  );
-  assert.deepEqual(orphans, []);
-  await context.close();
-});
-
-test('toggle switches to Korean and remembers it', async () => {
-  const { context, page } = await open();
-  await page.getByRole('button', { name: '한국어' }).click();
-  assert.equal(await page.getAttribute('html', 'lang'), 'ko');
-  assert.match(await page.title(), /소프트웨어 엔지니어/);
-  assert.equal(await page.getByRole('heading', { name: '만든 것들' }).isVisible(), true);
-  assert.equal(await page.getByRole('heading', { name: "Things I've made" }).isVisible(), false);
-  await page.reload();
-  assert.equal(await page.getAttribute('html', 'lang'), 'ko');
-  await page.getByRole('button', { name: 'English' }).click();
-  assert.equal(await page.getAttribute('html', 'lang'), 'en');
-  await context.close();
-});
-
-test('the language switch says which language is on', async () => {
-  const { context, page } = await open();
-  const pressed = async (name) => page.getByRole('button', { name }).getAttribute('aria-pressed');
-  assert.equal(await pressed('English'), 'true');
-  assert.equal(await pressed('한국어'), 'false');
-  await page.getByRole('button', { name: '한국어' }).click();
-  assert.equal(await pressed('English'), 'false');
-  assert.equal(await pressed('한국어'), 'true');
-  await context.close();
-});
-
-test('the seal lands again on a language change, and stays still with reduced motion', async () => {
-  const moving = await open();
-  const seal = moving.page.locator('.seal');
-  const stamps = () => moving.page.evaluate(() => window.__stamps);
-  await moving.page.evaluate(() => {
-    window.__stamps = 0;
-    document.querySelector('.seal').addEventListener('animationstart', () => { window.__stamps += 1; });
-  });
-  assert.equal(await seal.evaluate((e) => getComputedStyle(e).animationName), 'none', 'still on load');
-  await moving.page.getByRole('button', { name: 'English' }).click();
-  await moving.page.waitForTimeout(100);
-  assert.equal(await stamps(), 0, 'pressing the language already on does not restamp');
-  await moving.page.getByRole('button', { name: '한국어' }).click();
-  assert.notEqual(await seal.evaluate((e) => getComputedStyle(e).animationName), 'none');
-  await moving.page.waitForTimeout(400);
-  await moving.page.getByRole('button', { name: 'English' }).click();
-  await moving.page.waitForTimeout(100);
-  assert.equal(await stamps(), 2, 'switching back lands the seal again');
-  await moving.context.close();
-  const still = await open({ reducedMotion: 'reduce' });
-  await still.page.getByRole('button', { name: '한국어' }).click();
-  assert.equal(await still.page.locator('.seal').evaluate((e) => getComputedStyle(e).animationName), 'none');
-  await still.context.close();
-});
-
 test('the type is the site\'s own Plex subsets, in both weights, served from this site', async () => {
-  const { context, page } = await open({ locale: 'ko-KR' });
+  const { context, page } = await open();
   await page.evaluate(() => document.fonts.ready);
   const loaded = await page.evaluate(() => [...document.fonts].filter((f) => f.status === 'loaded').map((f) => `${f.family.replace(/"/g, '')} ${f.weight}`));
-  for (const face of ['Slip Sans KR 400', 'Slip Sans KR 600', 'Slip Mono 400']) {
+  for (const face of ['Slip Sans 400', 'Slip Sans 600', 'Slip Mono 400']) {
     assert.ok(loaded.includes(face), `${face} not loaded: ${loaded.join(', ')}`);
   }
   await context.close();
 });
 
-test('the colophon states what the page does and does not do', async () => {
-  const { context, page } = await open();
-  const facts = await page.locator('.colophon dl').innerText();
-  assert.match(facts, /Trackers\s+0/);
-  assert.match(facts, /Requests to other servers\s+0/);
-  await context.close();
-});
-
-test('a Korean browser starts in Korean', async () => {
-  const { context, page } = await open({ locale: 'ko-KR' });
-  assert.equal(await page.getAttribute('html', 'lang'), 'ko');
-  await context.close();
-});
-
 test('no sideways scrolling at 320px with text enlarged to 200%', async () => {
-  for (const lang of ['en-US', 'ko-KR']) {
-    const { context, page } = await open({ viewport: { width: 320, height: 640 }, locale: lang });
+  {
+    const lang = 'en-US';
+    const { context, page } = await open({ viewport: { width: 320, height: 640 } });
     await page.addStyleTag({ content: 'html { font-size: 200%; }' });
     await page.evaluate(() => document.querySelectorAll('details').forEach((d) => { d.open = true; }));
     const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
     assert.ok(overflow <= 0, `${lang} overflows by ${overflow}px`);
-    const toggle = await page.locator('.lang-toggle').boundingBox();
-    assert.ok(toggle.x + toggle.width <= 320.5, `${lang} language switch sticks out of the page`);
     await context.close();
   }
 });
 
 test('no sideways scrolling on a small phone', async () => {
-  for (const lang of ['en-US', 'ko-KR']) {
-    const { context, page } = await open({ viewport: { width: 320, height: 640 }, locale: lang });
+  {
+    const lang = 'en-US';
+    const { context, page } = await open({ viewport: { width: 320, height: 640 } });
     const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
     assert.ok(overflow <= 0, `${lang} overflows by ${overflow}px`);
     await context.close();
@@ -227,7 +152,7 @@ test('text meets WCAG AA contrast', async () => {
       return rgb(getComputedStyle(document.body).backgroundColor);
     };
     document.querySelectorAll('details').forEach((d) => { d.open = true; });
-    const pick = ['.slip h1', '.role span', '.lang-toggle [aria-pressed="true"]', '.lang-toggle [aria-pressed="false"]', '.positioning span', '.intro p', '.contact a', '.note span', '.p-object span', '.p-name', '.p-line span', '.project p', '.project dt span', '.r-sub', '.r-row span', '.writing-list a', '.writing-list time', '.when', '.timeline h3 + p', '.colophon dt span', '.colophon dd', '.colophon a', '.made h2 span'];
+    const pick = ['.slip h1', '.role', '.positioning', '.intro p', '.contact a', '.note', '.p-name', '.p-line', '.project p', '.project dt', '.project dd', '.r-sub', '.r-row span', '.writing-list a', '.writing-list time', '.when', '.timeline h3 + p', '.colophon p', '.colophon a', '.colophon-updated', '.made h2'];
     return pick.map((sel) => {
       const el = document.querySelector(sel);
       return { sel, fg: rgb(getComputedStyle(el).color), bg: bgOf(el) };

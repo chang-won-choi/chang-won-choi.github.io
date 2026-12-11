@@ -17,11 +17,9 @@ console" (honest but drifts back to empty).
 
 ## Voice
 
-- Plain and concrete. Say what a thing does and what it refuses to do; let the limits carry the personality.
-- Evidence over claims: "stores the city, never the exact spot", not "privacy-first".
-- No sales or hiring language, no "passionate", no launch talk for apps in private testing.
-- English and Korean as two native voices, not translations. Calm Korean (해요/합니다 or clean noun endings).
-- Default verbs keep, set aside, record. Never delete.
+Replaced on 2026-12-11. The owner found the earlier copy artificial ("too AI"). The site is now English only and
+follows `studio/brand/VOICE.md`, which is built from the owner's own 2025 writing: first person, plain, says what
+each thing does, friendly without metaphors or wordplay.
 
 ## Visual system
 
@@ -32,26 +30,20 @@ console" (honest but drifts back to empty).
 | Secondary text | Muted slate | `#555B64` |
 | Surface | Ledger tint | `#EEF0F2` |
 | Rules | Perforation | `#D6DBE0` |
-| The one accent | Stamp blue | `#2B4C7E` (links, focus, active toggle, the stamp) |
+| The one accent | Stamp blue | `#2B4C7E` (links and focus) |
 
-Type: IBM Plex Sans KR (400, 600) for everything, IBM Plex Mono (400) for dates, the toggle and the colophon.
-Self-hosted and subset to the page's characters (no outside requests). "Plex" is a Reserved Font Name and a subset
-is a Modified Version under the OFL, so the served files are named **Slip Sans KR** and **Slip Mono**; the colophon
-credits IBM Plex. Sentence case only. Korean body uses `word-break: keep-all`.
+Type: IBM Plex Sans (400, 600) for everything, IBM Plex Mono (400) for dates and small labels. Self-hosted and
+subset (no outside requests). "Plex" is a Reserved Font Name and a subset is a Modified Version under the OFL, so
+the served files are named **Slip Sans** and **Slip Mono**; `OFL.txt` credits IBM Plex. Sentence case only.
 
 ## Signature
 
 1. One dotted perforation seam (with punched half-circle notches at the edges) between the opening and the work.
-2. The receipt colophon footer: monospace page facts (trackers 0, accounts none, languages EN / 한국어, last
-   updated) closed by a small stamp-blue seal.
-3. Focus rings as part of the look: 2px solid stamp blue, 2px offset.
-4. The language switch at the top right of the page, outside the slip: two plain words, English | 한국어, the one
-   in use inked and underlined in stamp blue.
+2. Focus rings as part of the look: 2px solid stamp blue, 2px offset.
 
-Budget: two seams at most, one stamp. The middle sections stay plain.
+Budget: two seams at most. The middle sections stay plain.
 
 ## Motion
 
-Nothing moves on load. The one signature moment: the seal lands again, in the other language, when the
-language changes. Opening a project sets its object down (motion that answers a click). Both are off under
+Nothing moves on load. Opening a project sets its object down (motion that answers a click), and that is off under
 reduced motion.
