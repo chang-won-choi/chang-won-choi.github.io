@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Label in name when words have no spaces · Chang Won Choi</title>
+  <meta name="description" content="A check that the accessible name starts with the visible text has to know where a word ends. In Japanese, Chinese and Korean, a space doesn't tell you.">
+  <meta name="theme-color" content="#24304d">
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Label in name when words have no spaces">
+  <meta property="og:description" content="A check that the accessible name starts with the visible text has to know where a word ends. In Japanese, Chinese and Korean, a space doesn't tell you.">
+  <meta property="og:url" content="https://chang-won-choi.github.io/writing/label-in-name-without-spaces/">
+  <meta property="og:image" content="https://chang-won-choi.github.io/assets/og.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="../../styles.css">
+</head>
+<body class="post-page">
+  <a class="skip" href="#post">Skip to the post</a>
+
+  <header class="bar post-bar">
+    <a class="home-link" href="../../">Chang Won Choi</a>
+  </header>
+
+  <main id="post">
+    <article class="post">
+      <header class="post-head">
+        <p class="post-date"><time datetime="2026-12-08">8 December 2026</time></p>
+        <h1>Label in name when words have no spaces</h1>
+      </header>
+<p>The last post was about Voice Control. You look at the screen and say &quot;Tap Log&quot;, and the phone taps the
+control whose accessible name matches. WCAG 2.5.3, Label in Name, asks that the name contain the visible
+text. The W3C&#39;s guidance recommends that it start with it. Since then, that rule has become a shared
+check in my studio repo, <code>label-in-name</code>. An app copies it in and runs it over the screens its tests
+render.</p>
+<p>Its first version only worked for languages that put spaces between words. This post is about how that
+broke in Japanese, my first workaround, and the change that replaced it.</p>
+<h2>Where a word ends</h2>
+<p>&quot;Start with&quot; needs care even in English. A button that shows <code>Edit</code> and is named <code>Editor</code> should fail:
+same four letters, but &quot;Edit&quot; is not the name&#39;s first word. So the check compared whole words, by adding
+a space to the end of both strings and testing the prefix:</p>
+<pre><code class="language-ts">// Whole words only: &quot;Editor&quot; does not start with &quot;Edit&quot;.
+if (shown &amp;&amp; !`${said} `.startsWith(`${shown} `)) problems.push({ kind: &#39;notStartingWithVisible&#39;, role, name, visibleText: visibleText.trim() })
+</code></pre>
+<p><code>said</code> and <code>shown</code> are the name and the visible text reduced to what a person would say: letters and
+numbers, lower case, with everything else turned into spaces. <code>Save draft</code> passes for a visible <code>Save</code>.
+<code>Saved items</code> does not.</p>
+<p>That trick treats the space as the end of a word. In English that is close enough. In Japanese, Chinese
+and Korean it is wrong:</p>
+<ul>
+<li><strong>Japanese</strong> writes no spaces between words. A particle like を (marking the object) sits right
+against the noun before it: <code>記録を追加</code> is &quot;add a record&quot;, with no gap after 記録.</li>
+<li><strong>Chinese</strong> writes no spaces at all. <code>保存草稿</code> is &quot;save draft&quot;, four characters in a row.</li>
+<li><strong>Korean</strong> uses spaces, but particles and verb endings join the word they belong to. <code>저장하기</code> is
+저장 (&quot;save&quot;) plus an ending. <code>기록을 추가</code> has the particle 을 glued to 기록.</li>
+</ul>
+<p>To the old check, each of those runs was one long word. A button that showed <code>저장</code> and was named
+<code>저장하기</code> failed, although a Korean reader sees the visible word plus an ending.</p>
+<h2>The workaround I used first</h2>
+<p>Ticktape, my focus timer, has a small <code>+ 記録</code> button in the home screen header in Japanese. Its name was
+<code>記録を追加</code>. The shared check flagged it.</p>
+<p>My first fix was to change the copy, not the check. The label became <code>記録 を追加</code>, with a space no
+Japanese writer would put there, and a comment in the message file explaining why. The comment said
+speech would read it unchanged, and the test went green.</p>
+<p>That was the wrong way round. The test was meant to protect people who speak to the phone, and instead
+it was bending Japanese text to fit a rule written for English. Every app that copied the check would
+need the same odd space in its Japanese, Chinese and Korean labels.</p>
+<h2>The change</h2>
+<p>Commit <code>81237c9</code> in the studio repo changed the rule. A plain prefix now counts when either side of the
+join is Han, Hiragana, Katakana or Hangul. Latin letters and digits on both sides still need a whole
+word.</p>
+<pre><code class="language-ts">const UNSPACED = &#39;[\\p{scx=Han}\\p{scx=Hiragana}\\p{scx=Katakana}\\p{scx=Hangul}]&#39;
+const ENDS_UNSPACED = new RegExp(`${UNSPACED}$`, &#39;u&#39;)
+const STARTS_UNSPACED = new RegExp(`^${UNSPACED}`, &#39;u&#39;)
+
+function startsWithWords(said: string, shown: string): boolean {
+  if (!said.startsWith(shown)) return false
+  const rest = said.slice(shown.length)
+  return rest === &#39;&#39; || rest.startsWith(&#39; &#39;) || STARTS_UNSPACED.test(rest) || ENDS_UNSPACED.test(shown)
+}
+</code></pre>
+<p>A word ends in one of four places: at the end of the name, at a space, where the rest of the name starts
+with one of these scripts, or where the visible text ends with one.</p>
+<p>The classes use <code>scx</code>, Unicode&#39;s Script_Extensions property, rather than plain Script. The long vowel
+mark <code>ー</code> is shared by Hiragana and Katakana, so its plain Script is &quot;Common&quot;, and a button showing
+<code>コピー</code> (&quot;copy&quot;) would end in a character the rule ignores. With Script_Extensions, it counts.</p>
+<p>The tests list what passes and what fails, in all three languages:</p>
+<table>
+<thead>
+<tr>
+<th>Visible</th>
+<th>Name</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>記録</code></td>
+<td><code>記録を追加</code></td>
+<td>passes</td>
+</tr>
+<tr>
+<td><code>コピー</code></td>
+<td><code>コピー3件</code></td>
+<td>passes</td>
+</tr>
+<tr>
+<td><code>保存</code></td>
+<td><code>保存草稿</code></td>
+<td>passes</td>
+</tr>
+<tr>
+<td><code>添加</code></td>
+<td><code>添加记录</code></td>
+<td>passes</td>
+</tr>
+<tr>
+<td><code>저장</code></td>
+<td><code>저장하기</code></td>
+<td>passes</td>
+</tr>
+<tr>
+<td><code>기록</code></td>
+<td><code>기록을 추가</code></td>
+<td>passes</td>
+</tr>
+<tr>
+<td><code>記録</code></td>
+<td><code>追加記録</code></td>
+<td>fails: the visible word comes last</td>
+</tr>
+<tr>
+<td><code>保存</code></td>
+<td><code>草稿保存</code></td>
+<td>fails: the visible word comes last</td>
+</tr>
+<tr>
+<td><code>저장</code></td>
+<td><code>임시 저장</code></td>
+<td>fails: the visible word comes second</td>
+</tr>
+<tr>
+<td><code>Save</code></td>
+<td><code>Saved items</code></td>
+<td>fails, as before</td>
+</tr>
+</tbody></table>
+<p>The old workaround, <code>記録 を追加</code>, still passes, so syncing the new check broke nothing. Ticktape&#39;s
+commit <code>78fc123</code> then synced it and put the label back to <code>記録を追加</code>.</p>
+<p>None of my apps ship in Chinese. The Chinese rows are only test cases: the rule gives the expected answer
+for those strings, but no Chinese screen has been through it.</p>
+<h2>What a speaker says</h2>
+<p>For the Japanese button, the person sees <code>+ 記録</code>. They don&#39;t say the plus sign. They say the word,
+記録, inside whatever command form Voice Control uses in Japanese. Japanese puts the verb last, so the
+command is shaped like &quot;記録をタップ&quot; rather than &quot;Tap 記録&quot;. That is the same particle を again, joined
+to the same word, this time in speech.</p>
+<p>In Korean the person sees <code>+ 기록</code> and says 기록. The name is <code>기록 추가</code>, which passed even under the old
+rule because of the space.</p>
+<h2>What the rule gets wrong</h2>
+<p>The rule has no dictionary. It knows where scripts change, not where words end. So it lets through
+names whose first word only begins with the visible text. A button showing <code>저장</code> and named
+<code>저장소 열기</code> (&quot;open storage&quot;) passes, although 저장소 is a different word from 저장. The package README
+says so and asks you to check those by reading.</p>
+<p>The second limit is a choice about mixed scripts. <code>QR</code> shown on a button named <code>QR코드 인쇄</code> (&quot;print the
+QR code&quot;) passes, because Korean, and Japanese in <code>QRコードを読む</code>, join words straight onto Latin
+abbreviations, and a speaker says &quot;QR&quot; as a word of its own. But that is only true because Hangul is on
+the other side of the join. <code>Wi</code> shown on a button named <code>WiFi 설정</code> still fails, because the next
+letter is Latin. <code>10</code> shown on <code>100개</code> still fails, because the next character is a digit. I think the
+line is in the right place, but it&#39;s a judgment, and the tests pin it rather than prove it.</p>
+<p>The check is also stricter than WCAG in one direction. 2.5.3 asks only that the name contain the visible
+text. <code>임시 저장</code> (&quot;save temporarily&quot;) shown as <code>저장</code> meets that, and the check still reports it, because
+it follows the recommendation to put the visible text first.</p>
+<h2>What still needs a phone</h2>
+<p>Everything above is about names in the accessibility tree, not how Voice Control hears them. I haven&#39;t
+yet tried any of this on a real phone with Voice Control in Japanese or Korean. The questions I want
+answered:</p>
+<ul>
+<li>What does the Japanese command actually sound like, and does saying 記録 in it activate a button
+named <code>記録を追加</code>, with no space after the word?</li>
+<li>Does saying 저장 activate a button named <code>저장하기</code>?</li>
+<li>Does Voice Control match a name in two scripts, like <code>QR코드 인쇄</code>, when someone says only &quot;QR&quot;?</li>
+<li>How does it hear a bare number joined to a counter, like <code>3개 선택</code>?</li>
+<li>Does Android Voice Access behave the same way?</li>
+</ul>
+<p>If the phone disagrees with the rule, the rule changes. Until then, the check tells me the names have the
+shape WCAG asks for. It doesn&#39;t tell me the commands work.</p>
+<h2>A short checklist</h2>
+<ul>
+<li>If your check splits on spaces, try it on a Japanese, Chinese and Korean label before trusting it.</li>
+<li>Don&#39;t change the copy to please a test. Change the test.</li>
+<li>Use Script_Extensions, not Script, when you match by script, so shared marks like <code>ー</code> count.</li>
+<li>Write down what the rule can&#39;t know, such as where a Korean word ends.</li>
+<li>Then say the commands to a phone in each language.</li>
+</ul>
+
+    </article>
+  </main>
+
+  <footer class="foot">
+    <p class="foot-mail"><a href="mailto:cchang0705@gmail.com">cchang0705@gmail.com</a></p>
+    <ul class="foot-links">
+      <li><a href="https://github.com/chang-won-choi">GitHub</a></li>
+      <li><a href="https://www.linkedin.com/in/changwon-choi">LinkedIn</a></li>
+    </ul>
+    <p class="foot-small">This page has no trackers and loads nothing from other servers.</p>
+  </footer>
+</body>
+</html>

@@ -1,7 +1,7 @@
 ---
 title: "Label in name when words have no spaces"
 date: 2026-12-08
-draft: true
+draft: false
 tags: [react-native, accessibility, testing, i18n]
 summary: "A check that the accessible name starts with the visible text has to know where a word ends. In Japanese, Chinese and Korean, a space doesn't tell you."
 ---

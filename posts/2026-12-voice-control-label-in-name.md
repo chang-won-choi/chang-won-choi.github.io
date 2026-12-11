@@ -1,7 +1,7 @@
 ---
 title: "Voice Control: the accessible name has to start with what you see"
 date: 2026-12-08
-draft: true
+draft: false
 tags: [react-native, expo, accessibility, testing]
 summary: "Voice Control users tap a button by saying what they see. When the accessible name says something else, the command fails. How I fixed it in three languages."
 ---

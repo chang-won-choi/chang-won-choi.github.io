@@ -13,7 +13,9 @@ framework and no script on post pages.
 | `2026-12-sharing-code-without-a-registry.md` | four apps share code by vendored copies with a drift check |
 | `2026-12-receipt-to-video.md` | Ticktape's printing animation as an MP4 on iOS and Android without FFmpeg |
 | `2026-12-screen-readers-on-native.md` | name, role and state for every button in the React Native app |
-| `2026-12-label-in-name-without-spaces.md` | draft: the label-in-name check in Japanese, Chinese and Korean, where a space doesn't end a word |
+| `2026-12-voice-control-label-in-name.md` | Voice Control: the accessible name has to start with the visible label, in three languages |
+| `2026-12-label-in-name-without-spaces.md` | the label-in-name check in Japanese, Chinese and Korean, where a space doesn't end a word |
+| `2026-12-audit-scrolls-back.md` | an XCUITest accessibility audit moved the scroll position, so auditing after each swipe never reached the bottom |
 
 ## Adding a post
 
