@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The accessibility audit that scrolled the screen back · Chang Won Choi</title>
+  <meta name="description" content="Auditing after every swipe never reached the bottom of a screen at the largest text size. The audit itself was moving the scroll position.">
+  <meta name="theme-color" content="#24304d">
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="The accessibility audit that scrolled the screen back">
+  <meta property="og:description" content="Auditing after every swipe never reached the bottom of a screen at the largest text size. The audit itself was moving the scroll position.">
+  <meta property="og:url" content="https://chang-won-choi.github.io/writing/audit-scrolls-back/">
+  <meta property="og:image" content="https://chang-won-choi.github.io/assets/og.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="../../styles.css">
+</head>
+<body class="post-page">
+  <a class="skip" href="#post">Skip to the post</a>
+
+  <header class="bar post-bar">
+    <a class="home-link" href="../../">Chang Won Choi</a>
+  </header>
+
+  <main id="post">
+    <article class="post">
+      <header class="post-head">
+        <p class="post-date"><time datetime="2026-12-10">10 December 2026</time></p>
+        <h1>The accessibility audit that scrolled the screen back</h1>
+      </header>
+<p>Since Xcode 15, a UI test can call <code>performAccessibilityAudit()</code> and fail when the screen has clipped text, low contrast, a tap target that&#39;s too small, or an element without a usable description. I run it on every screen of a small SwiftUI app, at the default text size and at the largest accessibility size (AX5), in English and Korean.</p>
+<p>At AX5 one screen gets tall. The controls at the bottom are a few screens down. So the test scrolls: audit, swipe up, audit again, until the last button is on screen. That way every row gets audited while it&#39;s actually in view, not as a sliver at the edge.</p>
+<p>The test failed. The button never became hittable.</p>
+<h2>More swipes didn&#39;t help</h2>
+<p>My first guess was that the screen was simply longer than I thought. The loop allowed eight swipes, so I made it twenty. Same failure, same message, and the run took longer.</p>
+<p>The test recording told a different story. I didn&#39;t have ffmpeg on that machine, so I wrote a few lines of Swift with <code>AVAssetImageGenerator</code> to pull frames out of the <code>.xcresult</code> video and looked at them in order. Each swipe moved the content up. Then, while the audit ran, it was back near the top. The next swipe started from there.</p>
+<p>So the loop wasn&#39;t slow. It was running in place: swipe down the page, audit, end up near the top again, swipe, audit, back again. Twenty swipes reach no further than eight.</p>
+<p>I didn&#39;t find this behaviour in Apple&#39;s documentation, so take it as what I observed, not as a rule. My guess is that the audit brings elements into view to inspect them, and the scroll view keeps wherever that leaves it. Either way, a test can&#39;t assume the scroll position survives an audit.</p>
+<h2>Scroll first, audit there</h2>
+<p>The fix is to stop auditing on the way down:</p>
+<pre><code class="language-swift">try audit(app)                       // the top, as it first appears
+let onScreen = { target.exists &amp;&amp; !isMostlyOffScreen(target, in: app) }
+var swipes = 0
+while !onScreen() &amp;&amp; swipes &lt; maxSwipes {
+    app.swipeUp()
+    swipes += 1
+}
+XCTAssertTrue(onScreen(), &quot;target did not come into view within \(maxSwipes) swipes&quot;)
+try audit(app)                       // the bottom, with the target in view
+</code></pre>
+<p>Two audits: one at the top and one where the test was going. Nothing in between can move the screen while the loop is counting.</p>
+<p>The loop&#39;s exit condition also changed. It used to wait for <code>isHittable</code>. Under a navigation bar, an element can report hittable while most of it is hidden, and an audit of that position judges a sliver. <code>isMostlyOffScreen</code> compares the element&#39;s frame with the window minus the bar and calls it off screen when less than half of it shows. The same helper already tells the audit to skip findings on elements that are mostly out of view, so the stop condition and the audit agree on what &quot;in view&quot; means.</p>
+<h2>What this gives up</h2>
+<p>Rows the loop scrolls past aren&#39;t audited at AX5 any more. If one of them matters, it should be the target of its own test, not something checked on the way to another one. That&#39;s a trade I&#39;m happy with: a test that audits the middle of the screen but never reaches the bottom checks less than one that audits two places it actually got to.</p>
+<h2>If you write audits like this</h2>
+<ul>
+<li>Don&#39;t put an audit inside a scrolling loop. Scroll to where you want to look, then audit.</li>
+<li>When a scrolling test &quot;needs more swipes&quot;, look at the recording before raising the limit.</li>
+<li>Decide what &quot;in view&quot; means once, and use it both to stop scrolling and to filter findings.</li>
+<li>Run the audit at the largest accessibility text size. That&#39;s where screens get long enough for this to show up.</li>
+</ul>
+
+    </article>
+  </main>
+
+  <footer class="foot">
+    <p class="foot-mail"><a href="mailto:cchang0705@gmail.com">cchang0705@gmail.com</a></p>
+    <ul class="foot-links">
+      <li><a href="https://github.com/chang-won-choi">GitHub</a></li>
+      <li><a href="https://www.linkedin.com/in/changwon-choi">LinkedIn</a></li>
+    </ul>
+    <p class="foot-small">This page has no trackers and loads nothing from other servers.</p>
+  </footer>
+</body>
+</html>

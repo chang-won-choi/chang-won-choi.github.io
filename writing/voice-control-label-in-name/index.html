@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Voice Control: the accessible name has to start with what you see · Chang Won Choi</title>
+  <meta name="description" content="Voice Control users tap a button by saying what they see. When the accessible name says something else, the command fails. How I fixed it in three languages.">
+  <meta name="theme-color" content="#24304d">
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Voice Control: the accessible name has to start with what you see">
+  <meta property="og:description" content="Voice Control users tap a button by saying what they see. When the accessible name says something else, the command fails. How I fixed it in three languages.">
+  <meta property="og:url" content="https://chang-won-choi.github.io/writing/voice-control-label-in-name/">
+  <meta property="og:image" content="https://chang-won-choi.github.io/assets/og.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="../../styles.css">
+</head>
+<body class="post-page">
+  <a class="skip" href="#post">Skip to the post</a>
+
+  <header class="bar post-bar">
+    <a class="home-link" href="../../">Chang Won Choi</a>
+  </header>
+
+  <main id="post">
+    <article class="post">
+      <header class="post-head">
+        <p class="post-date"><time datetime="2026-12-08">8 December 2026</time></p>
+        <h1>Voice Control: the accessible name has to start with what you see</h1>
+      </header>
+<p>An earlier post gave every button in my React Native timer a name, a role and a state, so a screen
+reader could read it. This time I looked at the same buttons from another side. Not someone listening to
+the screen, but someone talking to it.</p>
+<p>Voice Control on iOS and Voice Access on Android let you use a phone without touching it. You look at
+the screen and say &quot;Tap Log&quot;. The system finds the control called &quot;Log&quot; and taps it. The name it looks
+for is the accessible name. In React Native that is the <code>accessibilityLabel</code>, or the visible text when
+there is no label.</p>
+<p>That works until the two disagree. A screen reader user may never see the visible text, so a label
+written for them can say anything that helps. A Voice Control user sees the screen and says what is on
+it. If the label says something else, nothing happens.</p>
+<h2>The rule</h2>
+<p>WCAG has a success criterion for exactly this: 2.5.3 Label in Name, Level A. When a control has a
+visible text label, its accessible name must contain that text. The W3C&#39;s explanation of the criterion
+goes one step further. It recommends putting the visible text at the start of the name.</p>
+<p>In practice that gives three rules:</p>
+<ul>
+<li>The accessible name starts with the visible words.</li>
+<li>Extra context goes after them, or in a hint.</li>
+<li>A button that shows only a symbol or an icon keeps a spoken name. There is no word on screen to match.</li>
+</ul>
+<h2>What I found</h2>
+<p>Ticktape, my focus timer, runs in English, Korean and Japanese. I went through every <code>Pressable</code> and
+touchable and wrote down each one whose visible text differed from its label. Three had a real mismatch.</p>
+<p><strong>The quick duration chips.</strong> The manual log screen has six chips for common lengths. They showed
+<code>15m</code>, <code>30m</code>, <code>45m</code>, <code>1h</code>, <code>1.5h</code> and <code>2h</code>. Their labels were &quot;15 MIN&quot; up to &quot;120 MIN&quot;. Someone who says
+&quot;Tap 2h&quot; is saying exactly what they see, and there is no control by that name. The chips were also the
+same in every language, so Korean and Japanese users saw an English abbreviation.</p>
+<p><strong>The log button.</strong> The home screen header has a small button that reads <code>+ Log</code>. Its label was the log
+screen&#39;s title, &quot;Log time&quot;. In English that works, because the name starts with &quot;Log&quot;. In Korean the
+button shows <code>+ 기록</code> and the label was <code>직접 기록</code>, so the visible word came second. In Japanese the
+button shows <code>+ 記録</code> and the label was <code>手入力</code>, which doesn&#39;t contain it at all.</p>
+<p><strong>The per-day Z button.</strong> The receipt list has a small <code>Z</code> beside each day, which opens that day&#39;s
+report. Its label was the report name plus the day: &quot;Z-REPORT, Yesterday&quot;. Again, English starts with
+Z. The Korean name (<code>오늘 정산</code>) and the Japanese one (<code>本日の精算</code>) don&#39;t.</p>
+<p>Two of the three bugs only existed outside English. If I had checked only the English build, I would
+have called the app done.</p>
+<h2>The fixes</h2>
+<p>The chips were the simplest case, because the visible text and the name can be the same string. Before,
+each chip had a label and a separate display string:</p>
+<pre><code class="language-tsx">accessibilityLabel={`${q} ${t(&#39;min&#39;)}`}
+// ...
+&lt;Text style={[styles.chipText, minutes === q &amp;&amp; { color: colors.white }]}&gt;{q &gt;= 60 ? `${q / 60}h` : `${q}m`}&lt;/Text&gt;
+</code></pre>
+<p>After, there is one localized message, <code>quickMin</code>, and no <code>accessibilityLabel</code> at all:</p>
+<pre><code class="language-tsx">&lt;Text style={[styles.chipText, minutes === q &amp;&amp; { color: colors.white }]}&gt;{t(&#39;quickMin&#39;, { n: q })}&lt;/Text&gt;
+</code></pre>
+<p><code>quickMin</code> is <code>{n} min</code> in English, <code>{n}분</code> in Korean and <code>{n}分</code> in Japanese. With no label set, the
+visible text is the name. The two can&#39;t drift apart, because there is only one string. The cost is
+width: <code>2h</code> became <code>120 min</code>. That seems a fair trade for a chip you can say out loud.</p>
+<p>For the log button, the <code>+</code> is decoration and isn&#39;t worth saying. A new key, <code>logShortLabel</code>, is
+&quot;Log time&quot;, &quot;기록 추가&quot; and &quot;記録を追加&quot;. Each starts with the visible word, and the rest (&quot;time&quot;, or
+&quot;add&quot;) gives a little meaning after it.</p>
+<p>The Z button keeps its context, because the list has one Z per day. Several buttons called just &quot;Z&quot;
+would be impossible to tell apart. A new key, <code>zDayLabel</code>, puts the visible letter first and the day
+after: <code>Z-REPORT, {day}</code>, <code>Z 정산, {day}</code> and <code>Z 精算, {day}</code>.</p>
+<p>Some controls stayed as they were:</p>
+<ul>
+<li>The <code>−</code> and <code>+</code> steppers beside the minutes read-out keep their labels, &quot;-5 MIN&quot; and &quot;+5 MIN&quot;. There
+is no word on them to match.</li>
+<li>The proof shot button shows <code>Proof shot +</code> before a photo and <code>Proof shot ✓</code> after. Its name is
+&quot;Proof shot&quot;, the visible words without the symbol, and the check mark is reported as a selected
+state.</li>
+<li>Icon-only buttons, like settings and back, keep their spoken names.</li>
+</ul>
+<h2>Testing it</h2>
+<p>The tests render each screen in each language and find the button by role and name, the way assistive
+tech sees it. For the chips, the test also checks that the same text is on screen:</p>
+<pre><code class="language-tsx">it.each(QUICK_CHIP_CASES)(&#39;voice control (%s): log quick chips show and speak the exact same label&#39;, async (locale, labels) =&gt; {
+  // Arrange / Act
+  await renderScreen(&lt;Log /&gt;, locale);
+
+  // Assert
+  for (const label of labels) {
+    expect(screen.getByText(label)).toBeOnTheScreen();
+    expect(button(label, { selected: label === labels[3] })).toBeOnTheScreen();
+  }
+});
+</code></pre>
+<p>For the log button, the test finds the visible <code>+ 기록</code> text and a button named <code>기록 추가</code>, on both
+screens where it appears. For the Z button, it matches the name against <code>/^Z 정산, /</code>, so the letter has
+to come first.</p>
+<p>These tests pin the pairs I fixed. They don&#39;t check the rule in general. A new button with a label that
+starts with a different word would pass, unless I write a test for it too.</p>
+<h2>A related check</h2>
+<p>I also keep a small ESLint 9 rule, <code>eslint-plugin-pressable-a11y</code>, open source on my
+<a href="https://github.com/chang-won-choi">GitHub</a>. It checks one thing: every <code>Pressable</code> or <code>Touchable</code> sets
+<code>accessibilityRole</code> or <code>role</code>, or opts out with <code>accessible={false}</code>. It doesn&#39;t look at labels or
+visible text. It would not have caught any of the bugs in this post, because every one of these buttons
+already had a role.</p>
+<p>Could a lint rule check label in name? Not well, in this app. Most labels are <code>t(&#39;someKey&#39;)</code>, and the
+text behind the key depends on the language. A rule would have to read the message files and compare
+three languages. For now, a written list of every mismatch and the screen tests are the check.</p>
+<h2>What I haven&#39;t checked</h2>
+<p>The tests read the accessibility tree. They don&#39;t prove that Voice Control hears &quot;Tap 120 min&quot; or
+&quot;Tap Z&quot; the way I expect, in each language. That needs a phone with Voice Control on and a person saying
+the commands. Until then, I know the names are right. I don&#39;t yet know that every command works.</p>
+<h2>A short checklist</h2>
+<ul>
+<li>For each control with visible text, read the text out loud. Is it the start of the accessible name?</li>
+<li>If you don&#39;t need a separate label, don&#39;t set one. Let the visible text be the name.</li>
+<li>When the name must say more, put the visible words first and the extra context after.</li>
+<li>Build the visible text and the name from the same message, with a placeholder for numbers.</li>
+<li>Check every language, not only the one you write in.</li>
+<li>Keep spoken names on symbol-only and icon-only buttons.</li>
+<li>Report selected or busy as state, not as a symbol in the name.</li>
+<li>Then say the commands to a real phone.</li>
+</ul>
+
+    </article>
+  </main>
+
+  <footer class="foot">
+    <p class="foot-mail"><a href="mailto:cchang0705@gmail.com">cchang0705@gmail.com</a></p>
+    <ul class="foot-links">
+      <li><a href="https://github.com/chang-won-choi">GitHub</a></li>
+      <li><a href="https://www.linkedin.com/in/changwon-choi">LinkedIn</a></li>
+    </ul>
+    <p class="foot-small">This page has no trackers and loads nothing from other servers.</p>
+  </footer>
+</body>
+</html>
