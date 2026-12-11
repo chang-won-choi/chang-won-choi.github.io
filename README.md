@@ -17,4 +17,4 @@ npm run preview     # http://127.0.0.1:4173/
 npm run deploy      # publishes site/ to the gh-pages branch (ask the owner first)
 ```
 
-The design follows the Slip & Proof brand in [docs/BRAND.md](docs/BRAND.md): cool paper, graphite ink, one stamp-blue accent, IBM Plex Sans KR and IBM Plex Mono. The fonts are subset to the page's characters by `scripts/subset-fonts.py`; rerun it whenever Korean text changes.
+The design follows the Slip & Proof brand in [docs/BRAND.md](docs/BRAND.md): cool paper, graphite ink, one stamp-blue accent, type from IBM Plex Sans KR and IBM Plex Mono. The fonts are subset to the page's characters and renamed Slip Sans KR / Slip Mono (OFL Reserved Font Name) by `scripts/subset-fonts.py`; rerun it whenever Korean text changes. `tests/fonts.test.mjs` fails if a page uses a character the subset lacks.

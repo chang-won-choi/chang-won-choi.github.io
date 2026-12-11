@@ -12,6 +12,7 @@ await page.addStyleTag({
   .slip h1{font-size:2.75rem}.role{font-size:1.375rem}.positioning{font-size:2rem;max-width:none;margin-top:2.25rem}
   .slip-body{padding:3rem 3.5rem 2.5rem}.slip-stub{justify-content:flex-end;padding:1.25rem 3.5rem}.seal{width:9rem}`,
 });
+await page.evaluate(() => document.fonts.ready); // Shoot in the site's own type, not a fallback.
 await page.screenshot({ path: new URL('../site/assets/og.png', import.meta.url).pathname });
 await browser.close();
 server.close();

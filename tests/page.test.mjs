@@ -38,6 +38,14 @@ test('loads with no outside requests and no errors', async () => {
   await context.close();
 });
 
+test('the name, positioning and about text sit in the main landmark', async () => {
+  const { context, page } = await open();
+  for (const sel of ['h1', '.positioning', '.intro']) {
+    assert.equal(await page.locator(`main ${sel}`).count(), 1, `${sel} is outside <main>`);
+  }
+  await context.close();
+});
+
 test('English by default, one h1, every image has a name', async () => {
   const { context, page } = await open();
   assert.equal(await page.getAttribute('html', 'lang'), 'en');
@@ -84,8 +92,22 @@ test('the language switch says which language is on', async () => {
 
 test('the seal lands again on a language change, and stays still with reduced motion', async () => {
   const moving = await open();
+  const seal = moving.page.locator('.seal');
+  const stamps = () => moving.page.evaluate(() => window.__stamps);
+  await moving.page.evaluate(() => {
+    window.__stamps = 0;
+    document.querySelector('.seal').addEventListener('animationstart', () => { window.__stamps += 1; });
+  });
+  assert.equal(await seal.evaluate((e) => getComputedStyle(e).animationName), 'none', 'still on load');
+  await moving.page.getByRole('button', { name: 'English' }).click();
+  await moving.page.waitForTimeout(100);
+  assert.equal(await stamps(), 0, 'pressing the language already on does not restamp');
   await moving.page.getByRole('button', { name: '한국어' }).click();
-  assert.notEqual(await moving.page.locator('.seal').evaluate((e) => getComputedStyle(e).animationName), 'none');
+  assert.notEqual(await seal.evaluate((e) => getComputedStyle(e).animationName), 'none');
+  await moving.page.waitForTimeout(400);
+  await moving.page.getByRole('button', { name: 'English' }).click();
+  await moving.page.waitForTimeout(100);
+  assert.equal(await stamps(), 2, 'switching back lands the seal again');
   await moving.context.close();
   const still = await open({ reducedMotion: 'reduce' });
   await still.page.getByRole('button', { name: '한국어' }).click();
@@ -93,12 +115,13 @@ test('the seal lands again on a language change, and stays still with reduced mo
   await still.context.close();
 });
 
-test('the type is IBM Plex, served from this site', async () => {
-  const { context, page } = await open();
+test('the type is the site\'s own Plex subsets, in both weights, served from this site', async () => {
+  const { context, page } = await open({ locale: 'ko-KR' });
   await page.evaluate(() => document.fonts.ready);
-  const loaded = await page.evaluate(() => [...document.fonts].filter((f) => f.status === 'loaded').map((f) => f.family.replace(/"/g, '')));
-  assert.ok(loaded.includes('IBM Plex Sans KR'), `loaded: ${loaded.join(', ')}`);
-  assert.ok(loaded.includes('IBM Plex Mono'), `loaded: ${loaded.join(', ')}`);
+  const loaded = await page.evaluate(() => [...document.fonts].filter((f) => f.status === 'loaded').map((f) => `${f.family.replace(/"/g, '')} ${f.weight}`));
+  for (const face of ['Slip Sans KR 400', 'Slip Sans KR 600', 'Slip Mono 400']) {
+    assert.ok(loaded.includes(face), `${face} not loaded: ${loaded.join(', ')}`);
+  }
   await context.close();
 });
 
@@ -114,6 +137,20 @@ test('a Korean browser starts in Korean', async () => {
   const { context, page } = await open({ locale: 'ko-KR' });
   assert.equal(await page.getAttribute('html', 'lang'), 'ko');
   await context.close();
+});
+
+test('no sideways scrolling at 320px with text enlarged to 200%', async () => {
+  for (const lang of ['en-US', 'ko-KR']) {
+    const { context, page } = await open({ viewport: { width: 320, height: 640 }, locale: lang });
+    await page.addStyleTag({ content: 'html { font-size: 200%; }' });
+    await page.evaluate(() => document.querySelectorAll('details').forEach((d) => { d.open = true; }));
+    const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+    assert.ok(overflow <= 0, `${lang} overflows by ${overflow}px`);
+    const toggle = await page.locator('.lang-toggle').boundingBox();
+    const slip = await page.locator('.slip').boundingBox();
+    assert.ok(toggle.x + toggle.width <= slip.x + slip.width + 0.5, `${lang} language switch sticks out of the slip`);
+    await context.close();
+  }
 });
 
 test('no sideways scrolling on a small phone', async () => {

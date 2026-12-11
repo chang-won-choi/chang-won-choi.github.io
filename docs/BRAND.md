@@ -35,7 +35,9 @@ console" (honest but drifts back to empty).
 | The one accent | Stamp blue | `#2B4C7E` (links, focus, active toggle, the stamp) |
 
 Type: IBM Plex Sans KR (400, 600) for everything, IBM Plex Mono (400) for dates, the toggle and the colophon.
-Self-hosted and subset (no outside requests). Sentence case only. Korean body uses `word-break: keep-all`.
+Self-hosted and subset to the page's characters (no outside requests). "Plex" is a Reserved Font Name and a subset
+is a Modified Version under the OFL, so the served files are named **Slip Sans KR** and **Slip Mono**; the colophon
+credits IBM Plex. Sentence case only. Korean body uses `word-break: keep-all`.
 
 ## Signature
 
