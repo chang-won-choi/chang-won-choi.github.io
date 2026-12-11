@@ -29,18 +29,18 @@
         <p class="post-date"><time datetime="2026-12-05">5 December 2026</time></p>
         <h1>Data that can't be lost: localStorage apps that move bad data aside instead of deleting it</h1>
       </header>
-<p>I&#39;ve been building three small web apps that keep something personal:</p>
+<p>I have been building three small web apps that store personal records:</p>
 <ul>
 <li><strong>Stampslip</strong> is a library checkout card for every book you read.</li>
 <li><strong>Torn Half</strong> is a stub book for the shows you go to.</li>
-<li><strong>Matchtin</strong> is a box of matchbooks for the cafés and restaurants you go back to.</li>
+<li><strong>Matchtin</strong> is a box of matchbooks for the cafes and restaurants you go back to.</li>
 </ul>
-<p>None of them has an account or a server. Everything lives in the browser&#39;s <code>localStorage</code>.</p>
-<p>That choice keeps them private and simple. It also means the browser is the only copy. If my code mangles that data, there&#39;s no database to restore from and no support ticket to file. The person just opens the app one morning and their year of reading is gone.</p>
-<p>So I wrote all three around one rule: <strong>the app is allowed to fail, but it is never allowed to delete.</strong> These are the four pieces that rule turned into.</p>
-<h2>1. Unreadable data gets moved aside, never overwritten</h2>
-<p>The dangerous moment is load. Say a save was interrupted, a browser extension wrote something odd, or an older version of the app left data in a shape the new version rejects. The obvious code reads the key, fails to parse it, starts an empty library, and saves the empty library over the broken one at the first tap. That last step is where the data actually dies.</p>
-<p>Here&#39;s what Stampslip does instead:</p>
+<p>None of these apps use accounts or a backend server. All data stays in the browser&#39;s <code>localStorage</code>.</p>
+<p>That keeps the apps simple and keeps user data on the device, but it also means the browser holds the only copy. If a bug corrupts that data, there is no server database to restore from, and the user loses their records.</p>
+<p>Because of that, I built all three apps around one rule: if reading or saving fails, the app must never overwrite or delete existing data. Here are the four parts of that design.</p>
+<h2>1. Copy unreadable data to a separate key</h2>
+<p>Data loss usually happens on load. A save might be interrupted, a browser extension might modify storage, or an older app version might leave data in a format the current version rejects. If the load function fails to parse the stored value and falls back to an empty library, the next save overwrites the original key and deletes the old data.</p>
+<p>In Stampslip, <code>loadLibrary</code> copies the broken value before returning an empty library:</p>
 <pre><code class="language-ts">export function loadLibrary(
   storage: KeyValueStore,
   now: () =&gt; Date = () =&gt; new Date(),
@@ -55,19 +55,19 @@
   }
 }
 </code></pre>
-<p>If the saved data can&#39;t be read, the raw string is copied to a dated key like <code>stampslip.library.unreadable.2026-03-01T00:00:00.000Z</code> before anything else happens. The app then starts fresh and reports <code>recovered: true</code>, and the UI turns that into a plain sentence:</p>
+<p>When parsing fails, the function copies the raw string to a timestamped key such as <code>stampslip.library.unreadable.2026-03-01T00:00:00.000Z</code>. It then returns an empty library with <code>recovered: true</code>, and the UI shows this message:</p>
 <blockquote>
 <p>Your saved cards couldn&#39;t be read, so they were set aside and a fresh library started. Load a backup to bring them back.</p>
 </blockquote>
-<p>Two details matter here. The function takes a <code>KeyValueStore</code> interface rather than touching <code>window.localStorage</code>, so the test can hand it a plain in-memory object. And <code>now</code> is injected, so the dated key is predictable in a test.</p>
+<p>I pass a <code>KeyValueStore</code> interface instead of reading <code>window.localStorage</code> directly, so unit tests can use a plain in-memory store. I also inject <code>now</code> so tests get a predictable timestamp in the key name.</p>
 <h2>2. One format for storage and backups</h2>
-<p>Every app has a &quot;Save a backup file&quot; button that downloads plain JSON. I decided early that the copy in <code>localStorage</code> is saved in exactly the same format as that file:</p>
+<p>Each app has a &quot;Save a backup file&quot; button that downloads a JSON file. I save the data in <code>localStorage</code> using that same JSON format:</p>
 <pre><code class="language-ts">/** Saved in the same format as a backup file, so one reader handles both. */
 export function saveLibrary(storage: KeyValueStore, library: Library, now: Date = new Date()): void {
   storage.setItem(LIBRARY_KEY, exportLibrary(library, now))
 }
 </code></pre>
-<p>That means there&#39;s one parser, <code>parseBackup</code>, and it&#39;s strict. It checks the envelope with Zod: the right app name, and a version number it understands. Then it checks every card. It never returns half a library. A bad card fails the whole file, with a sentence that says where:</p>
+<p>Because both use one format, a single strict parser (<code>parseBackup</code>) handles loading and importing. It validates the wrapper with Zod to check the app name and version number, then validates every card. If any card is invalid, the parser rejects the whole file and reports which card failed:</p>
 <pre><code class="language-ts">const cards = envelope.data.cards.map((value, index) =&gt; {
   const parsed = cardSchema.safeParse(value)
   if (!parsed.success) {
@@ -77,14 +77,14 @@ export function saveLibrary(storage: KeyValueStore, library: Library, now: Date 
   return normalize(parsed.data)
 })
 </code></pre>
-<p>A backup from a newer version gets its own message (&quot;Update the app first&quot;) instead of being misread. Because the same strict reader guards both doors, a bug can&#39;t sneak half-valid data into storage through the import path and then trip the load path.</p>
+<p>A backup from a newer version shows a specific message (&quot;Update the app first&quot;) instead of being misread. Using the same parser for both paths prevents invalid data from entering storage through an import and breaking the next load.</p>
 <h2>3. Restoring a backup merges instead of replacing</h2>
-<p>The naive import replaces whatever is in the browser with the file. But people restore old backups onto devices that have newer data, so &quot;replace&quot; silently throws away everything since the backup was made.</p>
-<p>So loading a backup <em>joins</em> it with what&#39;s already there. The interesting part is that &quot;join&quot; means something different for each object:</p>
+<p>A simple import replaces everything in the browser with the backup file. If a user restores an older backup onto a device with newer entries, replacing deletes everything added after that backup was created.</p>
+<p>Instead, importing a backup merges it with the data already in storage. Each app merges its records differently:</p>
 <ul>
-<li><p><strong>Library cards</strong> join their reading stamps. The same card on both sides keeps every day from either copy, and the newest return date wins.</p>
+<li><p><strong>Library cards</strong> merge their reading stamps. When the same card exists in both copies, the result keeps every stamped day from both and takes the newest return date.</p>
 </li>
-<li><p><strong>Show stubs</strong> carry a printed serial number (&quot;No. 0007&quot;) that&#39;s never reused. A stub from the backup whose number is already taken gets the next free one instead of a duplicate:</p>
+<li><p><strong>Show stubs</strong> each have a printed serial number (&quot;No. 0007&quot;) that is never reused. If an imported stub has a number that is already taken, the merge assigns it the next available serial number:</p>
 <pre><code class="language-ts">const added = incoming.stubs
   .filter((s) =&gt; !known.has(s.id))
   .map((s) =&gt; {
@@ -102,10 +102,10 @@ export function saveLibrary(storage: KeyValueStore, library: Library, now: Date 
 <li><p><strong>Matchbooks</strong> keep every visit from both copies, newest first.</p>
 </li>
 </ul>
-<p>All of these are pure functions that return a new value. That made them easy to test exhaustively.</p>
-<h2>4. A full disk is an error message, not a lost change</h2>
-<p><code>localStorage</code> has a quota, and <code>setItem</code> throws <code>QuotaExceededError</code> when you go over it. The tempting order is to update the UI state and then save. When the save fails, the screen shows a change that exists nowhere, and it vanishes on the next reload.</p>
-<p>Now each change is computed, saved, and only then shown:</p>
+<p>Each merge function is pure and returns a new object, which makes it straightforward to unit test.</p>
+<h2>4. Show an error when storage is full</h2>
+<p><code>localStorage</code> has a size limit, and <code>setItem</code> throws <code>QuotaExceededError</code> when storage is full. If the app updates UI state before saving and the save fails, the screen shows a change that was never stored and disappears on reload.</p>
+<p>In these apps, I compute the next state, save it to storage, and update the UI only if the save succeeds:</p>
 <pre><code class="language-ts">const update = useCallback((change: (library: Library) =&gt; Library) =&gt; {
   try {
     const next = change(latest.current)
@@ -121,10 +121,10 @@ export function saveLibrary(storage: KeyValueStore, library: Library, now: Date 
   }
 }, [])
 </code></pre>
-<p>If the save throws, the state never changes and the error is shown in a <code>role=&quot;alert&quot;</code> region. What you see is always what&#39;s saved.</p>
-<h2>Tests that prove it</h2>
-<p>I don&#39;t trust storage code I haven&#39;t watched fail, so each of these has a test.</p>
-<p>The move-aside is a unit test with an in-memory store:</p>
+<p>If <code>saveLibrary</code> throws, the state stays unchanged and the UI displays the error in a <code>role=&quot;alert&quot;</code> region, so the screen always matches what is saved.</p>
+<h2>How I test it</h2>
+<p>I wrote tests for each failure case so I know the recovery code actually runs.</p>
+<p>A unit test covers unreadable data using an in-memory store:</p>
 <pre><code class="language-ts">it(&#39;keeps unreadable data aside instead of overwriting it, and starts fresh&#39;, () =&gt; {
   const storage = new MemoryStorage()
   storage.setItem(BOX_KEY, &#39;{broken&#39;)
@@ -135,7 +135,7 @@ export function saveLibrary(storage: KeyValueStore, library: Library, now: Date 
   expect(storage.keys()).toContain(`${BOX_KEY}.unreadable.2026-03-01T00:00:00.000Z`)
 })
 </code></pre>
-<p>The full-storage case needs a real browser. The Playwright test patches <code>Storage.prototype.setItem</code> to throw for the app&#39;s key, tries to add something, and checks that the old data is still there:</p>
+<p>To test full storage in a real browser, a Playwright test overrides <code>Storage.prototype.setItem</code> to throw <code>QuotaExceededError</code> for the app&#39;s key, attempts to add an item, and checks that the existing data is still intact:</p>
 <pre><code class="language-ts">await page.evaluate(() =&gt; {
   const original = Storage.prototype.setItem
   Storage.prototype.setItem = function (key: string, value: string) {
@@ -149,16 +149,15 @@ await expect(page.getByRole(&#39;alert&#39;)).toContainText(&#39;Storage is full
 await page.getByRole(&#39;link&#39;, { name: &#39;Stub book&#39; }).click()
 await expect(page.locator(&#39;.stub-grid a&#39;)).toHaveCount(1)
 </code></pre>
-<p>In Stampslip the same trick runs during a backup import, which proves a failed import leaves the library exactly as it was.</p>
-<h2>What&#39;s still rough</h2>
-<p>Two honest gaps:</p>
+<p>Stampslip runs the same test during backup import to verify that a failed import leaves the existing library unchanged.</p>
+<h2>Known gaps</h2>
+<p>There are two gaps left to fix:</p>
 <ul>
-<li><strong>The set-aside copy is only reachable from the browser&#39;s developer tools.</strong> The message points people to their backup file, which is the real recovery path. The dated key is a safety net for the day someone writes to me.</li>
-<li><strong>If storage is so full that the copy itself can&#39;t be written, the load throws.</strong> Nothing gets overwritten, because the original key is untouched, but the app fails loudly instead of gracefully. That&#39;s the next fix, and it&#39;ll come with its own test first.</li>
+<li><strong>The copied unreadable data is only reachable through browser developer tools.</strong> The error message directs users to restore from their backup file. The timestamped key is there so I can help recover the raw JSON if someone contacts me.</li>
+<li><strong>If storage is completely full, writing the timestamped copy throws during load.</strong> The original key is still untouched, so nothing is overwritten, but the app crashes instead of showing the recovery screen. I plan to fix this next and add a test for it.</li>
 </ul>
-<h2>Backups people actually make</h2>
-<p>Safari can clear a site&#39;s storage after about a week without a visit, unless the site has been added to the Home Screen. So the apps say so on iPhone. They also show a gentle reminder when you have data and no backup in the last 14 days. Every recovery path above ends at &quot;load your backup&quot;, so nudging people to make one matters as much as any of the code.</p>
-<p>None of this is clever. It&#39;s a handful of small rules, each with a test that fails if someone breaks it, and that someone is usually me six weeks later.</p>
+<h2>Reminding users to back up</h2>
+<p>On iPhone, Safari can clear a site&#39;s storage after about a week without a visit unless the site is added to the Home Screen. The apps show a note explaining this on iPhone. They also show a reminder if you have saved data and have not exported a backup in the last 14 days, since restoring a backup is the main way to recover from cleared or broken storage.</p>
 
     </article>
   </main>
