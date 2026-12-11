@@ -179,16 +179,14 @@ a:hover {
 }
 
 .lang-toggle button {
-  flex: 1 1 auto;
-  min-width: 4.25rem;
-  white-space: nowrap;
-  overflow-wrap: normal;
-  min-height: 2.5rem;
-  padding: 0 0.75rem;
+  min-height: 2rem; /* 32px: above the 24px minimum target, small enough to sit quietly beside the name. */
+  padding: 0 0.625rem;
   border: 0;
   background: transparent;
   color: var(--muted);
-  font: 400 0.8125rem/1 var(--mono);
+  font: 400 0.75rem/1 var(--mono);
+  white-space: nowrap;
+  overflow-wrap: normal;
   cursor: pointer;
 }
 
