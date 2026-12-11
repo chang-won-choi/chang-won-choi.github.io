@@ -18,7 +18,7 @@ for (const s of shots) {
     for (let y = 0; y < document.body.scrollHeight; y += 400) { window.scrollTo(0, y); await new Promise(r => setTimeout(r, 60)); }
     window.scrollTo(0, 0);
   });
-  await page.waitForTimeout(500);
+  await page.waitForTimeout(2000);
   await page.screenshot({ path: `${out}/${s.name}.png`, fullPage: s.full });
   await page.close();
 }

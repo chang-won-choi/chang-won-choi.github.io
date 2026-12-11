@@ -89,7 +89,7 @@ export function renderPost({ slug, meta, html }) {
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>${title} · Chang Won Choi</title>
   <meta name="description" content="${description}">
-  <meta name="theme-color" content="#24304d">
+  <meta name="theme-color" content="#fdfdfc">
   <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
   <meta property="og:type" content="article">
   <meta property="og:title" content="${title}">
@@ -102,7 +102,8 @@ export function renderPost({ slug, meta, html }) {
 <body class="post-page">
   <a class="skip" href="#post">Skip to the post</a>
 
-  <header class="bar post-bar">
+  <div class="page">
+  <header class="post-bar">
     <a class="home-link" href="../../">Chang Won Choi</a>
   </header>
 
@@ -124,6 +125,7 @@ ${html}
     </ul>
     <p class="foot-small">This page has no trackers and loads nothing from other servers.</p>
   </footer>
+  </div>
 </body>
 </html>
 `;

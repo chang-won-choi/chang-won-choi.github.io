@@ -1,4 +1,4 @@
-// Two small jobs: switch between English and Korean, and land the passport stamp once.
+// One job: switch between English and Korean. The writing-in of the hero is CSS only.
 // Nothing here talks to a server. The language choice is kept in localStorage on this device only.
 (function () {
   'use strict';
@@ -48,24 +48,5 @@
         save(next);
       });
     }
-
-    var stamp = document.querySelector('.stamp:not(.stamp-old)');
-    if (!stamp) return;
-    var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (reduced || !('IntersectionObserver' in window)) {
-      stamp.classList.add('is-down');
-      return;
-    }
-    var observer = new IntersectionObserver(
-      function (entries) {
-        entries.forEach(function (entry) {
-          if (!entry.isIntersecting) return;
-          stamp.classList.add('is-down');
-          observer.disconnect();
-        });
-      },
-      { threshold: 0.6 }
-    );
-    observer.observe(stamp);
   });
 })();

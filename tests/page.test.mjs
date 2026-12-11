@@ -59,14 +59,14 @@ test('every English line has a Korean twin', async () => {
 
 test('toggle switches to Korean and remembers it', async () => {
   const { context, page } = await open();
-  await page.getByRole('button', { name: '한국어로 보기' }).click();
+  await page.getByRole('button', { name: '한국어' }).click();
   assert.equal(await page.getAttribute('html', 'lang'), 'ko');
   assert.match(await page.title(), /소프트웨어 엔지니어/);
-  assert.equal(await page.getByText('개인 시간에 만든 것들').isVisible(), true);
-  assert.equal(await page.getByText("What I've made on my own time").isVisible(), false);
+  assert.equal(await page.getByRole('heading', { name: '만든 것들' }).isVisible(), true);
+  assert.equal(await page.getByRole('heading', { name: "Things I've made" }).isVisible(), false);
   await page.reload();
   assert.equal(await page.getAttribute('html', 'lang'), 'ko');
-  await page.getByRole('button', { name: 'View in English' }).click();
+  await page.getByRole('button', { name: 'English' }).click();
   assert.equal(await page.getAttribute('html', 'lang'), 'en');
   await context.close();
 });
@@ -139,7 +139,8 @@ test('text meets WCAG AA contrast', async () => {
       }
       return rgb(getComputedStyle(document.body).backgroundColor);
     };
-    const pick = ['.intro p', '.intro p + p', '.made-note span', '.project dt span', '.when', '.foot-mail a', '.ticket h1', '.tagline span', '.admit span', '.serial', '.ticket-stub a', '.r-sub', '.r-row span', '.writing-note span', '.writing-list a', '.writing-list time'];
+    document.querySelectorAll('details').forEach((d) => { d.open = true; });
+    const pick = ['.top h1', '.role span', '.lang-toggle span', '.intro p', '.contact a', '.note span', '.p-name', '.p-line span', '.project p', '.project dt span', '.r-sub', '.r-row span', '.writing-list a', '.writing-list time', '.when', '.timeline h3 + p', '.foot-mail a', '.foot-small span', '.made h2 span'];
     return pick.map((sel) => {
       const el = document.querySelector(sel);
       return { sel, fg: rgb(getComputedStyle(el).color), bg: bgOf(el) };
@@ -152,17 +153,19 @@ test('text meets WCAG AA contrast', async () => {
   await context.close();
 });
 
-test('the passport stamp lands once it scrolls into view', async () => {
+test('projects open to show what each app does and its object', async () => {
   const { context, page } = await open();
-  const stamp = page.locator('.stamp:not(.stamp-old)');
-  assert.equal(await stamp.evaluate((e) => e.classList.contains('is-down')), false);
-  await stamp.scrollIntoViewIfNeeded();
-  await page.waitForFunction(() => document.querySelector('.stamp:not(.stamp-old)').classList.contains('is-down'));
+  const first = page.locator('.project').first();
+  assert.equal(await first.locator('.p-body').isVisible(), false);
+  await first.locator('summary').click();
+  assert.equal(await first.locator('.p-body').isVisible(), true);
+  assert.equal(await first.locator('.artifact').isVisible(), true);
   await context.close();
 });
 
-test('with reduced motion the stamp is already down', async () => {
+test('with reduced motion the opened object does not move', async () => {
   const { context, page } = await open({ reducedMotion: 'reduce' });
-  assert.equal(await page.locator('.stamp:not(.stamp-old)').evaluate((e) => e.classList.contains('is-down')), true);
+  await page.locator('.project summary').first().click();
+  assert.equal(await page.locator('.project .artifact').first().evaluate((e) => getComputedStyle(e).animationName), 'none');
   await context.close();
 });

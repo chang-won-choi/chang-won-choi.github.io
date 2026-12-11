@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Data that can't be lost: localStorage apps that move bad data aside instead of deleting it · Chang Won Choi</title>
   <meta name="description" content="How small localStorage apps set unreadable data aside, merge backups, and keep working when storage is full.">
-  <meta name="theme-color" content="#24304d">
+  <meta name="theme-color" content="#fdfdfc">
   <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
   <meta property="og:type" content="article">
   <meta property="og:title" content="Data that can't be lost: localStorage apps that move bad data aside instead of deleting it">
@@ -18,7 +18,8 @@
 <body class="post-page">
   <a class="skip" href="#post">Skip to the post</a>
 
-  <header class="bar post-bar">
+  <div class="page">
+  <header class="post-bar">
     <a class="home-link" href="../../">Chang Won Choi</a>
   </header>
 
@@ -170,5 +171,6 @@ await expect(page.locator(&#39;.stub-grid a&#39;)).toHaveCount(1)
     </ul>
     <p class="foot-small">This page has no trackers and loads nothing from other servers.</p>
   </footer>
+  </div>
 </body>
 </html>

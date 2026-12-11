@@ -7,9 +7,8 @@ const browser = await chromium.launch();
 const page = await browser.newPage({ viewport: { width: 1200, height: 630 }, deviceScaleFactor: 1, locale: 'en-US' });
 await page.goto(`http://127.0.0.1:${server.address().port}/`);
 await page.addStyleTag({
-  content: `.bar,.intro,.made,.history,.foot{display:none!important}
-  body{display:grid;place-items:center;min-height:630px}
-  main{width:1080px;padding:0}.hero{padding:0}.ticket-stub{transform:none!important}`,
+  content: `.made,.writing,.history,.foot,.note,.lang-toggle,.intro p+p,.intro nav{display:none!important}
+  body{display:grid;place-items:center;min-height:630px}.page{padding:0 2rem;max-width:760px;font-size:22px}`,
 });
 await page.screenshot({ path: new URL('../site/assets/og.png', import.meta.url).pathname });
 await browser.close();
