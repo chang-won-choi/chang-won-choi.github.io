@@ -17,4 +17,4 @@ npm run preview     # http://127.0.0.1:4173/
 npm run deploy      # publishes site/ to the gh-pages branch (ask the owner first)
 ```
 
-The design follows the Stubworks brand tokens (carbon page, paper for things you keep, stamp red). The brand notes live in the studio repo: `studio/brand/PERSONAL_BRAND.md`.
+The design follows the Slip & Proof brand in [docs/BRAND.md](docs/BRAND.md): cool paper, graphite ink, one stamp-blue accent, IBM Plex Sans KR and IBM Plex Mono. The fonts are subset to the page's characters by `scripts/subset-fonts.py`; rerun it whenever Korean text changes.

@@ -71,6 +71,45 @@ test('toggle switches to Korean and remembers it', async () => {
   await context.close();
 });
 
+test('the language switch says which language is on', async () => {
+  const { context, page } = await open();
+  const pressed = async (name) => page.getByRole('button', { name }).getAttribute('aria-pressed');
+  assert.equal(await pressed('English'), 'true');
+  assert.equal(await pressed('한국어'), 'false');
+  await page.getByRole('button', { name: '한국어' }).click();
+  assert.equal(await pressed('English'), 'false');
+  assert.equal(await pressed('한국어'), 'true');
+  await context.close();
+});
+
+test('the seal lands again on a language change, and stays still with reduced motion', async () => {
+  const moving = await open();
+  await moving.page.getByRole('button', { name: '한국어' }).click();
+  assert.notEqual(await moving.page.locator('.seal').evaluate((e) => getComputedStyle(e).animationName), 'none');
+  await moving.context.close();
+  const still = await open({ reducedMotion: 'reduce' });
+  await still.page.getByRole('button', { name: '한국어' }).click();
+  assert.equal(await still.page.locator('.seal').evaluate((e) => getComputedStyle(e).animationName), 'none');
+  await still.context.close();
+});
+
+test('the type is IBM Plex, served from this site', async () => {
+  const { context, page } = await open();
+  await page.evaluate(() => document.fonts.ready);
+  const loaded = await page.evaluate(() => [...document.fonts].filter((f) => f.status === 'loaded').map((f) => f.family.replace(/"/g, '')));
+  assert.ok(loaded.includes('IBM Plex Sans KR'), `loaded: ${loaded.join(', ')}`);
+  assert.ok(loaded.includes('IBM Plex Mono'), `loaded: ${loaded.join(', ')}`);
+  await context.close();
+});
+
+test('the colophon states what the page does and does not do', async () => {
+  const { context, page } = await open();
+  const facts = await page.locator('.colophon dl').innerText();
+  assert.match(facts, /Trackers\s+0/);
+  assert.match(facts, /Requests to other servers\s+0/);
+  await context.close();
+});
+
 test('a Korean browser starts in Korean', async () => {
   const { context, page } = await open({ locale: 'ko-KR' });
   assert.equal(await page.getAttribute('html', 'lang'), 'ko');
@@ -140,7 +179,7 @@ test('text meets WCAG AA contrast', async () => {
       return rgb(getComputedStyle(document.body).backgroundColor);
     };
     document.querySelectorAll('details').forEach((d) => { d.open = true; });
-    const pick = ['.top h1', '.role span', '.lang-toggle span', '.intro p', '.contact a', '.note span', '.p-name', '.p-line span', '.project p', '.project dt span', '.r-sub', '.r-row span', '.writing-list a', '.writing-list time', '.when', '.timeline h3 + p', '.foot-mail a', '.foot-small span', '.made h2 span'];
+    const pick = ['.slip h1', '.role span', '.lang-toggle [aria-pressed="true"]', '.lang-toggle [aria-pressed="false"]', '.positioning span', '.intro p', '.contact a', '.note span', '.p-object span', '.p-name', '.p-line span', '.project p', '.project dt span', '.r-sub', '.r-row span', '.writing-list a', '.writing-list time', '.when', '.timeline h3 + p', '.colophon dt span', '.colophon dd', '.colophon a', '.made h2 span'];
     return pick.map((sel) => {
       const el = document.querySelector(sel);
       return { sel, fg: rgb(getComputedStyle(el).color), bg: bgOf(el) };

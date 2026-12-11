@@ -1,28 +1,53 @@
-/* Chang Won Choi: personal site.
-   One narrow column, ink on white, no accent colour. Hierarchy comes from weight and grey, not size.
-   The only pictures are the apps' own objects, and they appear when you open a project. */
+/* Chang Won Choi: personal site. Brand: Slip & Proof (docs/BRAND.md).
+   The page is a paper slip crossed with a test log: cool paper, graphite ink, one stamp-blue accent.
+   Two perforation seams and one seal; everything in between stays plain. */
+
+@font-face {
+  font-family: 'IBM Plex Sans KR';
+  src: url('assets/fonts/plex-sans-kr-400.woff2') format('woff2');
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'IBM Plex Sans KR';
+  src: url('assets/fonts/plex-sans-kr-600.woff2') format('woff2');
+  font-weight: 600;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'IBM Plex Mono';
+  src: url('assets/fonts/plex-mono-400.woff2') format('woff2');
+  font-weight: 400;
+  font-display: swap;
+}
 
 :root {
-  --paper: #fdfdfc;
-  --ink: #21201c;
-  --text: #3b3a36;
-  --muted: #6f6e69;
-  --line: #e8e7e3;
-  --underline: #c6c5c0;
-  --tray: #f4f4f2;
+  --paper: #f7f8f9;      /* thermal paper */
+  --ink: #181a1d;        /* graphite ink */
+  --text: #2a2e34;
+  --muted: #555b64;      /* muted slate */
+  --tray: #eef0f2;       /* ledger tint */
+  --line: #d6dbe0;       /* perforation rule */
+  --underline: #9aa6b4;
+  --accent: #2b4c7e;     /* stamp blue: links, focus, the pressed language, the seal */
 
-  --sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', sans-serif;
-  --mono: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+  --sans: 'IBM Plex Sans KR', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+  --mono: 'IBM Plex Mono', 'IBM Plex Sans KR', ui-monospace, Menlo, Consolas, monospace;
 
-  --column: 40rem;
+  --column: 42rem;
   --gap: 4.5rem;
+  --notch: 1rem;
+  --seam: #aeb7c1;       /* the tear line: decorative, darker than the rules */
 
   color-scheme: light;
 }
 
-/* Only the active language is shown. Without JavaScript the page stays in English. */
-html[lang='en'] [lang='ko'],
-html[lang='ko'] [lang='en'] {
+/* Only the active language is shown. Without JavaScript the page stays in English.
+   The two language buttons are the exception: both stay visible. */
+html[lang='en'] [lang='ko']:not([data-keep]),
+html[lang='ko'] [lang='en']:not([data-keep]) {
   display: none;
 }
 
@@ -57,14 +82,15 @@ p {
   margin: 0;
 }
 
-/* Korean breaks between words, not inside them. */
+/* Korean breaks between words, not inside them, and gets a little more line height. */
 html[lang='ko'] body {
+  line-height: 1.8;
   word-break: keep-all;
   overflow-wrap: anywhere;
 }
 
 a {
-  color: var(--ink);
+  color: var(--accent);
   text-decoration-line: underline;
   text-decoration-color: var(--underline);
   text-decoration-thickness: 1px;
@@ -73,12 +99,13 @@ a {
 }
 
 a:hover {
-  text-decoration-color: var(--ink);
+  text-decoration-color: var(--accent);
 }
 
+/* Focus is part of the look, never softened. */
 :focus-visible {
-  outline: 2px solid var(--ink);
-  outline-offset: 3px;
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
   border-radius: 2px;
 }
 
@@ -99,58 +126,137 @@ a:hover {
 .page {
   max-width: calc(var(--column) + 3rem);
   margin: 0 auto;
-  padding: clamp(2.5rem, 9vw, 6rem) 1.5rem 3rem;
+  padding: clamp(1.5rem, 6vw, 4.5rem) 1.5rem 3rem;
 }
 
-/* ---------- Top: name, role, language ---------- */
+/* ---------- The slip: who, what, how to reach me ---------- */
 
-.top {
+.slip,
+.colophon {
+  position: relative;
+  background: var(--tray);
+  border-radius: 4px;
+}
+
+.slip-body {
+  padding: clamp(1.5rem, 5vw, 2.5rem) clamp(1.25rem, 5vw, 2.5rem) 1.75rem;
+}
+
+.slip-head {
   display: flex;
   justify-content: space-between;
   align-items: flex-start;
   gap: 1rem;
 }
 
-.top h1 {
+.slip h1 {
   color: var(--ink);
+  font-size: 1.75rem;
   font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
 }
 
 .role {
+  margin-top: 0.125rem;
   color: var(--muted);
 }
 
+/* EN | 한국어: one switch with two positions, the pressed one inked in stamp blue. */
 .lang-toggle {
-  min-height: 44px;
-  margin: -0.625rem -0.5rem 0 0;
-  padding: 0 0.5rem;
+  display: inline-flex;
+  flex: none;
+  border: 1px solid var(--muted);
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.lang-toggle button {
+  min-width: 4.25rem;
+  min-height: 2.5rem;
+  padding: 0 0.75rem;
   border: 0;
-  background: none;
+  background: transparent;
   color: var(--muted);
-  font: inherit;
-  font-size: 0.9375rem;
+  font: 400 0.8125rem/1 var(--mono);
   cursor: pointer;
 }
 
-.lang-toggle:hover {
+.lang-toggle button + button {
+  border-left: 1px solid var(--muted);
+}
+
+.lang-toggle button[aria-pressed='true'] {
+  background: var(--accent);
+  color: var(--paper);
+  cursor: default;
+}
+
+.lang-toggle button[aria-pressed='false']:hover {
   color: var(--ink);
 }
 
-/* ---------- Sections ---------- */
+.lang-toggle button:focus-visible {
+  outline-offset: -4px;
+  outline-color: currentColor;
+}
+
+.positioning {
+  max-width: 34em;
+  margin-top: 1.75rem;
+  color: var(--ink);
+  font-size: 1.1875rem;
+  line-height: 1.55;
+  text-wrap: pretty;
+}
 
 .intro {
-  margin-top: 2.5rem;
+  margin-top: 1.25rem;
 }
 
 .intro p + p {
-  margin-top: 1rem;
+  margin-top: 0.875rem;
+}
+
+/* The perforation: a dotted tear line with a punched notch at each edge. */
+.slip-stub {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem clamp(1.25rem, 5vw, 2.5rem) 1.25rem;
+  border-top: 2px dotted var(--seam);
+}
+
+.slip-stub::before,
+.slip-stub::after,
+.colophon::before,
+.colophon::after {
+  content: '';
+  position: absolute;
+  top: calc(var(--notch) / -2 - 1px);
+  width: var(--notch);
+  height: var(--notch);
+  border-radius: 50%;
+  background: var(--paper);
+}
+
+.slip-stub::before,
+.colophon::before {
+  left: calc(var(--notch) / -2);
+}
+
+.slip-stub::after,
+.colophon::after {
+  right: calc(var(--notch) / -2);
 }
 
 .contact {
   display: flex;
   flex-wrap: wrap;
   gap: 0 1.25rem;
-  margin: 0.75rem 0 0;
+  margin: 0;
   padding: 0;
   list-style: none;
 }
@@ -161,18 +267,51 @@ a:hover {
   line-height: 44px;
 }
 
+/* The one seal. It lands again, in the other language, when the language changes. */
+.seal {
+  flex: none;
+  width: 6.5rem;
+  height: auto;
+  color: var(--accent);
+  rotate: -2deg;
+}
+
+.seal text {
+  fill: currentColor;
+  font: 400 13px var(--mono);
+  letter-spacing: 0.02em;
+}
+
+.seal .seal-date {
+  font-size: 11px;
+}
+
+.seal.restamp {
+  animation: restamp 260ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes restamp {
+  from {
+    opacity: 0.4;
+    scale: 1.06;
+    rotate: -4deg;
+  }
+}
+
+/* ---------- Sections ---------- */
+
 .made,
 .writing,
-.history,
-.foot {
+.history {
   margin-top: var(--gap);
 }
 
 .made h2,
 .writing h2,
 .history h2,
-.foot h2 {
-  color: var(--muted);
+.colophon h2 {
+  color: var(--ink);
+  font-weight: 600;
 }
 
 .note {
@@ -181,10 +320,10 @@ a:hover {
   color: var(--muted);
 }
 
-/* ---------- Projects: a list you can open ---------- */
+/* ---------- Projects: a ledger you can open ---------- */
 
 .projects {
-  margin: 1rem 0 0;
+  margin: 1.25rem 0 0;
   padding: 0;
   list-style: none;
   border-top: 1px solid var(--line);
@@ -196,10 +335,11 @@ a:hover {
 
 .project summary {
   display: grid;
-  grid-template-columns: 7.5rem 1fr auto;
+  grid-template-columns: 8.5rem 1fr auto;
+  grid-template-areas: 'object name mark' 'object line mark';
   align-items: baseline;
-  gap: 1rem;
-  padding: 0.75rem 0;
+  gap: 0 1rem;
+  padding: 0.875rem 0;
   cursor: pointer;
   list-style: none;
 }
@@ -211,6 +351,7 @@ a:hover {
 /* A plus that turns into a minus: says "opens" without a label. */
 .project summary::after {
   content: '';
+  grid-area: mark;
   width: 0.625rem;
   height: 0.625rem;
   align-self: center;
@@ -223,21 +364,25 @@ a:hover {
   background: linear-gradient(var(--ink) 0 0) center / 100% 1.5px no-repeat;
 }
 
+.p-object {
+  grid-area: object;
+  color: var(--muted);
+  font: 400 0.8125rem/1.7 var(--mono);
+}
+
 .p-name {
+  grid-area: name;
   color: var(--ink);
-  font-weight: 500;
+  font-weight: 600;
 }
 
 .p-line {
-  color: var(--muted);
-}
-
-.project summary:hover .p-line {
+  grid-area: line;
   color: var(--text);
 }
 
 .p-body {
-  padding: 0.5rem 0 1.75rem;
+  padding: 0.5rem 0 1.75rem calc(8.5rem + 1rem);
 }
 
 .p-body p + p {
@@ -291,7 +436,7 @@ a:hover {
     #fff;
   border-radius: 3px 8px 8px 3px;
   overflow: hidden;
-  box-shadow: inset 10px 0 12px -10px rgb(33 32 28 / 0.2), 0 1px 2px rgb(33 32 28 / 0.1), 0 8px 20px rgb(33 32 28 / 0.06);
+  box-shadow: inset 10px 0 12px -10px rgb(24 26 29 / 0.2), 0 1px 2px rgb(24 26 29 / 0.1), 0 8px 20px rgb(24 26 29 / 0.06);
   rotate: -1.5deg;
 }
 
@@ -422,7 +567,7 @@ a:hover {
 /* ---------- Writing ---------- */
 
 .writing-list {
-  margin: 1rem 0 0;
+  margin: 1.25rem 0 0;
   padding: 0;
   list-style: none;
 }
@@ -436,30 +581,32 @@ a:hover {
 }
 
 .writing-list a {
+  color: var(--ink);
   text-decoration-color: transparent;
 }
 
 .writing-list a:hover {
-  text-decoration-color: var(--ink);
+  color: var(--accent);
+  text-decoration-color: var(--accent);
 }
 
 .writing-list time {
   flex: none;
-  font-size: 0.9375rem;
   color: var(--muted);
+  font: 400 0.8125rem/1.7 var(--mono);
 }
 
 /* ---------- Work and study ---------- */
 
 .timeline {
-  margin: 1rem 0 0;
+  margin: 1.25rem 0 0;
   padding: 0;
   list-style: none;
 }
 
 .timeline li {
   display: grid;
-  grid-template-columns: 7.5rem 1fr;
+  grid-template-columns: 8.5rem 1fr;
   gap: 1rem;
   padding: 0.5rem 0;
 }
@@ -470,6 +617,7 @@ a:hover {
 
 .when {
   color: var(--muted);
+  font: 400 0.8125rem/1.9 var(--mono);
 }
 
 .timeline h3 {
@@ -483,14 +631,58 @@ a:hover {
   color: var(--muted);
 }
 
-/* ---------- Footer ---------- */
+/* ---------- The colophon: a receipt for the page itself ---------- */
 
+.colophon {
+  margin-top: var(--gap);
+  padding: 1.75rem clamp(1.25rem, 5vw, 2.5rem) 2rem;
+  border-top: 2px dotted var(--seam);
+  border-radius: 0 0 4px 4px;
+}
+
+.colophon-mail {
+  margin-top: 0.25rem;
+}
+
+.colophon dl {
+  margin: 1.5rem 0 0;
+  padding-top: 1rem;
+  border-top: 1px dashed var(--line);
+  font: 400 0.8125rem/1.6 var(--mono);
+}
+
+.colophon dl > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.125rem 0;
+}
+
+.colophon dt {
+  color: var(--muted);
+}
+
+.colophon dd {
+  margin: 0;
+  color: var(--ink);
+  text-align: right;
+}
+
+/* Posts reuse the same small footer. */
 .foot-mail {
   margin-top: 0.25rem;
 }
 
+.foot-links {
+  display: flex;
+  gap: 1.25rem;
+  margin: 0.5rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
 .foot-small {
-  margin-top: 3rem;
+  margin-top: 2rem;
   font-size: 0.875rem;
   color: var(--muted);
 }
@@ -623,22 +815,34 @@ a:hover {
   border-top: 1px solid var(--line);
 }
 
+
+/* Plex Mono has no Hangul and a wide space: Korean in mono places is set in the sans instead. */
+.p-object [lang='ko'],
+.when [lang='ko'],
+.seal [lang='ko'],
+.colophon dt [lang='ko'],
+.colophon dd [lang='ko'] {
+  font-family: var(--sans);
+}
+
 /* ---------- Small screens ---------- */
 
 @media (max-width: 560px) {
+  .slip h1 {
+    font-size: 1.5rem;
+  }
+
+  .positioning {
+    font-size: 1.0625rem;
+  }
+
   .project summary {
     grid-template-columns: 1fr auto;
-    gap: 0 1rem;
+    grid-template-areas: 'object mark' 'name mark' 'line mark';
   }
 
-  .p-line {
-    grid-column: 1;
-    grid-row: 2;
-  }
-
-  .project summary::after {
-    grid-row: 1 / span 2;
-    grid-column: 2;
+  .p-body {
+    padding-left: 0;
   }
 
   .project dl,
@@ -656,10 +860,29 @@ a:hover {
     gap: 0;
     padding: 0.5rem 0;
   }
+
+  .slip-stub {
+    align-items: flex-end;
+  }
+
+  .seal {
+    width: 5.25rem;
+  }
+
+  .colophon dl > div {
+    flex-direction: column;
+    gap: 0;
+    padding: 0.25rem 0;
+  }
+
+  .colophon dd {
+    text-align: left;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .project[open] .artifact {
+  .project[open] .artifact,
+  .seal.restamp {
     animation: none;
   }
 
