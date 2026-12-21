@@ -1,37 +1,47 @@
-/* Chang Won Choi: personal site.
-   Colors come from the Stubworks tokens (studio/brand/tokens): carbon is the page, paper is for things you keep. */
+/* Chang Won Choi: personal site. Brand: Slip & Proof (docs/BRAND.md).
+   The page is a paper slip crossed with a test log: cool paper, graphite ink, one stamp-blue accent.
+   Two perforation seams; everything in between stays plain. */
 
-:root {
-  --carbon: #24304d;
-  --carbon-deep: #1b2540;
-  --paper: #f7f2e7;
-  --card: #fffcf5;
-  --thermal: #efece4;
-  --ink: #1f1d1a;
-  --ink-muted: #5c564d;
-  --line: #e2d8c4;
-  --stamp: #b0293c;
-  --stamp-light: #ff8577;
-  --mist: #b9c1d6;
-  --hair: rgb(247 242 231 / 0.16);
-
-  --serif: 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, 'Noto Serif KR', serif;
-  --sans: system-ui, -apple-system, 'Segoe UI', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;
-  --mono: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
-
-  --stub: 11.5rem;
-  --notch: 15px;
-  --measure: 62ch;
-  --page: 68rem;
-  --ease-stamp: cubic-bezier(0.34, 1.56, 0.64, 1);
-
-  color-scheme: dark;
+@font-face {
+  font-family: 'Slip Sans';
+  src: url('assets/fonts/slip-sans-400.woff2') format('woff2');
+  font-weight: 400;
+  font-display: swap;
 }
 
-/* Only the active language is shown. Without JavaScript the page stays in English. */
-html[lang='en'] [lang='ko'],
-html[lang='ko'] [lang='en'] {
-  display: none;
+@font-face {
+  font-family: 'Slip Sans';
+  src: url('assets/fonts/slip-sans-600.woff2') format('woff2');
+  font-weight: 600;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Slip Mono';
+  src: url('assets/fonts/slip-mono-400.woff2') format('woff2');
+  font-weight: 400;
+  font-display: swap;
+}
+
+:root {
+  --paper: #f7f8f9;      /* thermal paper */
+  --ink: #181a1d;        /* graphite ink */
+  --text: #2a2e34;
+  --muted: #555b64;      /* muted slate */
+  --tray: #eef0f2;       /* ledger tint */
+  --line: #d6dbe0;       /* perforation rule */
+  --underline: #9aa6b4;
+  --accent: #2b4c7e;     /* stamp blue: links and focus */
+
+  --sans: 'Slip Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+  --mono: 'Slip Mono', 'Slip Sans', ui-monospace, Menlo, Consolas, monospace;
+
+  --column: 42rem;
+  --gap: 4.5rem;
+  --notch: 1rem;
+  --seam: #aeb7c1;       /* the tear line: decorative, darker than the rules */
+
+  color-scheme: light;
 }
 
 *,
@@ -47,45 +57,47 @@ html {
 
 body {
   margin: 0;
-  background: var(--carbon);
-  color: var(--paper);
-  font: 400 1rem/1.55 var(--sans);
+  background: var(--paper);
+  color: var(--text);
+  font: 400 1rem/1.7 var(--sans);
   -webkit-font-smoothing: antialiased;
+  font-variant-numeric: tabular-nums;
 }
 
 h1,
 h2,
 h3 {
-  font-family: var(--serif);
-  font-weight: 700;
   margin: 0;
-  text-wrap: balance;
+  font: inherit;
 }
 
 p {
   margin: 0;
 }
 
-/* Korean breaks between words, not inside them. */
-html[lang='ko'] body {
-  word-break: keep-all;
+/* A word longer than the line (an email address, a receipt line at large text) breaks instead of pushing the page sideways. */
+body {
   overflow-wrap: anywhere;
 }
 
 a {
-  color: var(--stamp-light);
-  text-underline-offset: 0.18em;
+  color: var(--accent);
+  text-decoration-line: underline;
+  text-decoration-color: var(--underline);
   text-decoration-thickness: 1px;
+  text-underline-offset: 0.22em;
+  transition: text-decoration-color 150ms ease;
 }
 
 a:hover {
-  text-decoration-thickness: 2px;
+  text-decoration-color: var(--accent);
 }
 
+/* Focus is part of the look, never softened. */
 :focus-visible {
-  outline: 3px solid var(--stamp-light);
-  outline-offset: 3px;
-  border-radius: 4px;
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: 2px;
 }
 
 .skip {
@@ -93,9 +105,8 @@ a:hover {
   left: 1rem;
   top: -4rem;
   padding: 0.5rem 0.875rem;
-  background: var(--paper);
-  color: var(--ink);
-  border-radius: 6px;
+  background: var(--ink);
+  color: var(--paper);
   z-index: 2;
 }
 
@@ -103,295 +114,304 @@ a:hover {
   top: 1rem;
 }
 
-/* Top bar: just the language switch. */
-.bar {
-  max-width: var(--page);
+.page {
+  max-width: calc(var(--column) + 3rem);
   margin: 0 auto;
-  padding: 1.25rem 1.5rem 0;
-  display: flex;
-  justify-content: flex-end;
+  padding: clamp(0.5rem, 2vw, 1.25rem) 1.5rem 3rem;
 }
 
-.lang-toggle {
-  font: 500 0.875rem/1 var(--sans);
-  color: var(--paper);
-  background: transparent;
-  border: 1px solid var(--hair);
-  border-radius: 999px;
-  padding: 0.625rem 1rem;
-  min-height: 44px;
-  cursor: pointer;
-}
+/* ---------- The slip: who, what, how to reach me ---------- */
 
-.lang-toggle:hover {
-  border-color: var(--mist);
-}
-
-main,
-.foot {
-  max-width: var(--page);
-  margin: 0 auto;
-  padding: 0 1.5rem;
-}
-
-/* ---------- Hero: the ticket ---------- */
-
-.hero {
-  padding: clamp(2.5rem, 8vw, 6rem) 0 clamp(3rem, 8vw, 5.5rem);
-}
-
-.ticket-wrap {
-  filter: drop-shadow(0 24px 40px rgb(0 0 0 / 0.35));
-}
-
-.ticket {
-  display: grid;
-  grid-template-columns: 1fr var(--stub);
-  background: var(--paper);
-  color: var(--ink);
-  border-radius: 14px;
-  -webkit-mask:
-    radial-gradient(circle at calc(100% - var(--stub)) 0, #0000 var(--notch), #000 calc(var(--notch) + 0.5px)) 0 0 / 100% 51% no-repeat,
-    radial-gradient(circle at calc(100% - var(--stub)) 100%, #0000 var(--notch), #000 calc(var(--notch) + 0.5px)) 0 100% / 100% 51% no-repeat;
-  mask:
-    radial-gradient(circle at calc(100% - var(--stub)) 0, #0000 var(--notch), #000 calc(var(--notch) + 0.5px)) 0 0 / 100% 51% no-repeat,
-    radial-gradient(circle at calc(100% - var(--stub)) 100%, #0000 var(--notch), #000 calc(var(--notch) + 0.5px)) 0 100% / 100% 51% no-repeat;
-}
-
-.ticket-body {
+.slip,
+.colophon {
   position: relative;
-  padding: clamp(1.75rem, 5vw, 3.5rem);
-  padding-right: clamp(1.75rem, 4vw, 3rem);
+  background: var(--tray);
+  border-radius: 4px;
 }
 
-.serial {
-  position: absolute;
-  top: clamp(1.25rem, 3vw, 1.75rem);
-  right: clamp(1.25rem, 3vw, 2rem);
-  font: 400 0.8125rem/1 var(--mono);
-  letter-spacing: 0.06em;
-  color: var(--stamp);
+.slip-body {
+  padding: clamp(1.5rem, 5vw, 2.5rem) clamp(1.25rem, 5vw, 2.5rem) 1.75rem;
 }
 
-.admit {
-  font: italic 400 1.0625rem/1.3 var(--serif);
-  color: var(--ink-muted);
-  margin-bottom: 0.75rem;
-}
-
-.ticket h1 {
-  font-size: clamp(2.75rem, 9vw, 6rem);
-  line-height: 0.98;
-  letter-spacing: -0.02em;
-}
-
-.tagline {
-  margin-top: 1.25rem;
-  max-width: 34ch;
-  font: 400 clamp(1.125rem, 2.2vw, 1.375rem)/1.45 var(--serif);
-}
-
-.ticket-stub {
-  border-left: 2px dashed var(--line);
-  padding: clamp(1.5rem, 4vw, 2.5rem) 1.5rem;
+.slip-head {
   display: flex;
-  flex-direction: column;
-  justify-content: center;
-  gap: 0.875rem;
-  transform-origin: 0 0;
-  transition: transform 240ms var(--ease-stamp);
+  flex-wrap: wrap; /* At large text sizes the switch drops below the name instead of pushing past the edge. */
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
 }
 
-.ticket-stub:hover,
-.ticket-stub:focus-within {
-  transform: rotate(1.5deg) translateX(3px);
-}
-
-.stub-note {
-  font: italic 400 0.9375rem/1.3 var(--serif);
-  color: var(--ink-muted);
-}
-
-.ticket-stub ul {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: grid;
-  gap: 0.25rem;
-}
-
-.ticket-stub a {
-  display: inline-block;
-  padding: 0.375rem 0;
-  min-height: 44px;
-  line-height: 2;
-  font: 600 1.0625rem/2 var(--sans);
-  color: var(--stamp);
-}
-
-/* ---------- Intro ---------- */
-
-.intro {
-  max-width: var(--measure);
-  display: grid;
-  gap: 1.25rem;
-  padding-bottom: clamp(3.5rem, 9vw, 6.5rem);
-}
-
-.intro p {
-  font: 400 clamp(1.125rem, 2vw, 1.3125rem)/1.65 var(--serif);
-}
-
-.intro p + p {
-  color: var(--mist);
-}
-
-/* ---------- Projects ---------- */
-
-.made h2,
-.history h2,
-.foot h2 {
-  font-size: clamp(1.875rem, 4vw, 2.625rem);
-  line-height: 1.15;
+.slip h1 {
+  color: var(--ink);
+  font-size: 1.75rem;
+  font-weight: 600;
+  line-height: 1.25;
   letter-spacing: -0.01em;
 }
 
-.made-note {
-  margin-top: 0.75rem;
-  max-width: var(--measure);
-  color: var(--mist);
+.role {
+  margin-top: 0.125rem;
+  color: var(--muted);
 }
 
-.project {
-  display: grid;
-  grid-template-columns: 19rem 1fr;
-  gap: clamp(1.5rem, 5vw, 4rem);
+
+.positioning {
+  max-width: 34em;
+  margin-top: 1.75rem;
+  color: var(--ink);
+  font-size: 1.1875rem;
+  line-height: 1.55;
+  text-wrap: pretty;
+}
+
+.intro {
+  margin-top: 1.25rem;
+}
+
+.intro p + p {
+  margin-top: 0.875rem;
+}
+
+/* The perforation: a dotted tear line with a punched notch at each edge. */
+.slip-stub {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
   align-items: center;
-  padding: clamp(2.5rem, 6vw, 4rem) 0;
-  border-bottom: 1px solid var(--hair);
+  gap: 1rem;
+  padding: 1rem clamp(1.25rem, 5vw, 2.5rem) 1.25rem;
+  border-top: 2px dotted var(--seam);
 }
 
-.project:last-child {
-  border-bottom: 0;
+.slip-stub::before,
+.slip-stub::after,
+.colophon::before,
+.colophon::after {
+  content: '';
+  position: absolute;
+  top: calc(var(--notch) / -2 - 1px);
+  width: var(--notch);
+  height: var(--notch);
+  border-radius: 50%;
+  background: var(--paper);
 }
 
-.artifact {
-  justify-self: center;
+.slip-stub::before,
+.colophon::before {
+  left: calc(var(--notch) / -2);
 }
 
-.project-text {
-  max-width: var(--measure);
+.slip-stub::after,
+.colophon::after {
+  right: calc(var(--notch) / -2);
 }
 
-.project h3 {
-  font-size: 1.75rem;
-  line-height: 1.2;
-  margin-bottom: 0.625rem;
+.contact {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.contact a {
+  display: inline-block;
+  min-height: 44px;
+  line-height: 44px;
+}
+
+
+/* ---------- Sections ---------- */
+
+.made,
+.writing,
+.history {
+  margin-top: var(--gap);
+}
+
+.made h2,
+.writing h2,
+.history h2,
+.colophon h2 {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.note {
+  margin-top: 0.25rem;
+  font-size: 0.9375rem;
+  color: var(--muted);
+}
+
+/* ---------- Projects: a ledger you can open ---------- */
+
+.projects {
+  margin: 1.25rem 0 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--line);
+}
+
+.projects > li {
+  border-bottom: 1px solid var(--line);
+}
+
+.project summary {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  grid-template-areas: 'name mark' 'line mark';
+  align-items: baseline;
+  gap: 0 1rem;
+  padding: 0.875rem 0;
+  cursor: pointer;
+  list-style: none;
+}
+
+.project summary::-webkit-details-marker {
+  display: none;
+}
+
+/* A plus that turns into a minus: says "opens" without a label. */
+.project summary::after {
+  content: '';
+  grid-area: mark;
+  width: 0.625rem;
+  height: 0.625rem;
+  align-self: center;
+  background:
+    linear-gradient(var(--muted) 0 0) center / 100% 1.5px no-repeat,
+    linear-gradient(var(--muted) 0 0) center / 1.5px 100% no-repeat;
+}
+
+.project[open] summary::after {
+  background: linear-gradient(var(--ink) 0 0) center / 100% 1.5px no-repeat;
+}
+
+.p-name {
+  grid-area: name;
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.p-line {
+  grid-area: line;
+  color: var(--text);
+}
+
+.p-body {
+  padding: 0.5rem 0 1.75rem;
+}
+
+.p-body p + p {
+  margin-top: 0.75rem;
 }
 
 .project dl {
-  margin: 1.25rem 0 0;
   display: grid;
-  grid-template-columns: 6.5rem 1fr;
-  gap: 0.375rem 1rem;
+  grid-template-columns: 7.5rem 1fr;
+  gap: 0.25rem 1rem;
+  margin: 1rem 0 0;
   font-size: 0.9375rem;
 }
 
 .project dt {
-  color: var(--mist);
+  color: var(--muted);
 }
 
 .project dd {
   margin: 0;
 }
 
+/* Opening a project lays its object on the table. */
+.tray {
+  display: grid;
+  place-items: center;
+  min-height: 14rem;
+  margin-bottom: 1.25rem;
+  padding: 1.5rem;
+  background: var(--tray);
+}
+
+.project[open] .artifact {
+  animation: set-down 320ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+@keyframes set-down {
+  from {
+    opacity: 0;
+    translate: 0 6px;
+  }
+}
+
 /* Wanderling: a passport page */
 .passport {
   position: relative;
-  width: min(17rem, 100%);
-  height: 12rem;
+  width: min(15rem, 100%);
+  height: 11rem;
   background:
     repeating-linear-gradient(to bottom, transparent 0 23px, var(--line) 23px 24px) 0 1.25rem / 100% calc(100% - 2.5rem) no-repeat,
-    var(--card);
-  border-radius: 4px 10px 10px 4px;
+    #fff;
+  border-radius: 3px 8px 8px 3px;
   overflow: hidden;
-  box-shadow: inset 10px 0 12px -10px rgb(31 29 26 / 0.35), 0 10px 30px rgb(0 0 0 / 0.3);
-  transform: rotate(-1.5deg);
+  box-shadow: inset 10px 0 12px -10px rgb(24 26 29 / 0.2), 0 1px 2px rgb(24 26 29 / 0.1), 0 8px 20px rgb(24 26 29 / 0.06);
+  rotate: -1.5deg;
 }
 
 .stamp {
   position: absolute;
-  top: 1.25rem;
-  right: 1.5rem;
-  width: 7.5rem;
-  height: 7.5rem;
+  top: 1rem;
+  right: 1.25rem;
+  width: 7rem;
+  height: 7rem;
   border-radius: 50%;
-  border: 3px solid var(--stamp);
-  outline: 1.5px solid var(--stamp);
-  outline-offset: -9px;
-  color: var(--stamp);
+  border: 2.5px solid var(--ink);
+  outline: 1px solid var(--ink);
+  outline-offset: -8px;
+  color: var(--ink);
   display: grid;
   place-content: center;
   text-align: center;
-  font-family: var(--mono);
-  transform: rotate(-12deg);
-  opacity: 0.9;
+  rotate: -12deg;
+  opacity: 0.85;
 }
 
 .stamp-name {
-  font: 700 0.6875rem/1.2 var(--mono);
-  letter-spacing: 0.08em;
+  font: 500 0.6875rem/1.2 var(--sans);
 }
 
 .stamp-city {
-  font: 700 1.125rem/1.2 var(--serif);
+  font: 700 1.125rem/1.2 var(--sans);
   margin: 0.125rem 0;
 }
 
 .stamp-date {
-  font-size: 0.6875rem;
-  letter-spacing: 0.12em;
+  font: 400 0.6875rem/1.2 var(--mono);
 }
 
 .stamp-old {
   top: auto;
   right: auto;
-  bottom: 0.75rem;
-  left: 1.25rem;
-  width: 6rem;
-  height: 6rem;
-  border-color: var(--carbon);
-  outline-color: var(--carbon);
-  color: var(--carbon);
-  transform: rotate(9deg);
-  opacity: 0.45;
+  bottom: 0.625rem;
+  left: 1rem;
+  width: 5.75rem;
+  height: 5.75rem;
+  rotate: 9deg;
+  opacity: 0.35;
 }
 
 .stamp-old .stamp-city {
   font-size: 0.9375rem;
 }
 
-/* The one moment of motion: the newest stamp lands when it scrolls into view. */
-.js .stamp:not(.stamp-old) {
-  opacity: 0;
-  transform: rotate(-12deg) scale(1.6);
-}
-
-.js .stamp.is-down:not(.stamp-old) {
-  opacity: 0.9;
-  transform: rotate(-12deg) scale(1);
-  transition: transform 400ms var(--ease-stamp), opacity 120ms linear;
-}
-
 /* Hushpile and Ticktape: receipts */
 .receipt {
-  width: 14.5rem;
+  width: min(14rem, 100%);
   padding: 1.25rem 1.125rem 1.75rem;
-  background: var(--card);
+  background: #fff;
   color: var(--ink);
   font: 400 0.8125rem/1.5 var(--mono);
-  letter-spacing: 0.02em;
-  filter: drop-shadow(0 10px 22px rgb(0 0 0 / 0.3));
   -webkit-mask:
     conic-gradient(from -45deg at 50% 100%, #000 90deg, #0000 0) 0 100% / 14px 8px repeat-x,
     linear-gradient(#000 0 0) 0 0 / 100% calc(100% - 7.5px) no-repeat;
@@ -401,26 +421,25 @@ main,
 }
 
 .receipt-hushpile {
-  transform: rotate(-2deg);
+  rotate: -2deg;
 }
 
 .receipt-ticktape {
-  width: 12.5rem;
-  background: var(--thermal);
-  transform: rotate(1.5deg);
+  width: min(12.5rem, 100%);
+  rotate: 1.5deg;
 }
 
 .r-head {
-  font: 700 1rem/1.3 var(--serif);
+  font: 600 1rem/1.3 var(--sans);
   text-align: center;
 }
 
 .r-sub {
   text-align: center;
-  color: var(--ink-muted);
+  color: var(--muted);
   padding-bottom: 0.625rem;
   margin-bottom: 0.625rem;
-  border-bottom: 1px dashed var(--ink-muted);
+  border-bottom: 1px dashed var(--underline);
 }
 
 .r-row,
@@ -433,15 +452,15 @@ main,
 .r-total {
   margin-top: 0.625rem;
   padding-top: 0.625rem;
-  border-top: 1px dashed var(--ink-muted);
+  border-top: 1px dashed var(--underline);
   font-weight: 700;
 }
 
 .r-foot {
   margin-top: 0.875rem;
   text-align: center;
-  font: italic 400 0.875rem/1.3 var(--serif);
-  color: var(--ink-muted);
+  font: 400 0.875rem/1.3 var(--sans);
+  color: var(--muted);
 }
 
 .r-bars {
@@ -460,198 +479,170 @@ main,
 
 /* Cherry: a bracket drawn in SVG */
 .bracket {
-  width: 17rem;
+  width: min(15rem, 100%);
   height: auto;
 }
 
-/* ---------- Work and study ---------- */
-
-.history {
-  padding: clamp(3.5rem, 9vw, 6rem) 0 clamp(3rem, 8vw, 5rem);
-}
-
-.timeline {
-  list-style: none;
-  margin: 2rem 0 0;
-  padding: 0;
-}
-
-.timeline li {
-  display: grid;
-  grid-template-columns: 8rem 1fr;
-  gap: 1.5rem;
-  padding: 1.25rem 0;
-  border-top: 1px solid var(--hair);
-}
-
-.when {
-  color: var(--mist);
-  font-variant-numeric: tabular-nums;
-  padding-top: 0.125rem;
-}
-
-.timeline h3 {
-  font-size: 1.1875rem;
-  line-height: 1.35;
-  max-width: var(--measure);
-}
-
-.timeline h3 + p {
-  margin-top: 0.375rem;
-  max-width: var(--measure);
-  color: var(--mist);
-}
-
-/* ---------- Footer ---------- */
-
-.foot {
-  padding-top: clamp(3rem, 8vw, 5rem);
-  padding-bottom: 3rem;
-  background: linear-gradient(var(--hair), var(--hair)) 1.5rem 0 / calc(100% - 3rem) 1px no-repeat;
-}
-
-.foot-mail {
-  margin-top: 0.75rem;
-  font: 400 clamp(1.25rem, 3.4vw, 2rem)/1.3 var(--serif);
-  overflow-wrap: anywhere;
-}
-
-.foot-links {
-  list-style: none;
-  display: flex;
-  gap: 1.5rem;
-  margin: 1.25rem 0 0;
-  padding: 0;
-}
-
-.foot-links a {
-  display: inline-block;
-  min-height: 44px;
-  line-height: 44px;
-}
-
-.foot-small {
-  margin-top: 2.5rem;
-  font-size: 0.875rem;
-  color: var(--mist);
-}
-
-/* ---------- Writing (home list) ---------- */
-
-.writing {
-  padding-top: clamp(3.5rem, 9vw, 6rem);
-}
-
-.writing h2 {
-  font-size: clamp(1.875rem, 4vw, 2.625rem);
-  line-height: 1.15;
-  letter-spacing: -0.01em;
-}
-
-.writing-note {
-  margin-top: 0.75rem;
-  max-width: var(--measure);
-  color: var(--mist);
-}
+/* ---------- Writing ---------- */
 
 .writing-list {
-  list-style: none;
-  margin: 2rem 0 0;
+  margin: 1.25rem 0 0;
   padding: 0;
+  list-style: none;
 }
 
 .writing-list li {
   display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
   justify-content: space-between;
-  gap: 0.25rem 1.5rem;
-  padding: 0.75rem 0;
-  border-top: 1px solid var(--hair);
+  align-items: baseline;
+  gap: 0.25rem 2rem;
+  padding: 0.375rem 0;
 }
 
 .writing-list a {
-  display: inline-block;
-  min-height: 44px;
-  padding: 0.5rem 0;
-  max-width: var(--measure);
-  font: 400 1.1875rem/1.4 var(--serif);
+  color: var(--ink);
+  text-decoration-color: transparent;
+}
+
+.writing-list a:hover {
+  color: var(--accent);
+  text-decoration-color: var(--accent);
 }
 
 .writing-list time {
-  color: var(--mist);
-  font-variant-numeric: tabular-nums;
-  white-space: nowrap;
+  flex: none;
+  color: var(--muted);
+  font: 400 0.8125rem/1.7 var(--mono);
 }
 
-/* ---------- A post: a sheet of paper on the carbon page ---------- */
+/* ---------- Work and study ---------- */
+
+.timeline {
+  margin: 1.25rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.timeline li {
+  display: grid;
+  grid-template-columns: 8.5rem 1fr;
+  gap: 1rem;
+  padding: 0.5rem 0;
+}
+
+.timeline li + li {
+  margin-top: 0.5rem;
+}
+
+.when {
+  color: var(--muted);
+  font: 400 0.8125rem/1.9 var(--mono);
+}
+
+.timeline h3 {
+  color: var(--ink);
+}
+
+.timeline h3 + p,
+.timeline h3 + p + p {
+  margin-top: 0.125rem;
+  font-size: 0.9375rem;
+  color: var(--muted);
+}
+
+/* ---------- The colophon: a receipt for the page itself ---------- */
+
+.colophon {
+  margin-top: var(--gap);
+  padding: 1.75rem clamp(1.25rem, 5vw, 2.5rem) 2rem;
+  border-top: 2px dotted var(--seam);
+  border-radius: 0 0 4px 4px;
+}
+
+.colophon-mail {
+  margin-top: 0.25rem;
+}
+
+.colophon-updated {
+  margin-top: 1.5rem;
+  color: var(--muted);
+  font: 400 0.8125rem/1.6 var(--mono);
+}
+
+
+/* Posts reuse the same small footer. */
+.foot-mail {
+  margin-top: 0.25rem;
+}
+
+.foot-links {
+  display: flex;
+  gap: 1.25rem;
+  margin: 0.5rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.foot-small {
+  margin-top: 2rem;
+  font-size: 0.875rem;
+  color: var(--muted);
+}
+
+/* ---------- Posts ---------- */
 
 .post-bar {
-  justify-content: flex-start;
-  padding-bottom: 1.25rem;
-}
-
-/* The page's light focus ring is too faint on paper; inside a post it uses the deeper stamp red. */
-.post :focus-visible {
-  outline-color: var(--stamp);
+  margin-bottom: 3rem;
 }
 
 .home-link {
   display: inline-block;
   min-height: 44px;
   line-height: 44px;
-  font: 700 1.0625rem/44px var(--serif);
-}
-
-.post {
-  max-width: calc(var(--measure) + 6rem);
-  margin: 0 auto clamp(3rem, 8vw, 5rem);
-  padding: clamp(1.75rem, 6vw, 3.5rem) clamp(1.25rem, 6vw, 3rem);
-  background: var(--paper);
+  margin-top: -0.625rem;
   color: var(--ink);
-  border-radius: 4px;
-  font: 400 1.0625rem/1.7 var(--serif);
+  font-weight: 600;
+  text-decoration: none;
 }
 
-.post > * {
-  max-width: var(--measure);
-  margin-left: auto;
-  margin-right: auto;
+.home-link:hover {
+  text-decoration: underline;
 }
 
 .post-head {
-  padding-bottom: 1.5rem;
   margin-bottom: 2rem;
-  border-bottom: 1px dashed var(--line);
 }
 
 .post-date {
-  font: 400 0.875rem/1.4 var(--mono);
-  color: var(--stamp);
+  font-size: 0.9375rem;
+  color: var(--muted);
 }
 
 .post h1 {
-  margin-top: 0.5rem;
-  font-size: clamp(1.75rem, 4.5vw, 2.5rem);
-  line-height: 1.15;
-  letter-spacing: -0.01em;
+  margin-top: 0.25rem;
   color: var(--ink);
+  font-size: 1.5rem;
+  font-weight: 600;
+  line-height: 1.3;
+  text-wrap: balance;
 }
 
 .post h2,
 .post h3,
 .post h4 {
-  margin-top: 2.25rem;
-  line-height: 1.25;
+  margin-top: 2.5rem;
   color: var(--ink);
+  font-weight: 600;
+  line-height: 1.4;
 }
 
 .post h2 {
-  font-size: 1.5rem;
+  font-size: 1.125rem;
 }
 
-.post h3 {
-  font-size: 1.25rem;
+.post h3,
+.post h4 {
+  font-size: 1rem;
 }
 
 .post p,
@@ -660,22 +651,21 @@ main,
 .post pre,
 .post table,
 .post blockquote {
-  margin-top: 1rem;
+  margin-top: 1.125rem;
+}
+
+.post ul,
+.post ol {
+  padding-left: 1.25rem;
 }
 
 .post li + li {
   margin-top: 0.375rem;
 }
 
-.post a {
-  color: var(--stamp);
-  text-decoration-thickness: 1px;
-  text-underline-offset: 0.15em;
-}
-
 .post code {
   font: 400 0.875em/1.5 var(--mono);
-  background: var(--thermal);
+  background: var(--tray);
   padding: 0.1em 0.3em;
   border-radius: 3px;
 }
@@ -683,8 +673,7 @@ main,
 .post pre {
   overflow-x: auto;
   padding: 1rem 1.125rem;
-  background: var(--thermal);
-  border: 1px solid var(--line);
+  background: var(--tray);
   border-radius: 4px;
 }
 
@@ -695,98 +684,89 @@ main,
 }
 
 .post blockquote {
+  margin-left: 0;
+  margin-right: 0;
   padding-left: 1rem;
-  border-left: 3px solid var(--stamp);
-  color: var(--ink-muted);
+  border-left: 2px solid var(--line);
+  color: var(--muted);
 }
 
 .post table {
   display: block;
   overflow-x: auto;
   border-collapse: collapse;
-  font: 400 0.9375rem/1.5 var(--sans);
+  font-size: 0.9375rem;
 }
 
 .post th,
 .post td {
   padding: 0.5rem 0.75rem;
-  border: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
   text-align: left;
   vertical-align: top;
 }
 
 .post th {
-  background: var(--thermal);
+  color: var(--ink);
+  font-weight: 600;
 }
+
+.post-page .foot {
+  margin-top: var(--gap);
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--line);
+}
+
+
 
 /* ---------- Small screens ---------- */
 
-@media (max-width: 720px) {
-  .project {
-    grid-template-columns: 1fr;
+@media (max-width: 560px) {
+  .slip h1 {
+    font-size: 1.5rem;
   }
 
-  .artifact {
-    justify-self: start;
+  .positioning {
+    font-size: 1.0625rem;
   }
 
+  .project summary {
+    grid-template-columns: 1fr auto;
+    grid-template-areas: 'name mark' 'line mark';
+  }
+
+  .p-body {
+    padding-left: 0;
+  }
+
+  .project dl,
   .timeline li {
-    grid-template-columns: 1fr;
-    gap: 0.25rem;
-  }
-}
-
-@media (max-width: 640px) {
-  :root {
-    --stub-h: 9.5rem;
-  }
-
-  .ticket {
-    grid-template-columns: 1fr;
-    grid-template-rows: auto var(--stub-h);
-    -webkit-mask:
-      radial-gradient(circle at 0 calc(100% - var(--stub-h)), #0000 var(--notch), #000 calc(var(--notch) + 0.5px)) 0 0 / 51% 100% no-repeat,
-      radial-gradient(circle at 100% calc(100% - var(--stub-h)), #0000 var(--notch), #000 calc(var(--notch) + 0.5px)) 100% 0 / 51% 100% no-repeat;
-    mask:
-      radial-gradient(circle at 0 calc(100% - var(--stub-h)), #0000 var(--notch), #000 calc(var(--notch) + 0.5px)) 0 0 / 51% 100% no-repeat,
-      radial-gradient(circle at 100% calc(100% - var(--stub-h)), #0000 var(--notch), #000 calc(var(--notch) + 0.5px)) 100% 0 / 51% 100% no-repeat;
-  }
-
-  .ticket-stub {
-    border-left: 0;
-    border-top: 2px dashed var(--line);
-    padding: 1.25rem 1.75rem;
-  }
-
-  .ticket-stub ul {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0 1.5rem;
-  }
-
-  .project dl {
     grid-template-columns: 1fr;
     gap: 0;
   }
 
   .project dd {
-    margin-bottom: 0.5rem;
+    margin-bottom: 0.375rem;
   }
+
+  .writing-list li {
+    flex-direction: column;
+    gap: 0;
+    padding: 0.5rem 0;
+  }
+
+  .slip-stub {
+    align-items: flex-end;
+  }
+
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .ticket-stub,
-  .js .stamp.is-down:not(.stamp-old) {
+  .project[open] .artifact {
+    animation: none;
+  }
+
+  a {
     transition: none;
-  }
-
-  .ticket-stub:hover,
-  .ticket-stub:focus-within {
-    transform: none;
-  }
-
-  .js .stamp:not(.stamp-old) {
-    opacity: 0.9;
-    transform: rotate(-12deg);
   }
 }
