@@ -38,7 +38,25 @@ test('loads with no outside requests and no errors', async () => {
   await context.close();
 });
 
-test('English by default, one h1, every image has a name', async () => {
+test('the name, positioning and about text sit in the main landmark', async () => {
+  const { context, page } = await open();
+  for (const sel of ['h1', '.positioning', '.intro']) {
+    assert.equal(await page.locator(`main ${sel}`).count(), 1, `${sel} is outside <main>`);
+  }
+  await context.close();
+});
+
+test('the page is in English only, with no language switch', async () => {
+  const { context, page } = await open({ locale: 'ko-KR' });
+  assert.equal(await page.getAttribute('html', 'lang'), 'en');
+  assert.equal(await page.locator('[lang]:not(html)').count(), 0);
+  assert.equal(await page.locator('[data-lang], .lang-toggle').count(), 0);
+  const hangul = await page.evaluate(() => /\p{Script=Hangul}/u.test(document.documentElement.outerHTML));
+  assert.equal(hangul, false);
+  await context.close();
+});
+
+test('one h1, every image has a name', async () => {
   const { context, page } = await open();
   assert.equal(await page.getAttribute('html', 'lang'), 'en');
   assert.equal(await page.locator('h1').count(), 1);
@@ -48,38 +66,32 @@ test('English by default, one h1, every image has a name', async () => {
   await context.close();
 });
 
-test('every English line has a Korean twin', async () => {
+test('the type is the site\'s own Plex subsets, in both weights, served from this site', async () => {
   const { context, page } = await open();
-  const orphans = await page.$$eval('body [lang="en"]', (els) =>
-    els.filter((e) => e.nextElementSibling?.getAttribute('lang') !== 'ko').map((e) => e.textContent.trim().slice(0, 40)),
-  );
-  assert.deepEqual(orphans, []);
+  await page.evaluate(() => document.fonts.ready);
+  const loaded = await page.evaluate(() => [...document.fonts].filter((f) => f.status === 'loaded').map((f) => `${f.family.replace(/"/g, '')} ${f.weight}`));
+  for (const face of ['Slip Sans 400', 'Slip Sans 600', 'Slip Mono 400']) {
+    assert.ok(loaded.includes(face), `${face} not loaded: ${loaded.join(', ')}`);
+  }
   await context.close();
 });
 
-test('toggle switches to Korean and remembers it', async () => {
-  const { context, page } = await open();
-  await page.getByRole('button', { name: '한국어로 보기' }).click();
-  assert.equal(await page.getAttribute('html', 'lang'), 'ko');
-  assert.match(await page.title(), /소프트웨어 엔지니어/);
-  assert.equal(await page.getByText('개인 시간에 만든 것들').isVisible(), true);
-  assert.equal(await page.getByText("What I've made on my own time").isVisible(), false);
-  await page.reload();
-  assert.equal(await page.getAttribute('html', 'lang'), 'ko');
-  await page.getByRole('button', { name: 'View in English' }).click();
-  assert.equal(await page.getAttribute('html', 'lang'), 'en');
-  await context.close();
-});
-
-test('a Korean browser starts in Korean', async () => {
-  const { context, page } = await open({ locale: 'ko-KR' });
-  assert.equal(await page.getAttribute('html', 'lang'), 'ko');
-  await context.close();
+test('no sideways scrolling at 320px with text enlarged to 200%', async () => {
+  {
+    const lang = 'en-US';
+    const { context, page } = await open({ viewport: { width: 320, height: 640 } });
+    await page.addStyleTag({ content: 'html { font-size: 200%; }' });
+    await page.evaluate(() => document.querySelectorAll('details').forEach((d) => { d.open = true; }));
+    const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+    assert.ok(overflow <= 0, `${lang} overflows by ${overflow}px`);
+    await context.close();
+  }
 });
 
 test('no sideways scrolling on a small phone', async () => {
-  for (const lang of ['en-US', 'ko-KR']) {
-    const { context, page } = await open({ viewport: { width: 320, height: 640 }, locale: lang });
+  {
+    const lang = 'en-US';
+    const { context, page } = await open({ viewport: { width: 320, height: 640 } });
     const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
     assert.ok(overflow <= 0, `${lang} overflows by ${overflow}px`);
     await context.close();
@@ -139,7 +151,8 @@ test('text meets WCAG AA contrast', async () => {
       }
       return rgb(getComputedStyle(document.body).backgroundColor);
     };
-    const pick = ['.intro p', '.intro p + p', '.made-note span', '.project dt span', '.when', '.foot-mail a', '.ticket h1', '.tagline span', '.admit span', '.serial', '.ticket-stub a', '.r-sub', '.r-row span', '.writing-note span', '.writing-list a', '.writing-list time'];
+    document.querySelectorAll('details').forEach((d) => { d.open = true; });
+    const pick = ['.slip h1', '.role', '.positioning', '.intro p', '.contact a', '.note', '.p-name', '.p-line', '.project p', '.project dt', '.project dd', '.r-sub', '.r-row span', '.writing-list a', '.writing-list time', '.when', '.timeline h3 + p', '.colophon p', '.colophon a', '.colophon-updated', '.made h2'];
     return pick.map((sel) => {
       const el = document.querySelector(sel);
       return { sel, fg: rgb(getComputedStyle(el).color), bg: bgOf(el) };
@@ -152,17 +165,19 @@ test('text meets WCAG AA contrast', async () => {
   await context.close();
 });
 
-test('the passport stamp lands once it scrolls into view', async () => {
+test('projects open to show what each app does and its object', async () => {
   const { context, page } = await open();
-  const stamp = page.locator('.stamp:not(.stamp-old)');
-  assert.equal(await stamp.evaluate((e) => e.classList.contains('is-down')), false);
-  await stamp.scrollIntoViewIfNeeded();
-  await page.waitForFunction(() => document.querySelector('.stamp:not(.stamp-old)').classList.contains('is-down'));
+  const first = page.locator('.project').first();
+  assert.equal(await first.locator('.p-body').isVisible(), false);
+  await first.locator('summary').click();
+  assert.equal(await first.locator('.p-body').isVisible(), true);
+  assert.equal(await first.locator('.artifact').isVisible(), true);
   await context.close();
 });
 
-test('with reduced motion the stamp is already down', async () => {
+test('with reduced motion the opened object does not move', async () => {
   const { context, page } = await open({ reducedMotion: 'reduce' });
-  assert.equal(await page.locator('.stamp:not(.stamp-old)').evaluate((e) => e.classList.contains('is-down')), true);
+  await page.locator('.project summary').first().click();
+  assert.equal(await page.locator('.project .artifact').first().evaluate((e) => getComputedStyle(e).animationName), 'none');
   await context.close();
 });

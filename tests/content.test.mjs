@@ -8,7 +8,6 @@ import { join } from 'node:path';
 const SITE = new URL('../site/', import.meta.url).pathname;
 const html = readFileSync(join(SITE, 'index.html'), 'utf8');
 const css = readFileSync(join(SITE, 'styles.css'), 'utf8');
-const js = readFileSync(join(SITE, 'main.js'), 'utf8');
 const text = html.replace(/<[^>]+>/g, ' ');
 
 test('copy has no prices, paid tiers or upsells (G1)', () => {
@@ -24,11 +23,11 @@ test('page loads no scripts, styles, fonts or images from other servers', () => 
   assert.ok(loads.length > 0);
   for (const url of loads) assert.doesNotMatch(url, /^(https?:)?\/\//, `outside resource: ${url}`);
   assert.doesNotMatch(css, /@import|url\(\s*['"]?(https?:)?\/\//, 'CSS must not pull outside files');
-  assert.doesNotMatch(js, /fetch\(|XMLHttpRequest|sendBeacon|WebSocket/, 'script must not talk to a server');
+  assert.doesNotMatch(html, /<script/i, 'the page has no scripts');
 });
 
 test('no trackers or analytics', () => {
-  assert.doesNotMatch(html + js, /gtag|google-analytics|googletagmanager|plausible|umami|segment|mixpanel|amplitude|hotjar/i);
+  assert.doesNotMatch(html, /gtag|google-analytics|googletagmanager|plausible|umami|segment|mixpanel|amplitude|hotjar/i);
 });
 
 test('every local file the page references exists', () => {

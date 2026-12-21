@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Voice Control: the accessible name has to start with what you see · Chang Won Choi</title>
   <meta name="description" content="Voice Control users tap a button by saying what they see. When the accessible name says something else, the command fails. How I fixed it in three languages.">
-  <meta name="theme-color" content="#24304d">
+  <meta name="theme-color" content="#fdfdfc">
   <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
   <meta property="og:type" content="article">
   <meta property="og:title" content="Voice Control: the accessible name has to start with what you see">
@@ -18,7 +18,8 @@
 <body class="post-page">
   <a class="skip" href="#post">Skip to the post</a>
 
-  <header class="bar post-bar">
+  <div class="page">
+  <header class="post-bar">
     <a class="home-link" href="../../">Chang Won Choi</a>
   </header>
 
@@ -28,73 +29,43 @@
         <p class="post-date"><time datetime="2026-12-08">8 December 2026</time></p>
         <h1>Voice Control: the accessible name has to start with what you see</h1>
       </header>
-<p>An earlier post gave every button in my React Native timer a name, a role and a state, so a screen
-reader could read it. This time I looked at the same buttons from another side. Not someone listening to
-the screen, but someone talking to it.</p>
-<p>Voice Control on iOS and Voice Access on Android let you use a phone without touching it. You look at
-the screen and say &quot;Tap Log&quot;. The system finds the control called &quot;Log&quot; and taps it. The name it looks
-for is the accessible name. In React Native that is the <code>accessibilityLabel</code>, or the visible text when
-there is no label.</p>
-<p>That works until the two disagree. A screen reader user may never see the visible text, so a label
-written for them can say anything that helps. A Voice Control user sees the screen and says what is on
-it. If the label says something else, nothing happens.</p>
+<p>In an earlier post, I added a name, role, and state to every button in my React Native timer so screen readers could announce them. Next, I checked the same buttons for voice navigation.</p>
+<p>Voice Control on iOS and Voice Access on Android let you operate a phone by voice. If you look at the screen and say &quot;Tap Log&quot;, the system matches that against the control&#39;s accessible name (its <code>accessibilityLabel</code>, or its visible text when no label is set).</p>
+<p>Problems happen when the visible text and the accessible name do not match. A screen reader user relies on the accessible name alone, while a Voice Control user reads the visible label aloud. If <code>accessibilityLabel</code> uses different wording, the voice command fails.</p>
 <h2>The rule</h2>
-<p>WCAG has a success criterion for exactly this: 2.5.3 Label in Name, Level A. When a control has a
-visible text label, its accessible name must contain that text. The W3C&#39;s explanation of the criterion
-goes one step further. It recommends putting the visible text at the start of the name.</p>
-<p>In practice that gives three rules:</p>
+<p>WCAG 2.5.3 (Label in Name, Level A) requires a control&#39;s accessible name to contain its visible text label. The W3C guidance also recommends placing the visible text at the start of the accessible name.</p>
+<p>In practice, I followed three rules:</p>
 <ul>
-<li>The accessible name starts with the visible words.</li>
-<li>Extra context goes after them, or in a hint.</li>
-<li>A button that shows only a symbol or an icon keeps a spoken name. There is no word on screen to match.</li>
+<li>Start the accessible name with the visible words.</li>
+<li>Put extra context after the visible words, or in an accessibility hint.</li>
+<li>Keep a spoken accessible name on icon-only or symbol-only buttons, since they have no visible words to match.</li>
 </ul>
 <h2>What I found</h2>
-<p>Ticktape, my focus timer, runs in English, Korean and Japanese. I went through every <code>Pressable</code> and
-touchable and wrote down each one whose visible text differed from its label. Three had a real mismatch.</p>
-<p><strong>The quick duration chips.</strong> The manual log screen has six chips for common lengths. They showed
-<code>15m</code>, <code>30m</code>, <code>45m</code>, <code>1h</code>, <code>1.5h</code> and <code>2h</code>. Their labels were &quot;15 MIN&quot; up to &quot;120 MIN&quot;. Someone who says
-&quot;Tap 2h&quot; is saying exactly what they see, and there is no control by that name. The chips were also the
-same in every language, so Korean and Japanese users saw an English abbreviation.</p>
-<p><strong>The log button.</strong> The home screen header has a small button that reads <code>+ Log</code>. Its label was the log
-screen&#39;s title, &quot;Log time&quot;. In English that works, because the name starts with &quot;Log&quot;. In Korean the
-button shows <code>+ 기록</code> and the label was <code>직접 기록</code>, so the visible word came second. In Japanese the
-button shows <code>+ 記録</code> and the label was <code>手入力</code>, which doesn&#39;t contain it at all.</p>
-<p><strong>The per-day Z button.</strong> The receipt list has a small <code>Z</code> beside each day, which opens that day&#39;s
-report. Its label was the report name plus the day: &quot;Z-REPORT, Yesterday&quot;. Again, English starts with
-Z. The Korean name (<code>오늘 정산</code>) and the Japanese one (<code>本日の精算</code>) don&#39;t.</p>
-<p>Two of the three bugs only existed outside English. If I had checked only the English build, I would
-have called the app done.</p>
+<p>Ticktape supports English, Korean, and Japanese. I checked every <code>Pressable</code> and touchable whose visible text differed from its <code>accessibilityLabel</code> and found three mismatches.</p>
+<p><strong>Quick duration chips.</strong> The manual log screen has six preset chips showing <code>15m</code>, <code>30m</code>, <code>45m</code>, <code>1h</code>, <code>1.5h</code>, and <code>2h</code>, while their accessible labels were &quot;15 MIN&quot; through &quot;120 MIN&quot;. Saying &quot;Tap 2h&quot; would not match &quot;120 MIN&quot;. The chips also displayed English abbreviations in Korean and Japanese.</p>
+<p><strong>The log button.</strong> The home screen header has a small button labeled <code>+ Log</code> whose accessible name was the log screen&#39;s title, &quot;Log time&quot;. That worked in English because the name starts with &quot;Log&quot;. In Korean, the button shows <code>+ 기록</code> while the label was <code>직접 기록</code>, putting the visible word second. In Japanese, the button shows <code>+ 記録</code> while the label was <code>手入力</code>, which does not contain the visible word at all.</p>
+<p><strong>The per-day Z button.</strong> The receipt list shows a small <code>Z</code> button beside each day to open that day&#39;s report. Its accessible name was the report title plus the day (&quot;Z-REPORT, Yesterday&quot;). That starts with Z in English, while the Korean name (<code>오늘 정산</code>) and Japanese name (<code>本日の精算</code>) did not.</p>
+<p>Two of the three mismatches only appeared in Korean and Japanese, so checking only the English build would have missed them.</p>
 <h2>The fixes</h2>
-<p>The chips were the simplest case, because the visible text and the name can be the same string. Before,
-each chip had a label and a separate display string:</p>
+<p>The chips were the simplest case because the visible text and the accessible name can be the same string. Before, each chip had a separate label and display string:</p>
 <pre><code class="language-tsx">accessibilityLabel={`${q} ${t(&#39;min&#39;)}`}
 // ...
 &lt;Text style={[styles.chipText, minutes === q &amp;&amp; { color: colors.white }]}&gt;{q &gt;= 60 ? `${q / 60}h` : `${q}m`}&lt;/Text&gt;
 </code></pre>
-<p>After, there is one localized message, <code>quickMin</code>, and no <code>accessibilityLabel</code> at all:</p>
+<p>I replaced both with a single localized string, <code>quickMin</code>, and removed <code>accessibilityLabel</code>:</p>
 <pre><code class="language-tsx">&lt;Text style={[styles.chipText, minutes === q &amp;&amp; { color: colors.white }]}&gt;{t(&#39;quickMin&#39;, { n: q })}&lt;/Text&gt;
 </code></pre>
-<p><code>quickMin</code> is <code>{n} min</code> in English, <code>{n}분</code> in Korean and <code>{n}分</code> in Japanese. With no label set, the
-visible text is the name. The two can&#39;t drift apart, because there is only one string. The cost is
-width: <code>2h</code> became <code>120 min</code>. That seems a fair trade for a chip you can say out loud.</p>
-<p>For the log button, the <code>+</code> is decoration and isn&#39;t worth saying. A new key, <code>logShortLabel</code>, is
-&quot;Log time&quot;, &quot;기록 추가&quot; and &quot;記録を追加&quot;. Each starts with the visible word, and the rest (&quot;time&quot;, or
-&quot;add&quot;) gives a little meaning after it.</p>
-<p>The Z button keeps its context, because the list has one Z per day. Several buttons called just &quot;Z&quot;
-would be impossible to tell apart. A new key, <code>zDayLabel</code>, puts the visible letter first and the day
-after: <code>Z-REPORT, {day}</code>, <code>Z 정산, {day}</code> and <code>Z 精算, {day}</code>.</p>
+<p><code>quickMin</code> renders as <code>{n} min</code> in English, <code>{n}분</code> in Korean, and <code>{n}分</code> in Japanese. Without a separate <code>accessibilityLabel</code>, the visible text is the accessible name, so they cannot diverge. The trade-off is width (<code>2h</code> became <code>120 min</code>), which is acceptable so the visible label works with voice commands.</p>
+<p>For the log button, the <code>+</code> is decorative. I added a <code>logShortLabel</code> string (&quot;Log time&quot;, &quot;기록 추가&quot;, and &quot;記録を追加&quot;) so each accessible name starts with the visible word followed by the extra context (&quot;time&quot; or &quot;add&quot;).</p>
+<p>The Z button still needs the day in its name so multiple buttons in the list stay distinguishable. I added a <code>zDayLabel</code> key that puts <code>Z</code> first and the day after: <code>Z-REPORT, {day}</code>, <code>Z 정산, {day}</code>, and <code>Z 精算, {day}</code>.</p>
 <p>Some controls stayed as they were:</p>
 <ul>
-<li>The <code>−</code> and <code>+</code> steppers beside the minutes read-out keep their labels, &quot;-5 MIN&quot; and &quot;+5 MIN&quot;. There
-is no word on them to match.</li>
-<li>The proof shot button shows <code>Proof shot +</code> before a photo and <code>Proof shot ✓</code> after. Its name is
-&quot;Proof shot&quot;, the visible words without the symbol, and the check mark is reported as a selected
-state.</li>
-<li>Icon-only buttons, like settings and back, keep their spoken names.</li>
+<li>The <code>−</code> and <code>+</code> steppers beside the minutes readout keep their labels, &quot;-5 MIN&quot; and &quot;+5 MIN&quot;, because they have no visible words to match.</li>
+<li>The proof shot button displays <code>Proof shot +</code> before a photo and <code>Proof shot ✓</code> after. Its accessible name is &quot;Proof shot&quot; without the symbol, and the check mark is exposed as the <code>selected</code> state.</li>
+<li>Icon-only buttons, such as settings and back, keep their spoken names.</li>
 </ul>
 <h2>Testing it</h2>
-<p>The tests render each screen in each language and find the button by role and name, the way assistive
-tech sees it. For the chips, the test also checks that the same text is on screen:</p>
+<p>My tests render each screen in all three languages and query buttons by role and accessible name. For the duration chips, the test also verifies that the exact same string is visible on screen:</p>
 <pre><code class="language-tsx">it.each(QUICK_CHIP_CASES)(&#39;voice control (%s): log quick chips show and speak the exact same label&#39;, async (locale, labels) =&gt; {
   // Arrange / Act
   await renderScreen(&lt;Log /&gt;, locale);
@@ -106,34 +77,23 @@ tech sees it. For the chips, the test also checks that the same text is on scree
   }
 });
 </code></pre>
-<p>For the log button, the test finds the visible <code>+ 기록</code> text and a button named <code>기록 추가</code>, on both
-screens where it appears. For the Z button, it matches the name against <code>/^Z 정산, /</code>, so the letter has
-to come first.</p>
-<p>These tests pin the pairs I fixed. They don&#39;t check the rule in general. A new button with a label that
-starts with a different word would pass, unless I write a test for it too.</p>
+<p>For the log button, the test checks for the visible <code>+ 기록</code> text and a button named <code>기록 추가</code> on both screens where it appears. For the Z button, it matches the name against <code>/^Z 정산, /</code> so the letter stays first.</p>
+<p>These tests only cover the buttons I updated. A new button with a mismatched label would still pass unless I add a test for it or run a general check.</p>
 <h2>A related check</h2>
-<p>I also keep a small ESLint 9 rule, <code>eslint-plugin-pressable-a11y</code>, open source on my
-<a href="https://github.com/chang-won-choi">GitHub</a>. It checks one thing: every <code>Pressable</code> or <code>Touchable</code> sets
-<code>accessibilityRole</code> or <code>role</code>, or opts out with <code>accessible={false}</code>. It doesn&#39;t look at labels or
-visible text. It would not have caught any of the bugs in this post, because every one of these buttons
-already had a role.</p>
-<p>Could a lint rule check label in name? Not well, in this app. Most labels are <code>t(&#39;someKey&#39;)</code>, and the
-text behind the key depends on the language. A rule would have to read the message files and compare
-three languages. For now, a written list of every mismatch and the screen tests are the check.</p>
+<p>I maintain an ESLint 9 rule, <code>eslint-plugin-pressable-a11y</code>, on my <a href="https://github.com/chang-won-choi">GitHub</a>. It checks that every <code>Pressable</code> or <code>Touchable</code> sets <code>accessibilityRole</code> or <code>role</code>, or opts out with <code>accessible={false}</code>. Because it does not inspect labels or visible text, it would not have caught the bugs in this post.</p>
+<p>Checking label-in-name with a static lint rule is difficult here because most strings come from <code>t(&#39;someKey&#39;)</code> across three translation files. For now, I rely on auditing each control and covering them in screen tests.</p>
 <h2>What I haven&#39;t checked</h2>
-<p>The tests read the accessibility tree. They don&#39;t prove that Voice Control hears &quot;Tap 120 min&quot; or
-&quot;Tap Z&quot; the way I expect, in each language. That needs a phone with Voice Control on and a person saying
-the commands. Until then, I know the names are right. I don&#39;t yet know that every command works.</p>
+<p>These tests only inspect the accessibility tree. They do not verify that Voice Control recognizes spoken commands like &quot;Tap 120 min&quot; or &quot;Tap Z&quot; in each language, so I still need to test the commands on a physical phone with Voice Control enabled.</p>
 <h2>A short checklist</h2>
 <ul>
-<li>For each control with visible text, read the text out loud. Is it the start of the accessible name?</li>
-<li>If you don&#39;t need a separate label, don&#39;t set one. Let the visible text be the name.</li>
+<li>Check that every control&#39;s accessible name starts with its visible text.</li>
+<li>Omit <code>accessibilityLabel</code> when the visible text is already sufficient.</li>
 <li>When the name must say more, put the visible words first and the extra context after.</li>
 <li>Build the visible text and the name from the same message, with a placeholder for numbers.</li>
-<li>Check every language, not only the one you write in.</li>
+<li>Check every supported language.</li>
 <li>Keep spoken names on symbol-only and icon-only buttons.</li>
-<li>Report selected or busy as state, not as a symbol in the name.</li>
-<li>Then say the commands to a real phone.</li>
+<li>Expose selected and busy states through <code>accessibilityState</code> instead of symbols in the label.</li>
+<li>Test the voice commands on a physical phone.</li>
 </ul>
 
     </article>
@@ -147,5 +107,6 @@ the commands. Until then, I know the names are right. I don&#39;t yet know that 
     </ul>
     <p class="foot-small">This page has no trackers and loads nothing from other servers.</p>
   </footer>
+  </div>
 </body>
 </html>
