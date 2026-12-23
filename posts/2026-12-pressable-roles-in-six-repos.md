@@ -3,10 +3,10 @@ title: "What a small lint rule found in six React Native projects"
 date: 2026-12-23
 draft: true
 tags: [react-native, accessibility, eslint, open-source]
-summary: "I ran my ESLint rule for missing button roles on five open-source apps and one component library, then read 83 of the reports by hand."
+summary: "I ran my ESLint rule for missing button roles on five open-source apps and one component library, then checked 83 of the reports against the source."
 notes_for_the_owner: >
-  Claude ran the comparison and sorted the 83 reports, not you. The text says "I read". Before publishing, go through
-  them yourself or change that wording. Remove this note when you set draft to false.
+  Claude ran the comparison and sorted the 83 reports, and the text says so. If you go through them yourself first,
+  you can change that wording. Remove this note when you set draft to false.
   tests/content.test.mjs allows links only to your own profiles, so the links to exact lines fail it once this is
   published. Decide whether to allow github.com links to code.
 ---
@@ -73,9 +73,9 @@ The two plugins agree on 224 elements. The 28 that only mine reports are 4 anima
 
 ## Reading the reports
 
-A report is not the same as a problem, so I read 83 of the 252 reports from 0.2.0 in the source: all 43 outside Mattermost, and 40 picked at random from Mattermost's 209.
+A report is not the same as a problem, so 83 of the 252 reports from 0.2.0 were checked against the source: all 43 outside Mattermost, and 40 picked at random from Mattermost's 209. I had Claude, an AI model, do that sorting, with a file, line and verdict for each one.
 
-| Project | Read | Control with no role | Not a control | Unclear |
+| Project | Checked | Control with no role | Not a control | Unclear |
 |---|---|---|---|---|
 | Bluesky | 19 | 14 | 5 | 0 |
 | Jitsi Meet | 8 | 2 | 4 | 2 |
@@ -125,14 +125,14 @@ Version 0.2.0 changes two things that affect these projects:
 
 It still misses things. Rocket.Chat's [send to channel checkbox](https://github.com/RocketChat/Rocket.Chat.ReactNative/blob/66cefaf5e5c86057b69e266c85cca171ab62155a/app/containers/MessageComposer/components/SendThreadToChannel.tsx#L71) uses `Touchable` from `react-native-gesture-handler`. It has no role, and only the icon shows whether it is checked. My rule does not know that component. The established plugin reports it, and also the [tabs](https://github.com/RocketChat/Rocket.Chat.ReactNative/blob/66cefaf5e5c86057b69e266c85cca171ab62155a/app/containers/TabView/index.tsx#L31) built the same way.
 
-Wrappers are the larger gap. When I added Mattermost's `TouchableWithFeedback` to the rule's `components` option, it reported 45 more elements. Rocket.Chat's `Touch` gave 40 more. I have not read those reports, so I don't know how many are real.
+Wrappers are the larger gap. When I added Mattermost's `TouchableWithFeedback` to the rule's `components` option, it reported 45 more elements. Rocket.Chat's `Touch` gave 40 more. Those reports have not been checked, so I don't know how many are real.
 
 I also need to correct myself. I wrote earlier that the established plugin's peer range stops at ESLint 8. That is true, but when I installed it on ESLint 9.39.5 with `--legacy-peer-deps`, it gave the same reports as on 8.57.1. If you want broad coverage, start with that plugin. Mine is a stricter check of one prop.
 
 ## Limits
 
-- I read code. I did not run these apps or listen to them with VoiceOver or TalkBack.
-- I sorted the reports alone, and someone else might sort a few differently.
+- This is about source code only. Nobody ran these apps or listened to them with VoiceOver or TalkBack for this post.
+- One pass sorted the reports, and someone else might sort a few differently.
 - Counting misses is harder than counting false alarms. I only know the ones I looked for.
 - The rule sees that a role exists. It can't tell whether it is the right one.
 
