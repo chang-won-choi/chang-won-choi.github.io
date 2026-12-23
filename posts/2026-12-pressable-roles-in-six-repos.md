@@ -4,6 +4,11 @@ date: 2026-12-23
 draft: true
 tags: [react-native, accessibility, eslint, open-source]
 summary: "I ran my ESLint rule for missing button roles on five open-source apps and one component library, then read 83 of the reports by hand."
+notes_for_the_owner: >
+  Claude ran the comparison and sorted the 83 reports, not you. The text says "I read". Before publishing, go through
+  them yourself or change that wording. Remove this note when you set draft to false.
+  tests/content.test.mjs allows links only to your own profiles, so the links to exact lines fail it once this is
+  published. Decide whether to allow github.com links to code.
 ---
 
 # What a small lint rule found in six React Native projects
@@ -23,11 +28,11 @@ This is a sign-in button from [Jitsi Meet](https://github.com/jitsi/jitsi-meet/b
 
 It looks like a button because the image is a picture of one. Nothing in the code tells a screen reader that. React Native does not give a `TouchableOpacity` or a `Pressable` a role, so the developer has to add `accessibilityRole="button"`. This one also has no label, because the words are inside the image.
 
-It is an easy prop to forget. I forgot it [in my own app](../screen-readers-on-native/), and wrote an ESLint rule so I would stop. The rule had only ever been tried on my code, so I ran it on six public projects to see what it finds and where it is wrong.
+It is an easy prop to forget. I forgot it [in my own app](../screen-readers-on-native/), and wrote an ESLint rule so I would stop. The rule grew out of my own code, so I ran it on six public projects to see what it finds and where it is wrong.
 
 ## What the rule checks
 
-[eslint-plugin-pressable-a11y](https://github.com/chang-won-choi/eslint-plugin-pressable-a11y) has one rule. It looks at `Pressable` and the four `Touchable` components with a feedback style (`Opacity`, `Highlight`, `WithoutFeedback`, `NativeFeedback`) and reports any that have neither `accessibilityRole` nor `role`. It skips elements marked `accessible={false}`, and elements with spread props, since the spread may carry the role.
+[eslint-plugin-pressable-a11y](https://github.com/chang-won-choi/eslint-plugin-pressable-a11y) has one rule. It looks at `Pressable`, `TouchableOpacity`, `TouchableHighlight`, `TouchableWithoutFeedback` and `TouchableNativeFeedback`, and reports any that have neither `accessibilityRole` nor `role`. It skips elements marked `accessible={false}`, and elements with spread props, since the spread may carry the role.
 
 Version 0.1.0 is on npm. Version 0.2.0 is not released yet. Its results below come from my local copy.
 
@@ -64,7 +69,7 @@ For comparison I also ran [eslint-plugin-react-native-a11y](https://github.com/F
 
 These numbers do not rank the apps. A project that wraps its buttons in its own component gets few reports whether or not the wrapper is right.
 
-The two plugins agree on 224 elements. The 28 that only mine reports are 4 animated pressables and 24 elements that have a label or an `accessible` prop but no role. The established rule accepts those. Bluesky already uses that plugin, and nearly everything I found there has a label and a hint.
+The two plugins agree on 224 elements. The 28 that only mine reports are 4 animated pressables and 24 elements that have a label or an `accessible` prop but no role. The established rule accepts those. Bluesky already uses that plugin, and 18 of the 19 elements I found there have a label. In the other direction, the established plugin reports 5 that mine does not. I come back to two of them below.
 
 ## Reading the reports
 
@@ -79,7 +84,7 @@ A report is not the same as a problem, so I read 83 of the 252 reports from 0.2.
 | Rocket.Chat | 13 | 10 | 2 | 1 |
 | Total | 83 | 68 | 12 | 3 |
 
-The 12 false alarms are mostly backdrops, or containers that close something when you tap outside it. A button role would be wrong there. If the element should not be read at all, `accessible={false}` is the better fix, and the rule's message says so. Two of the 12 are markers in [Bluesky's focus trap](https://github.com/bluesky-social/social-app/blob/140d157345c716568df88195a1ca086d4de05570/src/components/FocusScope/index.tsx#L88), which already have a careful label, hint and action.
+The 12 false alarms are mostly backdrops, or large containers that react to a tap anywhere on them. A button role would be wrong there. If the element should not be read at all, `accessible={false}` is the better fix, and the rule's message says so. Two of the 12 are markers in [Bluesky's focus trap](https://github.com/bluesky-social/social-app/blob/140d157345c716568df88195a1ca086d4de05570/src/components/FocusScope/index.tsx#L88), which already have a careful label, hint and action.
 
 ## Two findings
 
@@ -178,4 +183,4 @@ Then, from `repos`:
 ../lint/node_modules/.bin/eslint -c ../lint/eslint.config.mjs --no-inline-config social-app
 ```
 
-Errors are the 0.1.0 column and warnings are the pressables column. Jitsi Meet shows one extra error, a parsing error in a sample config file under `doc/`. The 0.2.0 column can't be reproduced from npm until that version is released.
+Errors are the 0.1.0 column and warnings are the pressables column. For the last column, install `eslint@8.57.1` and `eslint-plugin-react-native-a11y@3.5.1` instead, turn on `has-valid-accessibility-descriptors`, and set `ESLINT_USE_FLAT_CONFIG=true`. Jitsi Meet shows one extra error, a parsing error in a sample config file under `doc/`. The 0.2.0 column can't be reproduced from npm until that version is released.
