@@ -120,34 +120,38 @@ I took this advice from the React Native docs and source code. I have not tried 
 
 ## Where the rules were wrong
 
-Four of the 456 reports that were read were wrong. Three led to changes in version 0.3.1.
+Claude found four wrong reports. Three of them came up with the version before this one and are fixed in 0.3.1, so they are not in the table. I link to the code here because the mistake was in my rules, not in the apps.
 
-**A part of an app's own component.** The role rule saw [`<OptionRow.Pressable>`](https://github.com/Expensify/App/blob/98fcb28ed728ab2100bc5a4c770febbfce62c12b/src/components/LHNOptionsList/OptionRowLHN/OptionRowLHN.tsx#L38) and asked for a role. That component sets its own role. The rule now leaves such parts alone.
+**A part of an app's own component.** The role rule saw [`<OptionRow.Pressable>`](https://github.com/Expensify/App/blob/98fcb28ed728ab2100bc5a4c770febbfce62c12b/src/components/LHNOptionsList/OptionRowLHN/OptionRowLHN.tsx#L38) in Expensify and asked for a role. That component sets its own role. The rule now leaves such parts alone.
 
-**An app's own `Pressable`.** The nested rule assumed that anything called `Pressable` is React Native's. In one app it is [a plain view with a press handler](https://github.com/tloncorp/tlon-apps/blob/8d9d2698522eed440c7199f16a3131d328ecafb1/packages/ui/src/components/Pressable.tsx), so the reason for the rule doesn't apply. That caused two wrong reports. The rule now skips an outer `Pressable` that comes from the app's own files. This has a cost: one correct report in another app went away too.
+**An app's own `Pressable`.** The nested rule assumed that anything called `Pressable` is React Native's. In tlon-apps it is [a plain view with a press handler](https://github.com/tloncorp/tlon-apps/blob/8d9d2698522eed440c7199f16a3131d328ecafb1/packages/ui/src/components/Pressable.tsx), so the reason for the rule doesn't apply. That caused two wrong reports. The rule now skips an outer `Pressable` that isn't imported from React Native or `react-native-gesture-handler`. This has a cost: a report in another app, which Claude had read as right, went away too.
 
-**A label added from outside.** This one is not fixed. A parent can add the label to its child when the app runs:
+**A label or a role added from outside.** This one is not fixed. A parent can add both to its child when the app runs. Shortened, the code in tlon-apps looks like this:
 
 ```jsx
-<ToolbarAction label="Remove attachment" onPress={remove}>
-  <Pressable accessibilityRole="button">
-    <CloseIcon />
+<ComposerAction label="Remove attachment" onPress={remove}>
+  <Pressable>
+    <Icon type="Close" />
   </Pressable>
-</ToolbarAction>
+</ComposerAction>
 ```
 
-[The parent](https://github.com/tloncorp/tlon-apps/blob/8d9d2698522eed440c7199f16a3131d328ecafb1/packages/app/ui/components/MessageInput/ComposerAction.tsx#L26) uses `cloneElement`, and the rule reads one file at a time. It still reports the child. Turn the rule off for that line.
+On iOS and Android, [`ComposerAction`](https://github.com/tloncorp/tlon-apps/blob/8d9d2698522eed440c7199f16a3131d328ecafb1/packages/app/ui/components/MessageInput/ComposerAction.tsx#L26) uses `cloneElement` to give the `Pressable` a label and a role. The rules read one file at a time, so they don't see that. The name report on this `Pressable` is the wrong one in the table. The role rule is wrong about it too, and about [a second place](https://github.com/tloncorp/tlon-apps/blob/8d9d2698522eed440c7199f16a3131d328ecafb1/packages/app/ui/components/MessageInput/ComposerModelTrigger.tsx#L54) that uses the same parent. Those two role reports are not in the sample, so the table counts them as not read. If your code does this, turn the rule off for that line.
+
+There is one more known case, from the plugin's docs. The nested rule doesn't understand `Platform.OS`, so it reports a pressable that is only drawn on the web.
+
+There may be more. Nobody has looked at the 1,124 other reports.
 
 ## What lint can't see
 
 - Whether a label is right. `accessibilityLabel="Button"` passes.
 - Whether the role is the right one, or whether a toggle says that it is on.
 - Problems inside an app's own components, unless you list them in the rule's options.
-- What was missed. Only the reports were read, so I can't say how many real problems the rules walked past.
-- How any of it sounds. For that you need a phone with VoiceOver or TalkBack turned on.
+- What was missed. Only reports were read, so I can't say how many real problems the rules didn't report.
+- What a screen reader says. For that you need a phone with VoiceOver or TalkBack turned on.
 
-If you want to start somewhere in your own app, search for the close icon. Then turn the screen reader on and try to leave every sheet you can open.
+If you want to check your own app, the icon buttons that close something are a good place to start. Then turn on the screen reader and try to close every sheet.
 
 ## The apps
 
-Linted at these commits, tests and stories left out: [artsy/eigen](https://github.com/artsy/eigen/tree/40f55ff4f0fbe1f7270660c36d75646bd8f1b5ae), [bluesky-social/social-app](https://github.com/bluesky-social/social-app/tree/aeda0446c1432be21d2fa3443fd268b05fe0babf), [BlueWallet](https://github.com/BlueWallet/BlueWallet/tree/f6216f99f222deae10d4ede01a4e15b6a4cd8dd8), [Expensify/App](https://github.com/Expensify/App/tree/98fcb28ed728ab2100bc5a4c770febbfce62c12b), [LNReader](https://github.com/lnreader/lnreader/tree/588045494b572e938ad25b6d186f161b5e39f6de), [mattermost-mobile](https://github.com/mattermost/mattermost-mobile/tree/0c1c7f3102c7a8be1d50f1de289d14efb6ae353c), [Notesnook](https://github.com/streetwriters/notesnook/tree/193d9549f2df3d1a05d803c7d1e4c6724bf3cb60), [PocketPal AI](https://github.com/a-ghorbani/pocketpal-ai/tree/ae0e943826e4fb50248a78fab2707c66bf660ac5), [Rainbow](https://github.com/rainbow-me/rainbow/tree/15d81a078e5fd1b657035377b75171a429acfe1c), [Rocket.Chat.ReactNative](https://github.com/RocketChat/Rocket.Chat.ReactNative/tree/1d3e563c03bb2b0d1483b87281130e40c4eb467a), [Streamyfin](https://github.com/streamyfin/streamyfin/tree/2996f27d029cba7a0d34643ae1a9be335b7ca235), [tlon-apps](https://github.com/tloncorp/tlon-apps/tree/8d9d2698522eed440c7199f16a3131d328ecafb1), [ZEUS](https://github.com/ZeusLN/zeus/tree/da21b77cc6139a2f9f15d350839526205837516e). The table shows version 0.3.0, before the fixes above.
+These are the commits that were linted: [artsy/eigen](https://github.com/artsy/eigen/tree/40f55ff4f0fbe1f7270660c36d75646bd8f1b5ae), [bluesky-social/social-app](https://github.com/bluesky-social/social-app/tree/aeda0446c1432be21d2fa3443fd268b05fe0babf), [BlueWallet](https://github.com/BlueWallet/BlueWallet/tree/f6216f99f222deae10d4ede01a4e15b6a4cd8dd8), [Expensify/App](https://github.com/Expensify/App/tree/98fcb28ed728ab2100bc5a4c770febbfce62c12b), [LNReader](https://github.com/lnreader/lnreader/tree/588045494b572e938ad25b6d186f161b5e39f6de), [mattermost-mobile](https://github.com/mattermost/mattermost-mobile/tree/0c1c7f3102c7a8be1d50f1de289d14efb6ae353c), [Notesnook](https://github.com/streetwriters/notesnook/tree/193d9549f2df3d1a05d803c7d1e4c6724bf3cb60), [PocketPal AI](https://github.com/a-ghorbani/pocketpal-ai/tree/ae0e943826e4fb50248a78fab2707c66bf660ac5), [Rainbow](https://github.com/rainbow-me/rainbow/tree/15d81a078e5fd1b657035377b75171a429acfe1c), [Rocket.Chat.ReactNative](https://github.com/RocketChat/Rocket.Chat.ReactNative/tree/1d3e563c03bb2b0d1483b87281130e40c4eb467a), [Streamyfin](https://github.com/streamyfin/streamyfin/tree/2996f27d029cba7a0d34643ae1a9be335b7ca235), [tlon-apps](https://github.com/tloncorp/tlon-apps/tree/8d9d2698522eed440c7199f16a3131d328ecafb1), [ZEUS](https://github.com/ZeusLN/zeus/tree/da21b77cc6139a2f9f15d350839526205837516e).
