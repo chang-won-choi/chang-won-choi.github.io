@@ -3,56 +3,67 @@ title: "What three lint rules found in 13 open-source React Native apps"
 date: 2026-12-23
 draft: true
 tags: [react-native, accessibility, eslint, open-source]
-summary: "Three ESLint rules for React Native buttons, run on 13 open-source apps: the patterns that came up most, and where the rules were wrong."
+summary: "Three ESLint rules for React Native buttons, run on 13 open-source apps. An AI read 453 of the 1,577 reports. The patterns that came up most, and where the rules were wrong."
 ---
 
 # What three lint rules found in 13 open-source React Native apps
 
-Picture a row of playback buttons: previous, play, stop, next. On screen, the icons explain everything. In code, each one can look like this:
+Here is a button with only an icon in it:
 
 ```jsx
-<TouchableOpacity onPress={playNext}>
+<Pressable onPress={playNext}>
   <NextIcon />
-</TouchableOpacity>
+</Pressable>
 ```
 
-A screen reader has very little to work with here. There is no text to read and no label. Nothing says it is a button either, because React Native does not give a `TouchableOpacity` or a `Pressable` a role. With both added, the same button is clear:
+This code gives a screen reader very little. There is no text and no label. Nothing says it is a button either, because React Native does not give a `Pressable` or a `TouchableOpacity` a role. Two props fill the gap:
 
 ```jsx
-<TouchableOpacity
+<Pressable
   accessibilityRole="button"
   accessibilityLabel="Next track"
   onPress={playNext}
 >
   <NextIcon />
-</TouchableOpacity>
+</Pressable>
 ```
 
-I maintain a small ESLint plugin, [eslint-plugin-pressable-a11y](https://github.com/chang-won-choi/eslint-plugin-pressable-a11y), that looks for this kind of gap. I wanted to know what it finds in real apps, and how often it is wrong. So it was run on 13 open-source ones.
+I maintain a small ESLint plugin, [eslint-plugin-pressable-a11y](https://github.com/chang-won-choi/eslint-plugin-pressable-a11y), that looks for this kind of gap. I wanted to know what it reports in real apps, and how often it is wrong. So I had Claude, an AI assistant, run version 0.3.1 on 13 open-source apps and compare the reports with the source code.
+
+The rules made 1,577 reports. **Claude read 453 of them. No person has checked its verdicts.** The other 1,124 were not read by anyone, and 28 of the 453 stayed unclear. Nobody ran these apps or tried them with VoiceOver or TalkBack for this post. So the findings are about code, and a device may behave differently.
 
 ## How this was done
 
-The plugin has three rules:
+The plugin looks at `Pressable` and the `Touchable` components. It has three rules:
 
-- `pressable-role`: every pressable has a role, such as button or link.
-- `pressable-name`: a pressable with only an icon or an image inside has a label.
-- `no-nested-pressables`: no pressable sits inside another one.
+- `pressable-role`: every pressable has a role, such as button or link, unless it is hidden from screen readers or marked `accessible={false}`.
+- `pressable-name`: a pressable has a label when there are no words inside it, only an icon, an image or nothing at all.
+- `no-nested-pressables`: no pressable sits inside another one, or inside a view marked `accessible`. This one is about iOS only.
 
-Claude, an AI assistant, ran the rules and read the reports against the source code. **No person has checked its verdicts, and nobody ran these apps or listened to them with VoiceOver or TalkBack for this post.** The findings are about code, and a device may behave differently.
+Some limits of the rules matter for the numbers. The rules stay silent when they can't tell, for example when props are spread. They don't look inside an app's own button component unless you list it in the options. And a missing prop in a list row counts once, however many rows the screen shows.
 
-Three of the rules' limits matter for the numbers. The rules stay silent when they can't tell, for example when props are spread. They don't look inside an app's own button component. And one missing prop in a list row counts once, however many rows the screen shows.
+The rules ran with the recommended settings on the `.js`, `.jsx` and `.tsx` files in each repository, 13,037 in all. Tests, mocks, stories, end-to-end test folders and build output were left out by their paths. Comments that turn lint rules off were ignored. Two more projects were looked at and left out: jellyfin-ios, which had 41 files and no reports, and podverse-rn, whose last commit was in April 2025.
 
-Not every report was read. For roles and names it was up to 25 per app: the first 25 for names, and 25 spread over the list for roles. All the nested ones were read. That is not a random sample, so please don't stretch the shares to every report.
+Claude read the reports like this:
 
-| Rule | Reports | Read | Right | Wrong | Unclear |
-|---|---|---|---|---|---|
-| `pressable-role` | 1,253 | 256 | 240 | 1 | 15 |
-| `pressable-name` | 286 | 159 | 146 | 1 | 12 |
-| `no-nested-pressables` | 41 | 41 | 38 | 2 | 1 |
+- **Roles:** up to 25 per app, spread evenly over the list. In tlon-apps the 25 came from 99 of its 143 role reports. The other 44 turned up later, when a mistake in the first count was fixed, and none of them were read.
+- **Names:** the first 25 per app, in file order. That was all of them except in three apps.
+- **Nested:** all of them.
 
-"Unclear" is mostly test screens, focus helpers, and pressables with no press handler.
+This is not a random sample, so the shares below don't hold for the reports nobody read.
 
-These are apps that people build in the open, and that is the only reason anyone can check them. Almost all of them already set roles and labels in places. I'm not listing counts per app, because they would mostly show how each project organizes its buttons.
+| Rule | Reports | Read by the AI | It said right | It said wrong | Unclear | Not read |
+|---|---|---|---|---|---|---|
+| `pressable-role` | 1,252 | 255 | 240 | 0 | 15 | 997 |
+| `pressable-name` | 287 | 160 | 147 | 1 | 12 | 127 |
+| `no-nested-pressables` | 38 | 38 | 37 | 0 | 1 | 0 |
+| Total | 1,577 | 453 | 424 | 1 | 28 | 1,124 |
+
+"Right" means that, in Claude's reading, the code at that line has the gap the rule describes. It doesn't mean that anyone saw a problem on a phone. It also includes 17 role reports on backdrops, where adding a role is usually not the best fix. If you count those as false alarms, 223 of the 255 are right.
+
+Half of the unclear ones are buttons on test and development screens. The rest are mostly focus guards, containers, and pressables with no press handler.
+
+The numbers don't say which app is better, so I'm not listing them per app. An app that wraps its buttons in its own component gets few reports, whether or not that component is right. I also don't link to the code behind the patterns below, because nobody has checked those reports by hand. The examples are made up.
 
 ## The patterns
 
