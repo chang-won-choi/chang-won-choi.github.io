@@ -700,6 +700,8 @@ a:hover {
 
 .post th,
 .post td {
+  /* Wide tables scroll sideways; without this, numbers and names split in the middle on a phone. */
+  overflow-wrap: normal;
   padding: 0.5rem 0.75rem;
   border-bottom: 1px solid var(--line);
   text-align: left;
