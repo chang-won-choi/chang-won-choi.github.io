@@ -67,36 +67,56 @@ The numbers don't say which app is better, so I'm not listing them per app. An a
 
 ## The patterns
 
-**A control with no role.** This is the most common one: 223 of the 240 correct role reports. Often the text inside gives it a name, so a screen reader can read "Save" but isn't told that it is a button. In 21 of the 223, someone had already written a label and only the role was missing.
+The counts here are only from the reports that Claude read and called right.
 
-**An icon with no label.** Of the 146 correct name reports, 126 are a lone icon. The cross that closes, clears or removes something came up 22 times, in 8 apps. Playback and volume buttons came up 12 times. [One row of playback buttons](https://github.com/streamyfin/streamyfin/blob/2996f27d029cba7a0d34643ae1a9be335b7ca235/app/%28auth%29/%28tabs%29/%28more%29/sessions/index.tsx#L253-L350) shows how easy this is to miss, since the icons are so familiar to the eye.
+**A control with no role.** This is the most common one: 223 of the 240 role reports. In 21 of them the code already had a label, and only the role was missing. In 33 both were missing.
 
-**A backdrop that closes a sheet.** The dimmed area behind a sheet is often a pressable with nothing inside. It showed up in 17 of the correct role reports and 12 of the name reports. "Button" is usually the wrong fix here. If the sheet has its own close button, the backdrop can be hidden:
+**An icon with no label.** Of the 147 name reports, 126 are on a pressable with only an icon. In 22 of them, across 8 apps, the icon is a cross that closes, clears or removes something. Playback and volume buttons came up 12 times, in 2 apps.
+
+The rules accept `role` and `aria-label` too. Use `role` only on a `Pressable`, though. In the React Native source I checked (0.89.1), the `Touchable` components don't pass it on, and the rule doesn't warn about that.
+
+**A backdrop that closes a sheet.** The dimmed area behind a sheet is often a pressable with no words in it. It showed up in 17 role reports and 13 name reports. Some backdrops got both, so that is 21 backdrops in all.
+
+If the sheet has its own close button, the backdrop can be hidden from screen readers. It should sit next to the sheet, not around it:
 
 ```jsx
-<Pressable accessible={false} onPress={close} style={styles.backdrop} />
+<View style={StyleSheet.absoluteFill}>
+  <Pressable aria-hidden onPress={close} style={StyleSheet.absoluteFill} />
+  <View accessibilityViewIsModal style={styles.sheet}>
+    <Pressable accessibilityRole="button" onPress={close}>
+      <Text>Close</Text>
+    </Pressable>
+    {children}
+  </View>
+</View>
 ```
 
-On Android, check this on a device. A view that handles taps can still take focus there.
+`aria-hidden` covers both platforms: React Native turns it into `accessibilityElementsHidden` on iOS and `importantForAccessibility="no-hide-descendants"` on Android. It hides everything inside as well, so never put it on something that holds the sheet. `accessible={false}` also satisfies the rules, but it is not enough on Android. A `Pressable` stays clickable there, so TalkBack may still stop on it.
 
-**A button inside a button.** React Native makes each pressable one accessibility element, and [its docs](https://reactnative.dev/docs/accessibility) say VoiceOver does not support nested ones. Half of the 38 correct reports are a small control inside a card, row or bar that can be pressed too:
+The screen behind the sheet needs hiding too. [`accessibilityViewIsModal`](https://reactnative.dev/docs/accessibility#accessibilityviewismodal-ios) is for iOS only, and it hides only the siblings of the view it is on. On Android, put `importantForAccessibility="no-hide-descendants"` on the view that holds the screen behind, while the sheet is open.
+
+If the backdrop is the only way to close the sheet, don't hide it. Give it a role and a label such as "Close".
+
+**A button inside a button.** React Native makes each pressable one accessibility element by default, and [its docs](https://reactnative.dev/docs/accessibility#accessible) say that VoiceOver doesn't allow nested ones. On Android, they say, TalkBack may focus the parent instead. Of the 37 nested reports, 18 are a small control inside a card, row or bar that can be pressed too:
 
 ```jsx
-<Pressable accessibilityRole="button" onPress={openCall}>
-  <Text>Call with Sam</Text>
+<Pressable accessibilityRole="button" onPress={openRecipe}>
+  <Text>Tomato soup</Text>
   <Pressable
     accessibilityRole="button"
-    accessibilityLabel="Leave call"
-    onPress={leave}
+    accessibilityLabel="Save recipe"
+    onPress={saveRecipe}
   >
-    <HangUpIcon />
+    <HeartIcon />
   </Pressable>
 </Pressable>
 ```
 
-By those docs, a VoiceOver user can open the call from here but can't leave it. [This call bar](https://github.com/mattermost/mattermost-mobile/blob/0c1c7f3102c7a8be1d50f1de289d14efb6ae353c/app/products/calls/components/current_call_bar/current_call_bar.tsx#L217) has that shape. The fix is to put the two side by side, inside a plain `View`.
+Going by those docs, VoiceOver may not reach the save button. There are two ways to fix it. One is to put the two pressables side by side inside a plain `View`. The other keeps the row as it is and offers "Save recipe" on the outer pressable, with [`accessibilityActions` and `onAccessibilityAction`](https://reactnative.dev/docs/accessibility#accessibility-actions). Those work on both platforms.
 
-The other half have a wrapper that only catches taps, such as a backdrop drawn around the whole sheet. Nobody thinks of that wrapper as a button, but it can hide everything in the sheet. `accessible={false}` on the wrapper is enough for VoiceOver.
+The other 19 sit inside a wrapper that only catches taps, for example a backdrop drawn around the whole sheet. The better fix is the layout above, with the backdrop next to the sheet. If the wrapper has to stay, `accessible={false}` on it stops iOS from treating it and everything inside as one element. On Android it stays clickable, unless you add `focusable={false}`.
+
+I took this advice from the React Native docs and source code. I have not tried these examples on a device, so check them with VoiceOver and TalkBack before you rely on them.
 
 ## Where the rules were wrong
 
