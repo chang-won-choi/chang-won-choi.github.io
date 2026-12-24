@@ -73,7 +73,7 @@ The counts here are only from the reports that Claude read and called right.
 
 **An icon with no label.** Of the 147 name reports, 126 are on a pressable with only an icon. In 22 of them, across 8 apps, the icon is a cross that closes, clears or removes something. Playback and volume buttons came up 12 times, in 2 apps.
 
-The rules accept `role` and `aria-label` too. Use `role` only on a `Pressable`, though. In the React Native source I checked (0.89.1), the `Touchable` components don't pass it on, and the rule doesn't warn about that.
+The rules accept `role` and `aria-label` too. Use `role` only on a `Pressable`, though. In the React Native source (0.89.1), the `Touchable` components don't pass it on, and the rule doesn't warn about that.
 
 **A backdrop that closes a sheet.** The dimmed area behind a sheet is often a pressable with no words in it. It showed up in 17 role reports and 13 name reports. Some backdrops got both, so that is 21 backdrops in all.
 
@@ -93,7 +93,7 @@ If the sheet has its own close button, the backdrop can be hidden from screen re
 
 `aria-hidden` covers both platforms. In the source, React Native turns it into `accessibilityElementsHidden` on iOS and `importantForAccessibility="no-hide-descendants"` on Android. It hides everything inside as well, so never put it on something that holds the sheet. `accessible={false}` also satisfies the rules, but it is not enough on Android. A `Pressable` stays clickable there, so TalkBack may still stop on it.
 
-The screen behind the sheet needs hiding too. [`accessibilityViewIsModal`](https://reactnative.dev/docs/accessibility#accessibilityviewismodal-ios) is for iOS only, and it hides only the siblings of the view it is on. That is why it is on the outer view here, which should be next to the screen and not inside it. On Android, put `importantForAccessibility="no-hide-descendants"` on the view that holds the screen behind, while the sheet is open. This is for a sheet drawn in the same view tree as the screen. I didn't look at React Native's own `Modal`.
+The screen behind the sheet needs hiding too. [`accessibilityViewIsModal`](https://reactnative.dev/docs/accessibility#accessibilityviewismodal-ios) is for iOS only, and it hides only the siblings of the view it is on. That is why it is on the outer view here, which should be next to the screen and not inside it. On Android, put `importantForAccessibility="no-hide-descendants"` on the view that holds the screen behind, while the sheet is open. This is for a sheet drawn in the same view tree as the screen. React Native's own `Modal` is not covered here.
 
 If the backdrop is the only way to close the sheet, don't hide it. Give it a role and a label such as "Close".
 
@@ -116,7 +116,7 @@ Going by those docs, VoiceOver may not reach the save button. There are two ways
 
 The other 19 sit inside a wrapper that only catches taps, for example a backdrop drawn around the whole sheet. The better fix is the layout above, with the backdrop next to the sheet. If the wrapper has to stay, `accessible={false}` on it stops iOS from treating it and everything inside as one element. On Android it stays clickable, unless you add `focusable={false}`.
 
-I took this advice from the React Native docs and source code. I have not tried these examples on a device, so check them with VoiceOver and TalkBack before you rely on them.
+This advice comes from the React Native docs and source code. The examples have not been tried on a device, so check them with VoiceOver and TalkBack before you rely on them.
 
 ## Where the rules were wrong
 
