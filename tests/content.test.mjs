@@ -50,6 +50,8 @@ const posts = existsSync(WRITING)
   ? readdirSync(WRITING).map((slug) => ({ slug, page: readFileSync(join(WRITING, slug, 'index.html'), 'utf8') }))
   : [];
 const ALLOWED_LINKS = [/^mailto:cchang0705@gmail\.com$/, /^https:\/\/github\.com\/chang-won-choi$/, /^https:\/\/www\.linkedin\.com\/in\/changwon-choi$/];
+/** Posts that must show where their facts come from may link to those sources, and to nothing else. */
+const SOURCE_LINKS = { 'lint-rules-on-thirteen-apps': [/^https:\/\/github\.com\/[\w.-]+\/[\w.-]+/, /^https:\/\/reactnative\.dev\/docs\//] };
 /** Prose only: code blocks quote code, which may name anything. */
 const prose = (page) => page.replace(/<pre[\s\S]*?<\/pre>/g, ' ').replace(/<code>[\s\S]*?<\/code>/g, ' ').replace(/<[^>]+>/g, ' ');
 
@@ -70,7 +72,7 @@ test('post links go only to the owner’s profiles and mail, and every local fil
     for (const link of links) {
       if (link.startsWith('#')) continue;
       if (/^(mailto:|https?:)/.test(link)) {
-        assert.ok(ALLOWED_LINKS.some((r) => r.test(link)), `${slug}: unexpected link ${link}`);
+        assert.ok([...ALLOWED_LINKS, ...(SOURCE_LINKS[slug] ?? [])].some((r) => r.test(link)), `${slug}: unexpected link ${link}`);
         continue;
       }
       const target = join(WRITING, slug, link, link.endsWith('/') ? 'index.html' : '');

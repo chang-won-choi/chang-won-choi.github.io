@@ -1,7 +1,7 @@
 ---
 title: "What three lint rules found in 13 open-source React Native apps"
-date: 2026-12-23
-draft: true
+date: 2026-12-24
+draft: false
 tags: [react-native, accessibility, eslint, open-source]
 summary: "Three ESLint rules for React Native buttons, run on 13 open-source apps. An AI read 453 of the 1,577 reports. The patterns that came up most, and where the rules were wrong."
 ---
