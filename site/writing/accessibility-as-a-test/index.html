@@ -3,12 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Accessibility as a test, not a checklist · Chang Won Choi</title>
+  <title>Running accessibility checks in my automated tests · Chang Won Choi</title>
   <meta name="description" content="axe-core on every screen of three web apps, in two languages, and the contrast fix it forced in a React Native app.">
   <meta name="theme-color" content="#1f5548">
   <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
   <meta property="og:type" content="article">
-  <meta property="og:title" content="Accessibility as a test, not a checklist">
+  <meta property="og:title" content="Running accessibility checks in my automated tests">
   <meta property="og:description" content="axe-core on every screen of three web apps, in two languages, and the contrast fix it forced in a React Native app.">
   <meta property="og:url" content="https://chang-won-choi.github.io/writing/accessibility-as-a-test/">
   <meta property="og:image" content="https://chang-won-choi.github.io/assets/og.png">
@@ -27,7 +27,7 @@
     <article class="post">
       <header class="post-head">
         <p class="post-date"><time datetime="2026-12-05">5 December 2026</time></p>
-        <h1>Accessibility as a test, not a checklist</h1>
+        <h1>Running accessibility checks in my automated tests</h1>
       </header>
 <p>Manual accessibility checks are easy to skip after the first pass. You can tab through the pages and run a browser extension once before release, then change a color two weeks later and forget to check again.</p>
 <p>In my recent apps, I moved those checks into automated tests that fail the build. Below is how I set them up, along with a contrast bug they caught in my React Native timer.</p>
@@ -126,7 +126,7 @@ function contrast(a: string, b: string): number {
 <p>Switching to the helper caught one more bug. One receipt style rendered ink text on the mode-colored header block, which dropped to 3.0:1 contrast on the darker green. I updated it to use <code>onModeColor()</code> and added a receipt test to cover it.</p>
 <p>The remaining green contrast checks live in an <code>it.each</code> table that requires at least 4.5:1 for text surfaces and 3:1 for UI surfaces. If the palette changes later, the failing test reports which surface dropped below the threshold.</p>
 <h2>Contrast tests on this site</h2>
-<p>This site uses a similar check. Playwright loads the page, reads the computed text and background colors for key elements, and checks that each pair reaches at least 4.5:1. On the dark page, secondary text is 7.3:1 and links are 5.5:1, so any future palette change is checked automatically.</p>
+<p>This site uses a similar check. Playwright loads the page, reads the computed text and background colors for key elements, and checks that each pair reaches at least 4.5:1. When I changed the site to this green and paper design, the test checked the new colors too.</p>
 <h2>What automated tests do not cover</h2>
 <p>Automated checks only verify static rules. They cannot tell whether a screen reads in a logical order or whether live announcements happen at the right time. Before releasing any app, I still plan to run a full VoiceOver walk-through on a real phone.</p>
 

@@ -3,12 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Voice Control: the accessible name has to start with what you see · Chang Won Choi</title>
+  <title>Making button names work with Voice Control · Chang Won Choi</title>
   <meta name="description" content="Voice Control users tap a button by saying what they see. When the accessible name says something else, the command fails. How I fixed it in three languages.">
   <meta name="theme-color" content="#1f5548">
   <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
   <meta property="og:type" content="article">
-  <meta property="og:title" content="Voice Control: the accessible name has to start with what you see">
+  <meta property="og:title" content="Making button names work with Voice Control">
   <meta property="og:description" content="Voice Control users tap a button by saying what they see. When the accessible name says something else, the command fails. How I fixed it in three languages.">
   <meta property="og:url" content="https://chang-won-choi.github.io/writing/voice-control-label-in-name/">
   <meta property="og:image" content="https://chang-won-choi.github.io/assets/og.png">
@@ -27,7 +27,7 @@
     <article class="post">
       <header class="post-head">
         <p class="post-date"><time datetime="2026-12-08">8 December 2026</time></p>
-        <h1>Voice Control: the accessible name has to start with what you see</h1>
+        <h1>Making button names work with Voice Control</h1>
       </header>
 <p>In an earlier post, I added a name, role, and state to every button in my React Native timer so screen readers could announce them. Next, I checked the same buttons for voice navigation.</p>
 <p>Voice Control on iOS and Voice Access on Android let you operate a phone by voice. If you look at the screen and say &quot;Tap Log&quot;, the system matches that against the control&#39;s accessible name (its <code>accessibilityLabel</code>, or its visible text when no label is set).</p>
@@ -84,18 +84,6 @@
 <p>Checking label-in-name with a static lint rule is difficult here because most strings come from <code>t(&#39;someKey&#39;)</code> across three translation files. For now, I rely on auditing each control and covering them in screen tests.</p>
 <h2>What I haven&#39;t checked</h2>
 <p>These tests only inspect the accessibility tree. They do not verify that Voice Control recognizes spoken commands like &quot;Tap 120 min&quot; or &quot;Tap Z&quot; in each language, so I still need to test the commands on a physical phone with Voice Control enabled.</p>
-<h2>A short checklist</h2>
-<ul>
-<li>Check that every control&#39;s accessible name starts with its visible text.</li>
-<li>Omit <code>accessibilityLabel</code> when the visible text is already sufficient.</li>
-<li>When the name must say more, put the visible words first and the extra context after.</li>
-<li>Build the visible text and the name from the same message, with a placeholder for numbers.</li>
-<li>Check every supported language.</li>
-<li>Keep spoken names on symbol-only and icon-only buttons.</li>
-<li>Expose selected and busy states through <code>accessibilityState</code> instead of symbols in the label.</li>
-<li>Test the voice commands on a physical phone.</li>
-</ul>
-
     </article>
   </main>
 
