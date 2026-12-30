@@ -35,10 +35,11 @@ test('every local file the page references exists', () => {
   for (const ref of refs) assert.ok(existsSync(join(SITE, ref)), `missing ${ref}`);
 });
 
-test('outbound links go only to the owner’s own profiles and mail', () => {
+test('outbound links go only to the owner’s own profiles, open-source work and mail', () => {
   // Local links (the writing list) are checked by the "every local file" test above.
   const links = [...html.matchAll(/<a\b[^>]*href="([^"]+)"/g)].map((m) => m[1]).filter((u) => /^(mailto:|https?:|\/\/)/.test(u));
-  const allowed = [/^mailto:cchang0705@gmail\.com$/, /^https:\/\/github\.com\/chang-won-choi$/, /^https:\/\/www\.linkedin\.com\/in\/changwon-choi$/];
+  const allowed = [/^mailto:cchang0705@gmail\.com$/, /^https:\/\/github\.com\/chang-won-choi$/, /^https:\/\/www\.linkedin\.com\/in\/changwon-choi$/,
+    /^https:\/\/www\.npmjs\.com\/package\/eslint-plugin-pressable-a11y$/, /^https:\/\/github\.com\/a-ghorbani\/pocketpal-ai\/pull\/1180$/];
   for (const url of links) assert.ok(allowed.some((r) => r.test(url)), `unexpected link: ${url}`);
 });
 
