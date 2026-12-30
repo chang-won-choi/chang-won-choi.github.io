@@ -152,7 +152,7 @@ test('text meets WCAG AA contrast', async () => {
       return rgb(getComputedStyle(document.body).backgroundColor);
     };
     document.querySelectorAll('details').forEach((d) => { d.open = true; });
-    const pick = ['.slip h1', '.role', '.positioning', '.intro p', '.contact a', '.note', '.p-name', '.p-line', '.project p', '.project dt', '.project dd', '.r-sub', '.r-row span', '.writing-list a', '.writing-list time', '.when', '.timeline h3 + p', '.colophon p', '.colophon a', '.colophon-updated', '.made h2'];
+    const pick = ['.slip h1', '.role', '.positioning', '.intro p', '.contact a', '.note', '.p-name', '.p-line', '.made .note', '.project summary', '.p-body p', '.project dt', '.project dd', '.oss a', '.oss p', '.r-sub', '.r-row span', '.writing-list a', '.writing-list time', '.when', '.timeline h3 + p', '.colophon p', '.colophon a', '.colophon-updated', '.made h2'];
     return pick.map((sel) => {
       const el = document.querySelector(sel);
       return { sel, fg: rgb(getComputedStyle(el).color), bg: bgOf(el) };
@@ -165,19 +165,28 @@ test('text meets WCAG AA contrast', async () => {
   await context.close();
 });
 
-test('projects open to show what each app does and its object', async () => {
+test('every project shows its object at once and opens to explain itself', async () => {
   const { context, page } = await open();
+  assert.equal(await page.locator('.project .artifact:visible').count(), 4);
   const first = page.locator('.project').first();
   assert.equal(await first.locator('.p-body').isVisible(), false);
   await first.locator('summary').click();
   assert.equal(await first.locator('.p-body').isVisible(), true);
-  assert.equal(await first.locator('.artifact').isVisible(), true);
   await context.close();
 });
 
-test('with reduced motion the opened object does not move', async () => {
-  const { context, page } = await open({ reducedMotion: 'reduce' });
-  await page.locator('.project summary').first().click();
-  assert.equal(await page.locator('.project .artifact').first().evaluate((e) => getComputedStyle(e).animationName), 'none');
+test('each project button says which project it belongs to', async () => {
+  const { context, page } = await open();
+  const names = await page.locator('.project summary').allInnerTexts();
+  assert.equal(new Set(names).size, 4, names.join(', '));
+  await context.close();
+});
+
+test('the home page and the posts share the same mat and paper', async () => {
+  const { context, page } = await open();
+  const look = (sheet) => page.evaluate((s) => [getComputedStyle(document.body).backgroundColor, getComputedStyle(document.querySelector(s)).backgroundColor], sheet);
+  const home = await look('.slip');
+  await page.goto(`${url}writing/audit-scrolls-back/`);
+  assert.deepEqual(await look('.post'), home);
   await context.close();
 });

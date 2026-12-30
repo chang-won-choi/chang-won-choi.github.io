@@ -89,7 +89,7 @@ export function renderPost({ slug, meta, html }) {
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>${title} · Chang Won Choi</title>
   <meta name="description" content="${description}">
-  <meta name="theme-color" content="#fdfdfc">
+  <meta name="theme-color" content="#1f5548">
   <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
   <meta property="og:type" content="article">
   <meta property="og:title" content="${title}">
