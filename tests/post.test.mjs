@@ -60,7 +60,7 @@ test('only posts marked draft: false are published, newest first', () => {
   assert.deepEqual(publishable(posts).map((p) => p.slug), ['new', 'old']);
 });
 
-test('a post page escapes its title, links the shared stylesheet, and dates itself', () => {
+test('a post page escapes its title, links the shared stylesheet, and shows no date', () => {
   // Arrange
   const { meta } = parseFrontMatter(POST);
 
@@ -73,19 +73,19 @@ test('a post page escapes its title, links the shared stylesheet, and dates itse
   assert.match(html, /<h1>Ink &amp; paper: &lt;one&gt; test<\/h1>/);
   assert.match(html, /href="\.\.\/\.\.\/styles\.css"/);
   assert.match(html, /href="\.\.\/\.\.\/"/);
-  assert.match(html, /<time datetime="2026-12-05">5 December 2026<\/time>/);
+  assert.doesNotMatch(html, /<time|2026/);
   assert.match(html, /<meta name="description" content="A short line about it\.">/);
   assert.match(html, /<p>Body<\/p>/);
   assert.doesNotMatch(html, /<script/);
 });
 
-test('the list has one item per post with a relative link and the date', () => {
+test('the list has one item per post with a relative link and no date', () => {
   // Act
   const html = renderList([{ slug: 'ink', meta: { title: 'A & B', date: '2026-12-05' } }]);
 
   // Assert
   assert.match(html, /<a href="writing\/ink\/">A &amp; B<\/a>/);
-  assert.match(html, /<time datetime="2026-12-05">5 Dec 2026<\/time>/);
+  assert.doesNotMatch(html, /<time|2026/);
 });
 
 test('the home page list is replaced between its markers, and missing markers are an error', () => {

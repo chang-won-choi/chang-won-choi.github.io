@@ -122,7 +122,7 @@ test('posts: one h1, nothing from elsewhere, no errors, and AA contrast on the p
         }
         return rgb(getComputedStyle(document.body).backgroundColor);
       };
-      const pick = ['.post p', '.post-date', '.post h1', '.post h2', '.post pre code', '.post p code', '.post blockquote p', '.post td', '.post th', '.home-link', '.foot-small'];
+      const pick = ['.post p', '.post h1', '.post h2', '.post pre code', '.post p code', '.post blockquote p', '.post td', '.post th', '.home-link', '.foot-small'];
       return pick
         .map((sel) => [sel, document.querySelector(sel)])
         .filter(([, el]) => el)
@@ -134,7 +134,7 @@ test('posts: one h1, nothing from elsewhere, no errors, and AA contrast on the p
       assert.ok(r >= 4.5, `${slug} ${sel} contrast ${r.toFixed(2)}`);
     }
   }
-  assert.equal(seen.size, 11, `every post element was checked somewhere: ${[...seen].join(', ')}`);
+  assert.equal(seen.size, 10, `every post element was checked somewhere: ${[...seen].join(', ')}`);
   assert.deepEqual(outside, []);
   assert.deepEqual(errors, []);
   await context.close();
@@ -152,7 +152,7 @@ test('text meets WCAG AA contrast', async () => {
       return rgb(getComputedStyle(document.body).backgroundColor);
     };
     document.querySelectorAll('details').forEach((d) => { d.open = true; });
-    const pick = ['.slip h1', '.role', '.positioning', '.intro p', '.contact a', '.note', '.p-name', '.p-line', '.made .note', '.project summary', '.p-body p', '.project dt', '.project dd', '.oss a', '.oss p', '.r-sub', '.r-row span', '.writing-list a', '.writing-list time', '.when', '.timeline h3 + p', '.colophon p', '.colophon a', '.colophon-updated', '.made h2'];
+    const pick = ['.slip h1', '.role', '.positioning', '.intro p', '.contact a', '.note', '.p-name', '.p-line', '.made .note', '.project summary', '.p-body p', '.project dt', '.project dd', '.oss a', '.oss p', '.r-sub', '.r-row span', '.writing-list a', '.when', '.timeline h3 + p', '.colophon p', '.colophon a', '.made h2'];
     return pick.map((sel) => {
       const el = document.querySelector(sel);
       return { sel, fg: rgb(getComputedStyle(el).color), bg: bgOf(el) };

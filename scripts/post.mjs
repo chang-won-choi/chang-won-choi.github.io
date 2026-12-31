@@ -7,7 +7,6 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 import { Marked } from 'marked';
 
 const SITE_URL = 'https://chang-won-choi.github.io';
-const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 const START = '<!-- writing:start -->';
 const END = '<!-- writing:end -->';
 const MARKERS = /<!-- writing:start -->[\s\S]*?<!-- writing:end -->/;
@@ -57,12 +56,6 @@ export function publishable(posts) {
   return posts.filter((post) => post.meta.draft === false).sort((a, b) => String(b.meta.date).localeCompare(String(a.meta.date)));
 }
 
-function formatDate(day, short = false) {
-  const [year, month, date] = String(day).split('-').map(Number);
-  const name = MONTHS[month - 1];
-  return `${date} ${short ? name.slice(0, 3) : name} ${year}`;
-}
-
 /** Markdown to HTML. Any h1 left in the body becomes an h2, so the post title stays the page's only h1. */
 function toHtml(markdown) {
   const marked = new Marked({
@@ -81,7 +74,6 @@ function toHtml(markdown) {
 export function renderPost({ slug, meta, html }) {
   const title = escape(meta.title);
   const description = escape(meta.summary ?? meta.title);
-  const date = escape(meta.date);
   return `<!doctype html>
 <html lang="en">
 <head>
@@ -110,7 +102,6 @@ export function renderPost({ slug, meta, html }) {
   <main id="post">
     <article class="post">
       <header class="post-head">
-        <p class="post-date"><time datetime="${date}">${formatDate(meta.date)}</time></p>
         <h1>${title}</h1>
       </header>
 ${html}
@@ -134,7 +125,7 @@ ${html}
 /** One list item per post for the home page. */
 export function renderList(posts) {
   return posts
-    .map((post) => `        <li><a href="writing/${escape(post.slug)}/">${escape(post.meta.title)}</a> <time datetime="${escape(post.meta.date)}">${formatDate(post.meta.date, true)}</time></li>`)
+    .map((post) => `        <li><a href="writing/${escape(post.slug)}/">${escape(post.meta.title)}</a></li>`)
     .join('\n');
 }
 
