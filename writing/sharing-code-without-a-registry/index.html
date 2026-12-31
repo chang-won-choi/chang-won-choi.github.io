@@ -3,12 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Four apps, one fix: sharing code without a package registry · Chang Won Choi</title>
+  <title>Sharing code between four small apps without a package registry · Chang Won Choi</title>
   <meta name="description" content="Four web apps share code as vendored copies with a drift check instead of a package registry.">
-  <meta name="theme-color" content="#fdfdfc">
+  <meta name="theme-color" content="#1f5548">
   <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
   <meta property="og:type" content="article">
-  <meta property="og:title" content="Four apps, one fix: sharing code without a package registry">
+  <meta property="og:title" content="Sharing code between four small apps without a package registry">
   <meta property="og:description" content="Four web apps share code as vendored copies with a drift check instead of a package registry.">
   <meta property="og:url" content="https://chang-won-choi.github.io/writing/sharing-code-without-a-registry/">
   <meta property="og:image" content="https://chang-won-choi.github.io/assets/og.png">
@@ -27,7 +27,7 @@
     <article class="post">
       <header class="post-head">
         <p class="post-date"><time datetime="2026-12-07">7 December 2026</time></p>
-        <h1>Four apps, one fix: sharing code without a package registry</h1>
+        <h1>Sharing code between four small apps without a package registry</h1>
       </header>
 <p>I maintain four small web apps:</p>
 <ul>
@@ -46,7 +46,7 @@
 <p>To prevent the copies from drifting out of sync, I use two safeguards:</p>
 <ul>
 <li><strong>A header comment in every file.</strong> Anyone opening a copied file, including a coding agent, sees where the source lives and knows not to edit the copy.</li>
-<li><strong>An automated drift check.</strong> <code>sync-into.mjs &lt;app&gt; --check</code> exits with code 1 if any copy differs from the source, and a wrapper script checks all four apps. An app can lag intentionally for a short time, but never silently.</li>
+<li><strong>An automated drift check.</strong> <code>sync-into.mjs &lt;app&gt; --check</code> exits with code 1 if any copy differs from the source, and a wrapper script checks all four apps. An app can stay behind for a while, but the check will report it.</li>
 </ul>
 <p>With this setup, each app builds on its own with no extra install step, and every shared update appears as a plain diff in each app&#39;s git history. When I sync a fix into Cardtin, I can inspect the exact lines that changed.</p>
 <h2>Keep the shared layer framework-free</h2>
@@ -102,13 +102,6 @@
 <li><strong>Each app&#39;s data parser.</strong> The same code that validates a backup also reads what is already saved on a user&#39;s phone. Making it stricter in one place could lock people out of their own data, so each app keeps its own parser.</li>
 <li><strong>Single-app helpers.</strong> I only move a helper into the shared folder once a second app needs it.</li>
 </ul>
-<h2>Takeaways</h2>
-<ul>
-<li>Vendored copies work well across small repos when each file marks its source and a check catches drift.</li>
-<li>Keeping shared helpers framework-free and passing browser APIs as parameters makes them fast to unit test.</li>
-<li>After fixing a bug in shared code, break the fix temporarily to confirm the new test actually fails.</li>
-</ul>
-
     </article>
   </main>
 

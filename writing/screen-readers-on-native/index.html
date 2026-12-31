@@ -3,12 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Every button says three things: screen readers in a React Native app · Chang Won Choi</title>
+  <title>Fixing screen reader labels in my React Native timer · Chang Won Choi</title>
   <meta name="description" content="Name, role and state for every button in a React Native app, the tests that check them, and a small lint rule.">
-  <meta name="theme-color" content="#fdfdfc">
+  <meta name="theme-color" content="#1f5548">
   <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
   <meta property="og:type" content="article">
-  <meta property="og:title" content="Every button says three things: screen readers in a React Native app">
+  <meta property="og:title" content="Fixing screen reader labels in my React Native timer">
   <meta property="og:description" content="Name, role and state for every button in a React Native app, the tests that check them, and a small lint rule.">
   <meta property="og:url" content="https://chang-won-choi.github.io/writing/screen-readers-on-native/">
   <meta property="og:image" content="https://chang-won-choi.github.io/assets/og.png">
@@ -27,7 +27,7 @@
     <article class="post">
       <header class="post-head">
         <p class="post-date"><time datetime="2026-12-08">8 December 2026</time></p>
-        <h1>Every button says three things: screen readers in a React Native app</h1>
+        <h1>Fixing screen reader labels in my React Native timer</h1>
       </header>
 <p>My web apps run axe-core on every screen in both languages and fail the build on any violation. Ticktape, my receipt focus timer, is built with React Native, where axe does not inspect native view trees. When I added a video export button to the print screen, nothing warned me that VoiceOver would read it only as &quot;Clip&quot; instead of &quot;Clip, button&quot;. Finding that gap led me to audit every screen in the app and add an ESLint rule to keep it from coming back.</p>
 <h2>Name, role, state</h2>

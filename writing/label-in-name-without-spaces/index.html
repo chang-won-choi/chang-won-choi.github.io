@@ -3,12 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Label in name when words have no spaces · Chang Won Choi</title>
+  <title>Checking button names in Japanese, Chinese and Korean · Chang Won Choi</title>
   <meta name="description" content="A check that the accessible name starts with the visible text has to know where a word ends. In Japanese, Chinese and Korean, a space doesn't tell you.">
-  <meta name="theme-color" content="#fdfdfc">
+  <meta name="theme-color" content="#1f5548">
   <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
   <meta property="og:type" content="article">
-  <meta property="og:title" content="Label in name when words have no spaces">
+  <meta property="og:title" content="Checking button names in Japanese, Chinese and Korean">
   <meta property="og:description" content="A check that the accessible name starts with the visible text has to know where a word ends. In Japanese, Chinese and Korean, a space doesn't tell you.">
   <meta property="og:url" content="https://chang-won-choi.github.io/writing/label-in-name-without-spaces/">
   <meta property="og:image" content="https://chang-won-choi.github.io/assets/og.png">
@@ -27,7 +27,7 @@
     <article class="post">
       <header class="post-head">
         <p class="post-date"><time datetime="2026-12-08">8 December 2026</time></p>
-        <h1>Label in name when words have no spaces</h1>
+        <h1>Checking button names in Japanese, Chinese and Korean</h1>
       </header>
 <p>In the previous post on Voice Control, I covered WCAG 2.5.3 (Label in Name), which requires a control&#39;s accessible name to contain its visible text, and W3C guidance recommending that the name start with it. Since then, I turned that rule into a shared test helper called <code>label-in-name</code> that each app copies in and runs against its rendered screens.</p>
 <p>The first version assumed spaces separate words. Below is how that broke in Japanese, the workaround I tried first, and the Unicode script check that replaced it.</p>
@@ -141,15 +141,6 @@ function startsWithWords(said: string, shown: string): boolean {
 <li>Does Android Voice Access behave the same way?</li>
 </ul>
 <p>If testing on a real phone behaves differently, I will update the rule. Until then, the check confirms that accessible names follow WCAG guidance, while voice recognition still needs manual verification.</p>
-<h2>A short checklist</h2>
-<ul>
-<li>If your check splits on spaces, test it on Japanese, Chinese, and Korean labels.</li>
-<li>Fix the test rule instead of adding unnatural spaces to translated copy.</li>
-<li>Use <code>Script_Extensions</code> (<code>scx</code>) when matching Unicode scripts so shared marks like <code>ー</code> are included.</li>
-<li>Document cases the heuristic cannot catch, such as Korean compound words.</li>
-<li>Test the spoken commands on a physical phone in each language.</li>
-</ul>
-
     </article>
   </main>
 
