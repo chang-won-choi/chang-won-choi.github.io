@@ -1,4 +1,4 @@
-# Brand: Slip & Proof
+# Brand: Slip & Proof, on the work desk
 
 Chosen 2026-12-10 with Gemini's Business hub ("Build my brand" → brand style setup, saved there as
 `@slip_and_proof`) and checked against a separate Gemini CLI brief (`studio/research/2026-12-11-personal-brand-theme.md`,
@@ -21,29 +21,25 @@ Replaced on 2026-12-11. The owner found the earlier copy artificial ("too AI"). 
 follows `studio/brand/VOICE.md`, which is built from the owner's own 2025 writing: first person, plain, says what
 each thing does, friendly without metaphors or wordplay.
 
-## Visual system
+## Visual system: the work desk (2026-12-30)
+
+The owner found the site too white and without a theme. The paper idea stayed; it now has a desk to lie on.
+The ground is a green cutting mat with a printed grid. The text sits on the three sheets of a carbon-copy form.
+The apps' own paper objects lie directly on the mat, always visible. Posts use the same mat and white sheet.
 
 | Role | Name | Hex |
 |---|---|---|
-| Page | Thermal paper | `#F7F8F9` |
-| Text | Graphite ink | `#181A1D` |
-| Secondary text | Muted slate | `#555B64` |
-| Surface | Ledger tint | `#EEF0F2` |
-| Rules | Perforation | `#D6DBE0` |
-| The one accent | Stamp blue | `#2B4C7E` (links and focus) |
+| Ground | Cutting mat | `#1F5548` |
+| Text on the mat | | `#F1F6F2` |
+| Sheet 1: about, posts | White | `#FDFEFD` |
+| Sheet 2: open source, writing | Canary | `#F7EBB3` |
+| Sheet 3: work, contact | Pink | `#F3DADB` |
+| Text | Ink | `#17211E` |
+| Links and focus on paper | Carbon blue | `#1D3F8F` |
+| Stamps, on objects only | Stamp red | `#A8322A` |
 
-Type: IBM Plex Sans (400, 600) for everything, IBM Plex Mono (400) for dates and small labels. Self-hosted and
-subset (no outside requests). "Plex" is a Reserved Font Name and a subset is a Modified Version under the OFL, so
-the served files are named **Slip Sans** and **Slip Mono**; `OFL.txt` credits IBM Plex. Sentence case only.
+Type: IBM Plex Sans (400, 600), IBM Plex Mono (400) for dates and receipts. Self-hosted subsets, renamed
+**Slip Sans** and **Slip Mono** as the OFL's Reserved Font Name rule asks; `OFL.txt` credits IBM Plex. Sentence case only.
 
-## Signature
-
-1. One dotted perforation seam (with punched half-circle notches at the edges) between the opening and the work.
-2. Focus rings as part of the look: 2px solid stamp blue, 2px offset.
-
-Budget: two seams at most. The middle sections stay plain.
-
-## Motion
-
-Nothing moves on load. Opening a project sets its object down (motion that answers a click), and that is off under
-reduced motion.
+Rules: square paper corners, one small shadow, no gradients, no icons. Two tear-off seams (contact links, contact).
+No new colour without a paper or desk reason. Nothing moves.

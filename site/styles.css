@@ -1,6 +1,6 @@
-/* Chang Won Choi: personal site. Brand: Slip & Proof (docs/BRAND.md).
-   The page is a paper slip crossed with a test log: cool paper, graphite ink, one stamp-blue accent.
-   Two perforation seams; everything in between stays plain. */
+/* Chang Won Choi: personal site. Theme: the work desk (docs/BRAND.md).
+   A green cutting mat with a printed grid. On it lie the three sheets of a carbon-copy form (white, canary, pink)
+   and the paper objects the apps make. Text sits on paper; only the projects sit on the mat itself. */
 
 @font-face {
   font-family: 'Slip Sans';
@@ -24,22 +24,33 @@
 }
 
 :root {
-  --paper: #f7f8f9;      /* thermal paper */
-  --ink: #181a1d;        /* graphite ink */
-  --text: #2a2e34;
-  --muted: #555b64;      /* muted slate */
-  --tray: #eef0f2;       /* ledger tint */
-  --line: #d6dbe0;       /* perforation rule */
-  --underline: #9aa6b4;
-  --accent: #2b4c7e;     /* stamp blue: links and focus */
+  --mat: #1f5548;
+  --mat-line: rgb(255 255 255 / 0.055);
+  --mat-line-strong: rgb(255 255 255 / 0.13);
+  --on-mat: #f1f6f2;
+  --on-mat-muted: #c9dbd1;
+
+  --paper: #fdfefd;      /* first sheet */
+  --canary: #f7ebb3;     /* second sheet */
+  --pink: #f3dadb;       /* third sheet */
+
+  --ink: #17211e;
+  --text: #26312d;
+  --muted: #4b5752;
+  --tray: #eef1ef;
+  --line: rgb(23 33 30 / 0.16);
+  --underline: rgb(29 63 143 / 0.45);
+  --accent: #1d3f8f;     /* carbon blue: links and focus */
+  --stamp: #a8322a;      /* stamp red: only on the objects */
 
   --sans: 'Slip Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
   --mono: 'Slip Mono', 'Slip Sans', ui-monospace, Menlo, Consolas, monospace;
 
-  --column: 42rem;
-  --gap: 4.5rem;
-  --notch: 1rem;
-  --seam: #aeb7c1;       /* the tear line: decorative, darker than the rules */
+  --column: 56rem;
+  --gap: 3.5rem;
+  --notch: 1.125rem;
+  --seam: rgb(23 33 30 / 0.4);
+  --pad: clamp(1.25rem, 5vw, 3.25rem);
 
   color-scheme: light;
 }
@@ -57,7 +68,15 @@ html {
 
 body {
   margin: 0;
-  background: var(--paper);
+  /* The mat: a fine grid every 24px, a heavier line every fifth. */
+  background-color: var(--mat);
+  background-image:
+    linear-gradient(var(--mat-line-strong) 1px, transparent 1px),
+    linear-gradient(90deg, var(--mat-line-strong) 1px, transparent 1px),
+    linear-gradient(var(--mat-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--mat-line) 1px, transparent 1px);
+  background-size: 120px 120px, 120px 120px, 24px 24px, 24px 24px;
+  background-position: 50% 0;
   color: var(--text);
   font: 400 1rem/1.7 var(--sans);
   -webkit-font-smoothing: antialiased;
@@ -117,20 +136,27 @@ a:hover {
 .page {
   max-width: calc(var(--column) + 3rem);
   margin: 0 auto;
-  padding: clamp(0.5rem, 2vw, 1.25rem) 1.5rem 3rem;
+  padding: clamp(1rem, 5vw, 3.5rem) clamp(0.75rem, 3vw, 1.5rem) 4rem;
 }
 
 /* ---------- The slip: who, what, how to reach me ---------- */
 
-.slip,
-.colophon {
+.sheet {
   position: relative;
-  background: var(--tray);
-  border-radius: 4px;
+  background-color: var(--paper);
+  box-shadow: 0 1px 1px rgb(8 28 22 / 0.35), 0 10px 24px -12px rgb(8 28 22 / 0.55);
+}
+
+.canary {
+  background-color: var(--canary);
+}
+
+.pink {
+  background-color: var(--pink);
 }
 
 .slip-body {
-  padding: clamp(1.5rem, 5vw, 2.5rem) clamp(1.25rem, 5vw, 2.5rem) 1.75rem;
+  padding: clamp(1.75rem, 5vw, 3.25rem) var(--pad) 2rem;
 }
 
 .slip-head {
@@ -143,28 +169,29 @@ a:hover {
 
 .slip h1 {
   color: var(--ink);
-  font-size: 1.75rem;
+  font-size: clamp(2rem, 6vw, 3.25rem);
   font-weight: 600;
-  line-height: 1.25;
-  letter-spacing: -0.01em;
+  line-height: 1.1;
+  letter-spacing: -0.025em;
 }
 
 .role {
-  margin-top: 0.125rem;
+  margin-top: 0.375rem;
   color: var(--muted);
+  font-size: 1.125rem;
 }
-
 
 .positioning {
   max-width: 34em;
   margin-top: 1.75rem;
   color: var(--ink);
-  font-size: 1.1875rem;
-  line-height: 1.55;
+  font-size: 1.375rem;
+  line-height: 1.45;
   text-wrap: pretty;
 }
 
 .intro {
+  max-width: 40rem;
   margin-top: 1.25rem;
 }
 
@@ -180,7 +207,7 @@ a:hover {
   flex-wrap: wrap;
   align-items: center;
   gap: 1rem;
-  padding: 1rem clamp(1.25rem, 5vw, 2.5rem) 1.25rem;
+  padding: 1rem var(--pad) 1.25rem;
   border-top: 2px dotted var(--seam);
 }
 
@@ -194,7 +221,7 @@ a:hover {
   width: var(--notch);
   height: var(--notch);
   border-radius: 50%;
-  background: var(--paper);
+  background: var(--mat);
 }
 
 .slip-stub::before,
@@ -226,46 +253,114 @@ a:hover {
 /* ---------- Sections ---------- */
 
 .made,
-.writing,
+.canary,
 .history {
   margin-top: var(--gap);
 }
 
+.canary,
+.history {
+  padding: clamp(1.75rem, 5vw, 3rem) var(--pad);
+}
+
+.writing {
+  margin-top: 3rem;
+}
+
 .made h2,
+.oss h2,
 .writing h2,
 .history h2,
 .colophon h2 {
   color: var(--ink);
+  font-size: 1.5rem;
   font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
 }
 
 .note {
   margin-top: 0.25rem;
-  font-size: 0.9375rem;
   color: var(--muted);
 }
 
-/* ---------- Projects: a ledger you can open ---------- */
-
-.projects {
+.oss ul {
   margin: 1.25rem 0 0;
   padding: 0;
   list-style: none;
-  border-top: 1px solid var(--line);
 }
 
-.projects > li {
-  border-bottom: 1px solid var(--line);
+.oss li + li {
+  margin-top: 1rem;
+}
+
+.oss a {
+  font-weight: 600;
+}
+
+/* For screen readers: which project a "How it works" button belongs to. */
+.vh {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* ---------- Projects: each app's paper object, lying on the mat ---------- */
+
+.made {
+  padding: 0 var(--pad);
+  color: var(--on-mat);
+}
+
+.made h2,
+.p-name {
+  color: var(--on-mat);
+}
+
+.made .note,
+.project dt {
+  color: var(--on-mat-muted);
+}
+
+.made :focus-visible {
+  outline-color: var(--canary);
+}
+
+.projects {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 3rem clamp(1.5rem, 5vw, 4rem);
+  align-items: start;
+  margin: 1.5rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tray {
+  display: grid;
+  place-items: center start;
+  height: 16rem;
+  padding-left: 0.5rem;
+}
+
+.p-name {
+  margin-top: 0.75rem;
+  font-size: 1.25rem;
+  font-weight: 600;
 }
 
 .project summary {
-  display: grid;
-  grid-template-columns: 1fr auto;
-  grid-template-areas: 'name mark' 'line mark';
-  align-items: baseline;
-  gap: 0 1rem;
-  padding: 0.875rem 0;
+  display: inline-block;
+  min-height: 44px;
+  line-height: 44px;
+  color: var(--canary);
   cursor: pointer;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.22em;
   list-style: none;
 }
 
@@ -273,76 +368,24 @@ a:hover {
   display: none;
 }
 
-/* A plus that turns into a minus: says "opens" without a label. */
-.project summary::after {
-  content: '';
-  grid-area: mark;
-  width: 0.625rem;
-  height: 0.625rem;
-  align-self: center;
-  background:
-    linear-gradient(var(--muted) 0 0) center / 100% 1.5px no-repeat,
-    linear-gradient(var(--muted) 0 0) center / 1.5px 100% no-repeat;
-}
-
-.project[open] summary::after {
-  background: linear-gradient(var(--ink) 0 0) center / 100% 1.5px no-repeat;
-}
-
-.p-name {
-  grid-area: name;
-  color: var(--ink);
-  font-weight: 600;
-}
-
-.p-line {
-  grid-area: line;
-  color: var(--text);
-}
-
 .p-body {
-  padding: 0.5rem 0 1.75rem;
-}
-
-.p-body p + p {
-  margin-top: 0.75rem;
+  padding-top: 0.25rem;
 }
 
 .project dl {
   display: grid;
-  grid-template-columns: 7.5rem 1fr;
+  grid-template-columns: 5.5rem 1fr;
   gap: 0.25rem 1rem;
   margin: 1rem 0 0;
   font-size: 0.9375rem;
-}
-
-.project dt {
-  color: var(--muted);
 }
 
 .project dd {
   margin: 0;
 }
 
-/* Opening a project lays its object on the table. */
-.tray {
-  display: grid;
-  place-items: center;
-  min-height: 14rem;
-  margin-bottom: 1.25rem;
-  padding: 1.5rem;
-  background: var(--tray);
-}
-
-.project[open] .artifact {
-  animation: set-down 320ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
-}
-
-@keyframes set-down {
-  from {
-    opacity: 0;
-    translate: 0 6px;
-  }
+.artifact {
+  filter: drop-shadow(0 1px 1px rgb(8 28 22 / 0.4)) drop-shadow(0 10px 12px rgb(8 28 22 / 0.3));
 }
 
 /* Wanderling: a passport page */
@@ -355,7 +398,7 @@ a:hover {
     #fff;
   border-radius: 3px 8px 8px 3px;
   overflow: hidden;
-  box-shadow: inset 10px 0 12px -10px rgb(24 26 29 / 0.2), 0 1px 2px rgb(24 26 29 / 0.1), 0 8px 20px rgb(24 26 29 / 0.06);
+  box-shadow: inset 10px 0 12px -10px rgb(23 33 30 / 0.25);
   rotate: -1.5deg;
 }
 
@@ -366,10 +409,10 @@ a:hover {
   width: 7rem;
   height: 7rem;
   border-radius: 50%;
-  border: 2.5px solid var(--ink);
-  outline: 1px solid var(--ink);
+  border: 2.5px solid var(--stamp);
+  outline: 1px solid var(--stamp);
   outline-offset: -8px;
-  color: var(--ink);
+  color: var(--stamp);
   display: grid;
   place-content: center;
   text-align: center;
@@ -398,14 +441,17 @@ a:hover {
   width: 5.75rem;
   height: 5.75rem;
   rotate: 9deg;
-  opacity: 0.35;
+  opacity: 0.55;
+  border-color: var(--accent);
+  outline-color: var(--accent);
+  color: var(--accent);
 }
 
 .stamp-old .stamp-city {
   font-size: 0.9375rem;
 }
 
-/* Hushpile and Ticktape: receipts */
+/* Hushpile and Ticktape: receipts. The mask would cut a shadow off, so these lie flat. */
 .receipt {
   width: min(14rem, 100%);
   padding: 1.25rem 1.125rem 1.75rem;
@@ -496,7 +542,8 @@ a:hover {
   justify-content: space-between;
   align-items: baseline;
   gap: 0.25rem 2rem;
-  padding: 0.375rem 0;
+  padding: 0.5rem 0;
+  border-bottom: 1px solid var(--line);
 }
 
 .writing-list a {
@@ -550,13 +597,11 @@ a:hover {
   color: var(--muted);
 }
 
-/* ---------- The colophon: a receipt for the page itself ---------- */
+/* ---------- Contact: the tear-off end of the pink sheet ---------- */
 
 .colophon {
-  margin-top: var(--gap);
-  padding: 1.75rem clamp(1.25rem, 5vw, 2.5rem) 2rem;
+  padding: 1.75rem var(--pad) 2.25rem;
   border-top: 2px dotted var(--seam);
-  border-radius: 0 0 4px 4px;
 }
 
 .colophon-mail {
@@ -584,15 +629,25 @@ a:hover {
 }
 
 .foot-small {
-  margin-top: 2rem;
+  margin-top: 1rem;
   font-size: 0.875rem;
   color: var(--muted);
 }
 
 /* ---------- Posts ---------- */
 
+.post-page .page {
+  max-width: 49rem;
+}
+
 .post-bar {
-  margin-bottom: 3rem;
+  margin-bottom: 1rem;
+}
+
+.post {
+  padding: clamp(1.75rem, 6vw, 3.5rem) clamp(1.25rem, 6vw, 4rem);
+  background-color: var(--paper);
+  box-shadow: 0 1px 1px rgb(8 28 22 / 0.35), 0 10px 24px -12px rgb(8 28 22 / 0.55);
 }
 
 .home-link {
@@ -600,7 +655,7 @@ a:hover {
   min-height: 44px;
   line-height: 44px;
   margin-top: -0.625rem;
-  color: var(--ink);
+  color: var(--on-mat);
   font-weight: 600;
   text-decoration: none;
 }
@@ -621,9 +676,10 @@ a:hover {
 .post h1 {
   margin-top: 0.25rem;
   color: var(--ink);
-  font-size: 1.5rem;
+  font-size: clamp(1.625rem, 5vw, 2.25rem);
   font-weight: 600;
-  line-height: 1.3;
+  line-height: 1.2;
+  letter-spacing: -0.015em;
   text-wrap: balance;
 }
 
@@ -714,31 +770,22 @@ a:hover {
 }
 
 .post-page .foot {
-  margin-top: var(--gap);
-  padding-top: 1.5rem;
-  border-top: 1px solid var(--line);
+  margin-top: 1.5rem;
+  padding: 1.5rem clamp(1.25rem, 6vw, 4rem) 1.75rem;
+  background-color: var(--pink);
 }
 
 
 
 /* ---------- Small screens ---------- */
 
-@media (max-width: 560px) {
-  .slip h1 {
-    font-size: 1.5rem;
+@media (max-width: 640px) {
+  .projects {
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .positioning {
-    font-size: 1.0625rem;
-  }
-
-  .project summary {
-    grid-template-columns: 1fr auto;
-    grid-template-areas: 'name mark' 'line mark';
-  }
-
-  .p-body {
-    padding-left: 0;
+    font-size: 1.1875rem;
   }
 
   .project dl,
@@ -764,10 +811,6 @@ a:hover {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .project[open] .artifact {
-    animation: none;
-  }
-
   a {
     transition: none;
   }
