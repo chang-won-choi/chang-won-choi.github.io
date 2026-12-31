@@ -52,7 +52,7 @@ const posts = existsSync(WRITING)
   : [];
 const ALLOWED_LINKS = [/^mailto:cchang0705@gmail\.com$/, /^https:\/\/github\.com\/chang-won-choi$/, /^https:\/\/www\.linkedin\.com\/in\/changwon-choi$/];
 /** Posts that must show where their facts come from may link to those sources, and to nothing else. */
-const SOURCE_LINKS = { 'lint-rules-on-thirteen-apps': [/^https:\/\/github\.com\/[\w.-]+\/[\w.-]+/, /^https:\/\/reactnative\.dev\/docs\//] };
+const SOURCE_LINKS = {};
 /** Prose only: code blocks quote code, which may name anything. */
 const prose = (page) => page.replace(/<pre[\s\S]*?<\/pre>/g, ' ').replace(/<code>[\s\S]*?<\/code>/g, ' ').replace(/<[^>]+>/g, ' ');
 
