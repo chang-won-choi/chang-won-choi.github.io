@@ -26,7 +26,6 @@
   <main id="post">
     <article class="post">
       <header class="post-head">
-        <p class="post-date"><time datetime="2026-12-08">8 December 2026</time></p>
         <h1>Fixing screen reader labels in my React Native timer</h1>
       </header>
 <p>My web apps run axe-core on every screen in both languages and fail the build on any violation. Ticktape, my receipt focus timer, is built with React Native, where axe does not inspect native view trees. When I added a video export button to the print screen, nothing warned me that VoiceOver would read it only as &quot;Clip&quot; instead of &quot;Clip, button&quot;. Finding that gap led me to audit every screen in the app and add an ESLint rule to keep it from coming back.</p>
